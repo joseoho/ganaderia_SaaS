@@ -73,7 +73,19 @@ class PotreroController extends Controller
             ->orderByDesc('fecha_entrada')
             ->get();
 
-        return view('potreros.show', compact('potrero', 'animalesDentro', 'animalesDisponibles', 'rotaciones'));
+        // Historial completo de labores (fumigacion, arreglo...) y carga animal.
+        $labores = \App\Models\LaborPotrero::query()
+            ->where('potrero_id', $potrero->id)
+            ->orderByDesc('fecha')
+            ->get();
+
+        $dentro = $animalesDentro->count();
+        $hectareas = (float) $potrero->tamano;
+        $porHectarea = $hectareas > 0 ? round($dentro / $hectareas, 2) : null;
+
+        return view('potreros.show', compact(
+            'potrero', 'animalesDentro', 'animalesDisponibles', 'rotaciones', 'labores', 'dentro', 'porHectarea'
+        ));
     }
 
     public function edit(Potrero $potrero)
