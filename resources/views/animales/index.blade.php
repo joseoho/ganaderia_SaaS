@@ -10,11 +10,12 @@
                value="{{ request('search') }}">
     </div>
     <div class="col-md-2">
-        <select name="categoria" class="form-select">
-            <option value="">-- Categoría --</option>
+        <select name="especie" class="form-select">
+            <option value="">-- Especie --</option>
             <option value="bovino" {{ request('categoria')=='bovino' ? 'selected' : '' }}>Bovino</option>
             <option value="ovino" {{ request('categoria')=='ovino' ? 'selected' : '' }}>Ovino</option>
             <option value="caprino" {{ request('categoria')=='caprino' ? 'selected' : '' }}>Caprino</option>
+            <option value="bufalino" {{ request('categoria')=='bufalino' ? 'selected' : '' }}>Bufalino</option>
         </select>
     </div>
     <div class="col-md-2">
@@ -55,7 +56,7 @@
     <thead>
         <tr>
             <th>Código</th>
-            <th>Categoría</th>
+            <th>Especie</th>
             <th>Raza</th>
             <th>Tipo</th>
             <th>Sexo</th>
@@ -70,7 +71,7 @@
         @forelse($animales as $animal)
         <tr>
             <td>{{ $animal->codigo_interno }}</td>
-            <td>{{ $animal->categoria }}</td>
+            <td>{{ $animal->especie }}</td>
             <td>{{ $animal->raza }}</td>
             <td>{{ $animal->tipo }}</td>
             <td>{{ $animal->sexo }}</td>

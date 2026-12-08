@@ -23,9 +23,9 @@ class AnimalController extends Controller
             });
         }
 
-        // 📂 Filtro por categoría
-        if ($request->filled('categoria')) {
-            $query->where('categoria', $request->categoria);
+        // 📂 Filtro por especie
+        if ($request->filled('especie')) {
+            $query->where('especie', $request->especie);
         }
 
         // 🐄 Filtro por sexo
