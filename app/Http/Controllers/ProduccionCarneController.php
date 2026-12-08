@@ -52,6 +52,7 @@ class ProduccionCarneController extends Controller
             'inquilino_id' => Auth::user()->inquilino_id,
             'animal_id' => $request->animal_id,
             'fecha' => $request->fecha,
+            'tipo_pesaje' => $request->tipo_pesaje ?? 'mensual',
             'peso' => $request->peso,
             'peso_anterior' => $peso_anterior,
             'ganancia_diaria' => $ganancia,

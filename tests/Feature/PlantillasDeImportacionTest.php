@@ -72,9 +72,11 @@ class PlantillasDeImportacionTest extends TestCase
     {
         $this->importar('animales', $this->plantilla('plantilla_animales.csv'), [
             'codigo_interno' => 'codigo_interno',
+            'especie' => 'especie',
             'categoria' => 'categoria',
+            'proposito' => 'proposito',
             'raza' => 'raza',
-            'tipo' => 'tipo',
+            'numero_arete' => 'numero_arete',
             'fecha_nacimiento' => 'fecha_nacimiento',
             'sexo' => 'sexo',
             'peso_entrada' => 'peso_entrada',
@@ -91,7 +93,7 @@ class PlantillasDeImportacionTest extends TestCase
 
         $this->assertDatabaseHas('animales', [
             'inquilino_id' => $this->usuario->inquilino_id,
-            'codigo_interno' => 'VACA-002',
+            'codigo_interno' => 'MAUTE-001',
         ]);
     }
 
@@ -99,9 +101,11 @@ class PlantillasDeImportacionTest extends TestCase
     {
         $mapa = [
             'codigo_interno' => 'codigo_interno',
+            'especie' => 'especie',
             'categoria' => 'categoria',
+            'proposito' => 'proposito',
             'raza' => 'raza',
-            'tipo' => 'tipo',
+            'numero_arete' => 'numero_arete',
             'fecha_nacimiento' => 'fecha_nacimiento',
             'sexo' => 'sexo',
             'peso_entrada' => 'peso_entrada',

@@ -8,6 +8,7 @@ use App\Models\ProduccionCarne;
 use App\Models\ProduccionLeche;
 use App\Models\Venta;
 use App\Services\ImportService;
+use App\Support\CatalogoAnimal;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -186,6 +187,19 @@ class ImportController extends Controller
                 if (is_string($valor) && trim($valor) === '') {
                     $data[$campo] = null;
                 }
+            }
+
+            // Catálogos: en Excel la gente escribe "Madre", "Vaca de ordeño" o
+            // "doble proposito". Se traducen a la clave del sistema.
+            foreach (['especie' => CatalogoAnimal::ESPECIES, 'categoria' => CatalogoAnimal::CATEGORIAS, 'proposito' => CatalogoAnimal::PROPOSITOS] as $campo => $catalogo) {
+                if (! array_key_exists($campo, $data) || $data[$campo] === null) {
+                    continue;
+                }
+
+                $valor = trim((string) $data[$campo]);
+                $data[$campo] = $valor === ''
+                    ? null
+                    : CatalogoAnimal::normalizar($valor, $catalogo, $campo === 'especie' ? 'bovino' : 'otro');
             }
 
             $motivo = null;
@@ -456,9 +470,12 @@ class ImportController extends Controller
             // Definir campos del sistema para el mapeo de animales
             $camposSistema = [
                 'codigo_interno' => 'Código Interno',
-                'categoria' => 'Categoría',
+                'especie' => 'Especie (bovino, bufalino, ovino…)',
+                'categoria' => 'Categoría (madre, maute, vaca de ordeño…)',
+                'proposito' => 'Propósito (leche, carne, doble propósito)',
                 'raza' => 'Raza',
-                'tipo' => 'Tipo',
+                'numero_arete' => 'Número de arete',
+                'hierro' => 'Hierro / marca',
                 'fecha_nacimiento' => 'Fecha de Nacimiento',
                 'sexo' => 'Sexo',
                 'peso_entrada' => 'Peso Entrada',

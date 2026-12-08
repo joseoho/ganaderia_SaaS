@@ -8,6 +8,7 @@ use App\Models\Gastos;
 use App\Models\Genealogia;
 use App\Models\Inquilino;
 use App\Models\InventarioInsumo;
+use App\Models\Lote;
 use App\Models\Movilizacion;
 use App\Models\Notificacion;
 use App\Models\Potrero;
@@ -80,18 +81,33 @@ final class DatosDeEjemplo
 
         // --- Animales ---
         $animales = collect([
-            ['codigo_interno' => $prefijo.'-001', 'categoria' => 'bovino', 'raza' => 'Holstein',  'tipo' => 'Madre', 'sexo' => 'H', 'peso_entrada' => 385.00, 'estado' => 'activo'],
-            ['codigo_interno' => $prefijo.'-002', 'categoria' => 'bovino', 'raza' => 'Brahman',   'tipo' => 'Padre', 'sexo' => 'M', 'peso_entrada' => 520.00, 'estado' => 'activo'],
-            ['codigo_interno' => $prefijo.'-003', 'categoria' => 'bovino', 'raza' => 'Simmental', 'tipo' => 'Maute', 'sexo' => 'M', 'peso_entrada' => 240.00, 'estado' => 'activo'],
-            ['codigo_interno' => $prefijo.'-004', 'categoria' => 'bovino', 'raza' => 'Nelore',    'tipo' => 'Madre', 'sexo' => 'H', 'peso_entrada' => 410.00, 'estado' => 'activo'],
-            ['codigo_interno' => $prefijo.'-005', 'categoria' => 'ovino',  'raza' => 'Dorper',    'tipo' => null,    'sexo' => 'H', 'peso_entrada' => 62.00,  'estado' => 'activo'],
-            ['codigo_interno' => $prefijo.'-006', 'categoria' => 'bovino', 'raza' => 'Cebu',      'tipo' => 'Madre', 'sexo' => 'H', 'peso_entrada' => 395.00, 'estado' => 'vendido'],
+            ['codigo_interno' => $prefijo.'-001', 'especie' => 'bovino', 'categoria' => 'madre', 'proposito' => 'leche', 'raza' => 'Holstein', 'sexo' => 'H', 'peso_entrada' => 385.00, 'estado' => 'activo'],
+            ['codigo_interno' => $prefijo.'-002', 'especie' => 'bovino', 'categoria' => 'padre', 'proposito' => 'doble_proposito', 'raza' => 'Brahman', 'sexo' => 'M', 'peso_entrada' => 520.00, 'estado' => 'activo'],
+            ['codigo_interno' => $prefijo.'-003', 'especie' => 'bovino', 'categoria' => 'maute', 'proposito' => 'carne', 'raza' => 'Simmental', 'sexo' => 'M', 'peso_entrada' => 240.00, 'estado' => 'activo'],
+            ['codigo_interno' => $prefijo.'-004', 'especie' => 'bovino', 'categoria' => 'vaca_ordeno', 'proposito' => 'leche', 'raza' => 'Nelore', 'sexo' => 'H', 'peso_entrada' => 410.00, 'estado' => 'activo'],
+            ['codigo_interno' => $prefijo.'-005', 'especie' => 'ovino', 'categoria' => 'madre', 'proposito' => 'carne', 'raza' => 'Dorper', 'sexo' => 'H', 'peso_entrada' => 62.00, 'estado' => 'activo'],
+            ['codigo_interno' => $prefijo.'-006', 'especie' => 'bufalino', 'categoria' => 'vaca_ordeno', 'proposito' => 'leche', 'raza' => 'Murrah', 'sexo' => 'H', 'peso_entrada' => 395.00, 'estado' => 'vendido'],
         ])->map(fn (array $a, int $i) => Animal::create($a + [
             'inquilino_id' => $tenant,
             'fecha_nacimiento' => now()->subYears(3)->addMonths($i)->toDateString(),
         ]));
 
+        // --- Lotes de manejo ---
+        $loteOrdeno = Lote::create([
+            'inquilino_id' => $tenant,
+            'nombre' => 'Ordeño 1',
+            'tipo' => 'ordeno',
+            'notas' => 'Vacas en producción.',
+        ]);
+        $loteLevante = Lote::create([
+            'inquilino_id' => $tenant,
+            'nombre' => 'Levante',
+            'tipo' => 'levante',
+            'notas' => 'Destetados que se sacan para ceba.',
+        ]);
+
         $madre = $animales->firstWhere('sexo', 'H');
+        $madre?->update(['lote_id' => $loteOrdeno->id]);
 
         // --- Catalogo de vacunas del tenant ---
         $vacuna = Vacuna::create([
@@ -151,7 +167,8 @@ final class DatosDeEjemplo
             ]);
         }
 
-        $carne = $animales->firstWhere('tipo', 'Maute');
+        $carne = $animales->firstWhere('categoria', 'maute');
+        $carne?->update(['lote_id' => $loteLevante->id]);
         foreach ([60, 30, 5] as $i => $dias) {
             ProduccionCarne::create([
                 'inquilino_id' => $tenant,
@@ -168,7 +185,7 @@ final class DatosDeEjemplo
         Genealogia::create([
             'inquilino_id' => $tenant,
             'animal_id' => $madre->id,
-            'padre_id' => $animales->firstWhere('tipo', 'Padre')?->id,
+            'padre_id' => $animales->firstWhere('categoria', 'padre')?->id,
             'madre_id' => null,
             'observaciones' => 'Madre no registrada en el sistema.',
         ]);

@@ -16,12 +16,22 @@ class Animal extends Model
 
     protected $table = 'animales';
 
-    protected $fillable = ['inquilino_id', 'codigo_interno', 'categoria', 'raza', 'tipo', 'fecha_nacimiento', 'sexo', 'peso_entrada', 'estado'];
+    protected $fillable = [
+        'inquilino_id', 'lote_id', 'codigo_interno', 'especie', 'categoria', 'proposito',
+        'raza', 'hierro', 'numero_arete', 'fecha_nacimiento', 'fecha_compra', 'fecha_salida',
+        'sexo', 'peso_entrada', 'estado',
+    ];
 
     /** @return BelongsTo<Inquilino, $this> */
     public function inquilino(): BelongsTo
     {
         return $this->belongsto(Inquilino::class);
+    }
+
+    /** @return BelongsTo<Lote, $this> */
+    public function lote(): BelongsTo
+    {
+        return $this->belongsTo(Lote::class, 'lote_id');
     }
 
     /** @return HasOne<Genealogia, $this> */
@@ -84,6 +94,8 @@ class Animal extends Model
     {
         return [
             'fecha_nacimiento' => 'date',
+            'fecha_compra' => 'date',
+            'fecha_salida' => 'date',
             'peso_entrada' => 'decimal:2',
         ];
     }

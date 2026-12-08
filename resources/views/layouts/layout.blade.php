@@ -183,10 +183,17 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/genealogia">
-                                    <i class="fas fa-sitemap"></i> Genealogía
+                                <a class="nav-link" href="{{ route('lotes.index') }}">
+                                    <i class="fas fa-layer-group"></i> Lotes
                                 </a>
                             </li>
+                            @if(auth()->user()?->inquilino?->tieneModulo('genealogia'))
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/genealogia">
+                                        <i class="fas fa-sitemap"></i> Genealogía
+                                    </a>
+                                </li>
+                            @endif
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ url('/animales/etiquetas') }}">
                                     <i class="fas fa-barcode"></i> Etiquetas QR
@@ -206,6 +213,13 @@
                                     <i class="fas fa-credit-card"></i> Suscripción
                                 </a>
                             </li>
+                            @can('usuarios.gestionar')
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('configuracion.index') }}">
+                                        <i class="fas fa-sliders-h"></i> Configuración
+                                    </a>
+                                </li>
+                            @endcan
 
                        {{-- @endif --}}
                         

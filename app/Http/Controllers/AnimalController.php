@@ -54,7 +54,7 @@ class AnimalController extends Controller
 
     public function create()
     {
-        return view('animales.create');
+        return view('animales.create', ['lotes' => \App\Models\Lote::query()->orderBy('nombre')->get()]);
     }
 
     public function store(StoreAnimalRequest $request)
@@ -115,7 +115,10 @@ class AnimalController extends Controller
 
     public function edit(Animal $animal)
     {
-        return view('animales.edit', compact('animal'));
+        return view('animales.edit', [
+            'animal' => $animal,
+            'lotes' => \App\Models\Lote::query()->orderBy('nombre')->get(),
+        ]);
     }
 
     public function update(UpdateAnimalRequest $request, Animal $animal)

@@ -53,7 +53,8 @@ class LimitesYPlanesTest extends TestCase
     {
         return [
             'codigo_interno' => $codigo,
-            'categoria' => 'bovino',
+            'especie' => 'bovino',
+            'categoria' => 'madre',
             'raza' => 'Holstein',
             'sexo' => 'H',
             'fecha_nacimiento' => '2024-01-01',

@@ -4,12 +4,14 @@ use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
 use App\Http\Controllers\CompraController;
+use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\GastosController;
 use App\Http\Controllers\GenealogiController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InventarioInsumoController;
+use App\Http\Controllers\LoteController;
 use App\Http\Controllers\MovilizacionController;
 use App\Http\Controllers\NotificacionController;
 use App\Http\Controllers\PlataformaController;
@@ -129,8 +131,22 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
             ->name('usuarios.estado');
     });
 
+    // Genealogia: modulo opcional. Si la finca lo apaga, responde 404.
     Route::resource('genealogia', GenealogiController::class)
-        ->parameters(['genealogia' => 'genealogium']);
+        ->parameters(['genealogia' => 'genealogium'])
+        ->middleware('modulo:genealogia');
+
+    // Lotes de animales (ordeno, escotero, vaquera, levante...).
+    Route::get('lotes', [LoteController::class, 'index'])->name('lotes.index');
+    Route::post('lotes', [LoteController::class, 'store'])->name('lotes.store');
+    Route::put('lotes/{lote}', [LoteController::class, 'update'])->name('lotes.update');
+    Route::delete('lotes/{lote}', [LoteController::class, 'destroy'])->name('lotes.destroy');
+
+    // Configuracion de la finca: que modulos opcionales se usan.
+    Route::middleware('can:usuarios.gestionar')->group(function () {
+        Route::get('configuracion', [ConfiguracionController::class, 'index'])->name('configuracion.index');
+        Route::put('configuracion', [ConfiguracionController::class, 'actualizar'])->name('configuracion.actualizar');
+    });
 
     Route::resource('inventario', InventarioInsumoController::class)
         ->parameters(['inventario' => 'inventario']);

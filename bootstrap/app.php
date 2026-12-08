@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'registro-abierto' => \App\Http\Middleware\RegistroPublicoAbierto::class,
             // Sin suscripcion vigente la finca queda en solo lectura.
             'suscripcion' => \App\Http\Middleware\SuscripcionActiva::class,
+            // Modulos opcionales apagados por la finca (genealogia, aves...).
+            'modulo' => \App\Http\Middleware\ModuloActivo::class,
         ]);
 
         // Detras de un proxy inverso (balanceador, Cloudflare, nginx delante)

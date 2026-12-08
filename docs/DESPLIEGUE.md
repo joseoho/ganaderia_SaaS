@@ -431,3 +431,24 @@ php artisan ganaderia:operador "pagos@tudominio.com" "Nombre Apellido"   # crea 
   mensaje queda en `storage/logs/laravel.log`; en producción necesita SMTP.
   Si el correo falla, el comprobante igual queda guardado y el pago sigue su
   curso: el aviso nunca bloquea la subida.
+
+### Catalogo del animal, lotes e identificadores (fase 0, revision agronomica)
+
+- Tres campos separados, que antes estaban mezclados en uno:
+  **especie** (bovino, **bufalino**, ovino, caprino, porcino, equino, aves),
+  **categoria** (madre, padre, maute, novillo, ternero, vaca de ordeno, escotero,
+  descarte) y **proposito** (leche, carne, doble proposito, trabajo).
+- **Lotes** de animales (/lotes): ordeno, escotero, vaquera, levante, descarte,
+  engorde. El animal conserva su ficha y ademas pertenece a un lote.
+- Identificadores: **hierro/marca** y **numero de arete**. El chip no se usa: el
+  identificador es el **QR del arete** (ya existente); el codigo interno sigue
+  siendo la clave unica de la finca.
+- Fechas de **compra** y **salida** del animal.
+- Pesajes con **tipo**: al nacer, al destete, control mensual y a la venta (peso
+  al nacer y al destete sin tablas nuevas).
+- **Modulos por finca** (/configuracion, solo administrador): genealogia, aves,
+  pastoreo y arrime se encienden o apagan por finca. Apagado = 404 y no aparece
+  en el menu; los datos no se borran. La genealogia viene encendida y las demas
+  apagadas.
+- La plantilla de importacion de animales cambio de columnas: ahora lleva
+  especie, categoria, proposito, numero_arete y hierro.

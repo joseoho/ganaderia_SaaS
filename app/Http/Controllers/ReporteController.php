@@ -31,9 +31,9 @@ class ReporteController extends Controller
         $total_animales = Animal::where('inquilino_id', $inquilino)->count();
         $machos = Animal::where('inquilino_id', $inquilino)->where('sexo', 'M')->count();
         $hembras = Animal::where('inquilino_id', $inquilino)->where('sexo', 'H')->count();
-        $madres = Animal::where('inquilino_id', $inquilino)->where('tipo', 'Madre')->count();
-        $padres = Animal::where('inquilino_id', $inquilino)->where('tipo', 'Padre')->count();
-        $mautes = Animal::where('inquilino_id', $inquilino)->where('tipo', 'Maute')->count();
+        $madres = Animal::where('inquilino_id', $inquilino)->where('categoria', 'madre')->count();
+        $padres = Animal::where('inquilino_id', $inquilino)->where('categoria', 'padre')->count();
+        $mautes = Animal::where('inquilino_id', $inquilino)->where('categoria', 'maute')->count();
 
         $produccion_leche_total = ProduccionLeche::where('inquilino_id', $inquilino)
             ->when($desde, fn ($q) => $q->whereDate('fecha', '>=', $desde))

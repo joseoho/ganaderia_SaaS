@@ -26,7 +26,8 @@ class AnimalFactory extends Factory
             // inquilino_id si viene vacio, asi que fijarlo aqui manda.
             'inquilino_id' => $contexto->has() ? $contexto->id() : Inquilino::factory(),
             'codigo_interno' => 'ANI-'.fake()->unique()->numberBetween(1000, 99999),
-            'categoria' => fake()->randomElement(['bovino', 'equino', 'porcino']),
+            'especie' => fake()->randomElement(['bovino', 'bufalino', 'ovino']),
+            'categoria' => fake()->randomElement(['madre', 'maute', 'novillo']),
             'raza' => fake()->randomElement(['Holstein', 'Brahman', 'Angus', 'Charolais']),
             'fecha_nacimiento' => fake()->dateTimeBetween('-6 years', '-6 months')->format('Y-m-d'),
             'sexo' => fake()->randomElement(['M', 'H']),

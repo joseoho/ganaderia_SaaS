@@ -1,0 +1,35 @@
+@extends('layouts.layout')
+@section('title', 'Configuración de la finca')
+
+@section('content')
+
+<h1 class="h3 mb-4">Configuración de la finca</h1>
+
+@if(session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
+<div class="card shadow-sm p-4" style="max-width: 46rem">
+    <p class="text-muted">
+        Enciende solo los módulos que esta finca use. Los que estén apagados desaparecen del menú
+        (el módulo sigue instalado y se puede volver a encender cuando quieras; los datos no se borran).
+    </p>
+
+    <form method="POST" action="{{ route('configuracion.actualizar') }}">
+        @csrf
+        @method('PUT')
+
+        @foreach($modulos as $clave => $etiqueta)
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="mod-{{ $clave }}"
+                       name="{{ $clave }}" value="1"
+                       @if($inquilino->tieneModulo($clave)) checked @endif>
+                <label class="form-check-label" for="mod-{{ $clave }}">{{ $etiqueta }}</label>
+            </div>
+        @endforeach
+
+        <button class="btn btn-primary">Guardar configuración</button>
+    </form>
+</div>
+
+@endsection

@@ -14,7 +14,7 @@ class ProduccionCarne extends Model
 
     protected $table = 'produccion_carne';
 
-    protected $fillable = ['inquilino_id', 'animal_id', 'fecha', 'peso', 'peso_anterior', 'ganancia_diaria', 'observaciones'];
+    protected $fillable = ['inquilino_id', 'animal_id', 'fecha', 'tipo_pesaje', 'peso', 'peso_anterior', 'ganancia_diaria', 'observaciones'];
 
     /** @return BelongsTo<Animal, $this> */
     public function animal(): BelongsTo
