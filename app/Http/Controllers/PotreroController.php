@@ -13,9 +13,19 @@ class PotreroController extends Controller
 {
     public function index()
     {
-        $potreros = Potrero::where('inquilino_id', Auth::user()->inquilino_id)->get();
+        $potreros = Potrero::where('inquilino_id', Auth::user()->inquilino_id)
+            // Carga animal: cuantos animales estan DENTRO ahora mismo.
+            ->withCount(['animales as animales_dentro' => fn ($q) => $q->whereNull('fecha_salida')])
+            ->get();
 
-        return view('potreros.index', compact('potreros'));
+        // Labores (fumigacion, arreglo...) de cada potrero, las ultimas primero.
+        $labores = \App\Models\LaborPotrero::query()
+            ->whereIn('potrero_id', $potreros->pluck('id'))
+            ->orderByDesc('fecha')
+            ->get()
+            ->groupBy('potrero_id');
+
+        return view('potreros.index', compact('potreros', 'labores'));
     }
 
     public function create()

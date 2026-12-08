@@ -183,6 +183,16 @@
                                 </a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link" href="{{ route('palpados.index') }}">
+                                    <i class="fas fa-hand-paper"></i> Palpados
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('partos.index') }}">
+                                    <i class="fas fa-baby"></i> Partos y destete
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="{{ route('lotes.index') }}">
                                     <i class="fas fa-layer-group"></i> Lotes
                                 </a>

@@ -11,9 +11,12 @@ use App\Http\Controllers\GastosController;
 use App\Http\Controllers\GenealogiController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InventarioInsumoController;
+use App\Http\Controllers\LaborPotreroController;
 use App\Http\Controllers\LoteController;
 use App\Http\Controllers\MovilizacionController;
 use App\Http\Controllers\NotificacionController;
+use App\Http\Controllers\PalpadoController;
+use App\Http\Controllers\PartoController;
 use App\Http\Controllers\PlataformaController;
 use App\Http\Controllers\PotreroController;
 use App\Http\Controllers\ProduccionCarneController;
@@ -136,6 +139,18 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 1: lo que el agronomo usa a diario.
+    Route::get('palpados', [PalpadoController::class, 'index'])->name('palpados.index');
+    Route::post('palpados', [PalpadoController::class, 'store'])->name('palpados.store');
+    Route::delete('palpados/{palpado}', [PalpadoController::class, 'destroy'])->name('palpados.destroy');
+
+    Route::get('partos', [PartoController::class, 'index'])->name('partos.index');
+    Route::post('partos', [PartoController::class, 'store'])->name('partos.store');
+    Route::post('partos/{parto}/destetar', [PartoController::class, 'destetar'])->name('partos.destetar');
+    Route::delete('partos/{parto}', [PartoController::class, 'destroy'])->name('partos.destroy');
+
+    Route::post('potreros/{potrero}/labores', [LaborPotreroController::class, 'store'])->name('labores.store');
+    Route::delete('labores/{labor}', [LaborPotreroController::class, 'destroy'])->name('labores.destroy');
     // Lotes de animales (ordeno, escotero, vaquera, levante...).
     Route::get('lotes', [LoteController::class, 'index'])->name('lotes.index');
     Route::post('lotes', [LoteController::class, 'store'])->name('lotes.store');

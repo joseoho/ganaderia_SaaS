@@ -14,7 +14,7 @@ class Venta extends Model
 
     protected $table = 'ventas';
 
-    protected $fillable = ['inquilino_id', 'fecha', 'cliente', 'descripcion', 'monto_total'];
+    protected $fillable = ['inquilino_id', 'fecha', 'cliente', 'descripcion', 'cantidad', 'unidad', 'precio_unitario', 'monto_total'];
 
     /**
      * Aislamiento por ganaderia y asignacion automatica de inquilino_id:

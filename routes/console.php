@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // Avisos de vencimiento de la suscripcion, cada mañana.
 Schedule::command('suscripciones:avisar')->dailyAt('08:00');
+
+// Avisos de reproduccion: dejar de ordeñar, destete y partos proximos.
+Schedule::command('avisos:reproduccion')->dailyAt('07:30');

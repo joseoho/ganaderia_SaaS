@@ -21,6 +21,24 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
+                    <label class="form-label">Síntomas observados</label>
+                    <input type="text" name="sintomas" class="form-control" maxlength="255"
+                           placeholder="Ej: fiebre, cojera, no come">
+                    <small class="text-muted">Queda en el historial del animal.</small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Diagnóstico</label>
+                    <input type="text" name="diagnostico" class="form-control" maxlength="255"
+                           placeholder="Ej: mastitis clínica">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Temperatura (°C)</label>
+                    <input type="number" step="0.1" min="30" max="45" name="temperatura" class="form-control">
+                </div>
+
+                <div class="col-md-6 mb-3">
                     <label class="form-label font-weight-bold-label">Medicamento</label>
                     <input type="text" name="medicamento" class="form-control" 
                            placeholder="Nombre del medicamento" required>

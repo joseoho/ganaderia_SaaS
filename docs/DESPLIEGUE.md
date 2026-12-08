@@ -452,3 +452,22 @@ php artisan ganaderia:operador "pagos@tudominio.com" "Nombre Apellido"   # crea 
   apagadas.
 - La plantilla de importacion de animales cambio de columnas: ahora lleva
   especie, categoria, proposito, numero_arete y hierro.
+
+### Reproduccion, potreros y sanidad (fase 1, revision agronomica)
+
+- **Palpados** (/palpados): fecha, preñada o vacía, meses de preñez, veterinario y
+  observaciones. La **fecha probable de parto se calcula** (283 días de gestación)
+  y de ella sale la fecha de **dejar de ordeñar** (7 meses de preñez).
+- **Partos y destete** (/partos): fecha, cría, sexo, peso al nacer. Si se escribe
+  el código de la cría, el becerro se crea como animal del hato (categoría
+  ternero). El **destete** se registra con fecha y peso.
+- **Labores de potrero**: fumigación, arreglo, fertilización y siembra, con
+  historial, insumo y costo. En /potreros se ve además la **carga animal**
+  (animales dentro y aproximado por hectárea).
+- **Síntomas, diagnóstico y temperatura** en los tratamientos, para el historial
+  clínico del animal.
+- **Ventas con cantidad, unidad y precio unitario**, además del total (precio por
+  litro o por kilo).
+- Comando `avisos:reproduccion` (07:30): avisa de dejar de ordeñar a los 7 meses
+  de preñez, del destete pendiente y de los partos en los próximos 15 días.
+  Entra en el mismo cron de `schedule:run`.

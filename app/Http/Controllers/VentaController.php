@@ -45,6 +45,9 @@ class VentaController extends Controller
             'cliente' => $request->cliente,
             'descripcion' => $request->descripcion,
             'fecha' => $request->fecha,
+            'cantidad' => $request->cantidad,
+            'unidad' => $request->unidad,
+            'precio_unitario' => $request->precio_unitario,
             'monto_total' => $request->monto_total,
         ]);
 
