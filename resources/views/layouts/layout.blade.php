@@ -81,8 +81,8 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/produccion_leche">
-                                <i class="fas fa-clipboard-list"></i> Control por vaca
+                            <a class="nav-link" href="{{ route('leche.control.index') }}">
+                                <i class="fas fa-clipboard-list"></i> Control lechero
                             </a>
                         </li>
                         

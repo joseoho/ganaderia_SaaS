@@ -484,3 +484,19 @@ el dato primario dejo de ser «produccion por animal»:
   litros del dia. Tabla de los ultimos 30 dias con L/vaca y litros para vender.
 - Turno unico para las fincas que ordenan una sola vez al dia.
 - La pantalla vieja de «Produccion Leche» queda como **Control por vaca** (fase 2B).
+
+### Control lechero (fase 2B)
+
+El registro por vaca pasa a ser el **control lechero**: se pesa el ordeño completo
+de todas las vacas en ordeño, 2-4 veces al mes, no todos los dias.
+
+- **/leche/control**: controles hechos (vacas, litros, litros por vaca) y
+  **ranking** del ultimo control con el % del total.
+- **Nuevo control**: se listan las vacas del **lote de ordeño** (si no hay lote,
+  las marcadas como vaca de ordeño) y se anotan los litros. Dejar en blanco las
+  que no se midieron. Si ese dia ya habia control, se **corrige**, no se duplica.
+- **Detalle del control**: litros, % del total, y **variacion contra el control
+  anterior**; las que caen mas del 15% salen en rojo.
+- `produccion_leche.tipo_registro` distingue las filas del control (`control`) de
+  los registros sueltos (`individual`), asi los informes viejos y la importacion
+  siguen funcionando.

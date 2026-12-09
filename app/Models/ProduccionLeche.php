@@ -12,6 +12,12 @@ class ProduccionLeche extends Model
     use BelongsToTenant;
     use HasFactory;
 
+    /** Un control lechero (2-4 veces al mes, todas las vacas el mismo dia). */
+    public const TIPO_CONTROL = 'control';
+
+    /** Registro suelto por vaca, cargado a mano o por importacion. */
+    public const TIPO_INDIVIDUAL = 'individual';
+
     protected $table = 'produccion_leche';
 
     protected $fillable = [
@@ -20,6 +26,7 @@ class ProduccionLeche extends Model
         'fecha',
         'turno',
         'litros',
+        'tipo_registro',
         'litros_anteriores',
         'variacion',
         'observaciones',

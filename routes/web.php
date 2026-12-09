@@ -5,6 +5,7 @@ use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ConfiguracionController;
+use App\Http\Controllers\ControlLecheroController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\GastosController;
@@ -140,6 +141,11 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 2B: control lechero (pesaje por vaca 2-4 veces al mes).
+    Route::get('leche/control', [ControlLecheroController::class, 'index'])->name('leche.control.index');
+    Route::get('leche/control/nuevo', [ControlLecheroController::class, 'crear'])->name('leche.control.crear');
+    Route::post('leche/control', [ControlLecheroController::class, 'store'])->name('leche.control.store');
+    Route::get('leche/control/{fecha}', [ControlLecheroController::class, 'show'])->name('leche.control.show');
     // Fase 2A: la leche se mide por tanque, una fila por turno.
     Route::get('leche/tanque', [ProduccionTanqueController::class, 'index'])->name('leche.tanque.index');
     Route::post('leche/tanque', [ProduccionTanqueController::class, 'store'])->name('leche.tanque.store');
