@@ -40,64 +40,14 @@
             <div class="card shadow-sm p-3 text-center">
                 <i class="fas fa-tint fa-2x text-info"></i>
                 <h4 class="mt-2">{{ number_format($totalLeche, 2) }} L</h4>
-                <p class="text-muted">Producción de leche</p>
-                <a href="{{ route('reportes.leche') }}" class="btn btn-sm btn-info">Ver reporte</a>
+                <p class="text-muted">Reporte de leche del mes</p>
+                <a href="{{ route('reportes.leche_tanque') }}" class="btn btn-sm btn-info">Ver reporte</a>
             </div>
         </div>
 
     </div>
 
-    {{-- LECHE DEL MES: tanque, arrime y por cobrar --}}
-    <div class="row mb-4">
-        <div class="col-12 d-flex justify-content-between align-items-center mb-1">
-            <h5 class="mb-0">Leche del mes</h5>
-            <a href="{{ route('reportes.leche_tanque') }}" class="btn btn-sm btn-outline-primary">
-                <i class="fas fa-file-invoice"></i> Reporte completo del mes
-            </a>
-        </div>
-
-        <div class="col-md-3 mb-3">
-            <div class="card shadow-sm p-3 text-center h-100">
-                <i class="fas fa-wine-bottle fa-2x text-info"></i>
-                <h4 class="mt-2">{{ number_format($litrosTanqueMes, 0, ',', '.') }} L</h4>
-                <p class="text-muted mb-2">Producidos en el tanque</p>
-                <a href="{{ route('leche.tanque.index') }}" class="btn btn-sm btn-outline-info">Ordeño del día</a>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-3">
-            <div class="card shadow-sm p-3 text-center h-100">
-                <i class="fas fa-truck fa-2x text-primary"></i>
-                <h4 class="mt-2">{{ number_format($entregadosMes, 0, ',', '.') }} L</h4>
-                <p class="text-muted mb-2">Entregados (arrime)</p>
-                @can('dinero.ver')
-                    <a href="{{ route('leche.arrime.index') }}" class="btn btn-sm btn-outline-primary">Ver entregas</a>
-                @endcan
-            </div>
-        </div>
-
-        @can('dinero.ver')
-            <div class="col-md-3 mb-3">
-                <div class="card shadow-sm p-3 text-center h-100">
-                    <i class="fas fa-hand-holding-usd fa-2x text-danger"></i>
-                    <h4 class="mt-2 text-danger">${{ number_format($pendienteCobro, 2, ',', '.') }}</h4>
-                    <p class="text-muted mb-2">Pendiente de cobro</p>
-                    <a href="{{ route('leche.arrime.index') }}" class="btn btn-sm btn-outline-danger">Cobrar</a>
-                </div>
-            </div>
-        @endcan
-
-        <div class="col-md-3 mb-3">
-            <div class="card shadow-sm p-3 text-center h-100">
-                <i class="fas fa-clipboard-check fa-2x text-success"></i>
-                <h4 class="mt-2">Control lechero</h4>
-                <p class="text-muted mb-2">Pesaje por vaca</p>
-                <a href="{{ route('leche.control.index') }}" class="btn btn-sm btn-outline-success">Ver controles</a>
-            </div>
-        </div>
-    </div>
-
-    {{-- TARJETA DE POTREROS --}}
+{{-- TARJETA DE POTREROS --}}
     <div class="row mb-4">
         <div class="col-md-3">
             <div class="card shadow-sm p-3 text-center">

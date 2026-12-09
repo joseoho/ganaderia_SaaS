@@ -531,3 +531,9 @@ quien tiene el permiso `dinero.ver`.
 - **Serie de los ultimos 6 meses** (producido, entregado, cobrado) y **detalle
   por dia** con mañana, tarde, total, vacas y litros por vaca.
 - Selector de mes (?mes=2026-11) y boton **Imprimir** con estilos de impresion.
+
+- **Filtros para el propietario**: rango de fechas (desde/hasta, por defecto el mes
+  en curso), **empresa que compra** y **solo entregas pendientes de cobro**.
+  Accesos rapidos «Este mes» y «Mes pasado», y boton **Imprimir**.
+- En el **Dashboard de Reportes** solo hay una tarjeta («Reporte de leche del
+  mes») que abre este reporte; el dia a dia del tanque vive en su propia pantalla.
