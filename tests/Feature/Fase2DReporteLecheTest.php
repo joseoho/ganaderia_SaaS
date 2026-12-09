@@ -133,4 +133,52 @@ class Fase2DReporteLecheTest extends TestCase
             ->assertOk()
             ->assertSee(now()->format('Y'));
     }
+
+    public function test_el_dashboard_de_reportes_muestra_la_leche_del_mes(): void
+    {
+        $admin = $this->admin();
+
+        ProduccionTanque::create([
+            'inquilino_id' => $admin->inquilino_id,
+            'fecha' => now()->toDateString(),
+            'turno' => 'manana',
+            'litros' => 640,
+            'vacas_ordenadas' => 58,
+        ]);
+
+        EntregaLeche::create([
+            'inquilino_id' => $admin->inquilino_id,
+            'fecha' => now()->toDateString(),
+            'cliente' => 'Lácteos del Sur',
+            'litros' => 600,
+            'precio_litro' => 0.45,
+            'moneda' => 'USD',
+            'monto_total' => 270,
+            'estado' => 'pendiente',
+        ]);
+
+        $respuesta = $this->actingAs($admin)->get('/dashboard-reportes');
+
+        $respuesta->assertOk();
+        $respuesta->assertSee('Leche del mes');
+        $respuesta->assertSee('640 L');
+        $respuesta->assertSee('600 L');
+        $respuesta->assertSee('270,00');
+        $respuesta->assertSee(route('reportes.leche_tanque'), false);
+    }
+
+    public function test_el_dashboard_no_ensena_el_por_cobrar_a_quien_no_ve_dinero(): void
+    {
+        $admin = $this->admin();
+        $usuario = User::factory()->create([
+            'inquilino_id' => $admin->inquilino_id,
+            'rol' => 'usuario',
+        ]);
+
+        $respuesta = $this->actingAs($usuario)->get('/dashboard-reportes');
+
+        $respuesta->assertOk();
+        $respuesta->assertSee('Leche del mes');
+        $respuesta->assertDontSee('Pendiente de cobro');
+    }
 }

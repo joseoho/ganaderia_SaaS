@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Animal;
 use App\Models\AnimalPotrero;
 use App\Models\Compra;
+use App\Models\EntregaLeche;
 use App\Models\Gastos;
 use App\Models\Genealogia;
 use App\Models\InventarioInsumo;
@@ -12,6 +13,7 @@ use App\Models\Movilizacion;
 use App\Models\Potrero;
 use App\Models\ProduccionCarne;
 use App\Models\ProduccionLeche;
+use App\Models\ProduccionTanque;
 use App\Models\RegistroVacuna;
 use App\Models\Reproduccion;
 use App\Models\Tratamiento;
@@ -287,6 +289,19 @@ class ReporteController extends Controller
         $totalVentas = Venta::where('inquilino_id', $inquilino)->count();
         $totalCarne = ProduccionCarne::where('inquilino_id', $inquilino)->sum('ganancia_diaria');
         $totalLeche = ProduccionLeche::where('inquilino_id', $inquilino)->sum('litros');
+        // Leche del mes medida en el tanque y lo que falta por cobrar del arrime.
+        $litrosTanqueMes = (float) ProduccionTanque::query()
+            ->whereBetween('fecha', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
+            ->sum('litros');
+
+        $entregadosMes = (float) EntregaLeche::query()
+            ->whereBetween('fecha', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
+            ->sum('litros');
+
+        $pendienteCobro = (float) EntregaLeche::query()
+            ->where('estado', EntregaLeche::PENDIENTE)
+            ->sum('monto_total');
+
         $totalPotreros = Potrero::where('inquilino_id', $inquilino)->count();
         $totalAnimales = Animal::where('inquilino_id', $inquilino)->count();
 
@@ -316,7 +331,8 @@ class ReporteController extends Controller
 
         return view('reportes.dashboard', compact(
             'totalCompras', 'totalVentas', 'totalCarne', 'totalLeche',
-            'totalPotreros', 'produccionTotal', 'totalAnimales'
+            'totalPotreros', 'produccionTotal', 'totalAnimales',
+            'litrosTanqueMes', 'entregadosMes', 'pendienteCobro'
         ));
     }
 }
