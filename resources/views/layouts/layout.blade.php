@@ -76,8 +76,13 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="{{ route('leche.tanque.index') }}">
+                                <i class="fas fa-wine-bottle"></i> Ordeño (tanque)
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="/produccion_leche">
-                                <i class="fas fa-wine-bottle"></i> Producción Leche
+                                <i class="fas fa-clipboard-list"></i> Control por vaca
                             </a>
                         </li>
                         

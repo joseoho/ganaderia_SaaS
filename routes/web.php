@@ -21,6 +21,7 @@ use App\Http\Controllers\PlataformaController;
 use App\Http\Controllers\PotreroController;
 use App\Http\Controllers\ProduccionCarneController;
 use App\Http\Controllers\ProduccionLecheController;
+use App\Http\Controllers\ProduccionTanqueController;
 use App\Http\Controllers\RegistroVacunaController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ReproduccionController;
@@ -139,6 +140,10 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 2A: la leche se mide por tanque, una fila por turno.
+    Route::get('leche/tanque', [ProduccionTanqueController::class, 'index'])->name('leche.tanque.index');
+    Route::post('leche/tanque', [ProduccionTanqueController::class, 'store'])->name('leche.tanque.store');
+    Route::delete('leche/tanque/{tanque}', [ProduccionTanqueController::class, 'destroy'])->name('leche.tanque.destroy');
     // Fase 1: lo que el agronomo usa a diario.
     Route::get('palpados', [PalpadoController::class, 'index'])->name('palpados.index');
     Route::post('palpados', [PalpadoController::class, 'store'])->name('palpados.store');

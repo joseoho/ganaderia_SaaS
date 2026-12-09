@@ -471,3 +471,16 @@ php artisan ganaderia:operador "pagos@tudominio.com" "Nombre Apellido"   # crea 
 - Comando `avisos:reproduccion` (07:30): avisa de dejar de ordeñar a los 7 meses
   de preñez, del destete pendiente y de los partos en los próximos 15 días.
   Entra en el mismo cron de `schedule:run`.
+
+### Leche por tanque (fase 2A)
+
+La finca mide el tanque a diario y pesa por vaca solo 2-4 veces al mes, asi que
+el dato primario dejo de ser «produccion por animal»:
+
+- **/leche/tanque** (menu «Ordeño (tanque)»): una fila por turno con litros,
+  vacas ordeñadas y litros para terneros/queso (autoconsumo). Volver a guardar el
+  mismo turno **corrige** el registro, no lo duplica.
+- Indicadores del mes: litros totales, **litros por vaca**, turnos anotados hoy y
+  litros del dia. Tabla de los ultimos 30 dias con L/vaca y litros para vender.
+- Turno unico para las fincas que ordenan una sola vez al dia.
+- La pantalla vieja de «Produccion Leche» queda como **Control por vaca** (fase 2B).
