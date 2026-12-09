@@ -85,6 +85,13 @@
                                 <i class="fas fa-clipboard-list"></i> Control lechero
                             </a>
                         </li>
+                        @can('dinero.ver')
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('leche.arrime.index') }}">
+                                    <i class="fas fa-truck"></i> Arrime de leche
+                                </a>
+                            </li>
+                        @endcan
                         
                         <!-- Dinero: solo quien tiene el permiso (ver MatrizDePermisos) -->
                        {{-- Compras y gastos son dos cosas distintas: una compra

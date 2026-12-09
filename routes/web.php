@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
+use App\Http\Controllers\ArrimeLecheController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\ControlLecheroController;
@@ -141,6 +142,13 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 2C: arrime de leche (entrega a la empresa y su cobro). Es dinero.
+    Route::middleware('can:dinero.ver')->group(function () {
+        Route::get('leche/arrime', [ArrimeLecheController::class, 'index'])->name('leche.arrime.index');
+        Route::post('leche/arrime', [ArrimeLecheController::class, 'store'])->name('leche.arrime.store');
+        Route::post('leche/arrime/{entrega}/cobrar', [ArrimeLecheController::class, 'cobrar'])->name('leche.arrime.cobrar');
+        Route::delete('leche/arrime/{entrega}', [ArrimeLecheController::class, 'destroy'])->name('leche.arrime.destroy');
+    });
     // Fase 2B: control lechero (pesaje por vaca 2-4 veces al mes).
     Route::get('leche/control', [ControlLecheroController::class, 'index'])->name('leche.control.index');
     Route::get('leche/control/nuevo', [ControlLecheroController::class, 'crear'])->name('leche.control.crear');

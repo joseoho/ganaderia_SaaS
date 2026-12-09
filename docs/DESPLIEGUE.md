@@ -500,3 +500,21 @@ de todas las vacas en ordeño, 2-4 veces al mes, no todos los dias.
 - `produccion_leche.tipo_registro` distingue las filas del control (`control`) de
   los registros sueltos (`individual`), asi los informes viejos y la importacion
   siguen funcionando.
+
+### Arrime de leche (fase 2C)
+
+Lo que se entrega a la empresa que compra, con su cobro. Es dinero: solo lo ve
+quien tiene el permiso `dinero.ver`.
+
+- **/leche/arrime**: entregas con fecha, empresa, litros, precio por litro, monto,
+  estado (pendiente/pagado) y fecha de pago.
+- Indicadores: **pendiente de cobro**, cobrado del mes, litros entregados y
+  **precio promedio por litro**.
+- **Balance del mes**: compara lo que dejo el tanque (produccion menos
+  autoconsumo) contra lo entregado, y dice cuanto falta por registrar o si se
+  entrego mas de lo que se produjo.
+- Boton «Cobrado»: marca la entrega como pagada y **crea su venta una sola vez**
+  para que el ingreso aparezca en los informes de dinero. Si se elimina la
+  entrega, se retira tambien su venta.
+- Moneda por entrega (USD, VES, COP); la conversion a base USD llega con la
+  multimoneda (fase 4).
