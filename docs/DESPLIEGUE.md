@@ -518,3 +518,16 @@ quien tiene el permiso `dinero.ver`.
   entrega, se retira tambien su venta.
 - Moneda por entrega (USD, VES, COP); la conversion a base USD llega con la
   multimoneda (fase 4).
+
+### Reporte de leche (fase 2D)
+
+- **/reportes/leche-tanque** (o Reportes > «Reporte de leche (mes)»): el mes
+  completo en una pantalla, imprimible.
+- Produccion: litros producidos, **litros para vender** (sin autoconsumo),
+  litros por vaca y dias con ordeño anotado.
+- Controles lecheros del mes: cuantos, vacas medidas y promedio por vaca.
+- Arrime (solo con `dinero.ver`): litros entregados, **precio promedio por
+  litro**, cobrado y **pendiente de cobro**, mas el balance contra lo producido.
+- **Serie de los ultimos 6 meses** (producido, entregado, cobrado) y **detalle
+  por dia** con mañana, tarde, total, vacas y litros por vaca.
+- Selector de mes (?mes=2026-11) y boton **Imprimir** con estilos de impresion.

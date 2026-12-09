@@ -161,7 +161,13 @@
                                 <ul class="dropdown-menu" aria-labelledby="reportesDropdown">
 
                                     <li>
-                                        <a class="dropdown-item" href="{{ route('reporte.general') }}">
+                                        <a class="dropdown-item" href="{{ route('reportes.leche_tanque') }}">
+                                        🥛 Reporte de leche (mes)
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('leche.tanque.index') }}">
+                                        🪣 Ordeño del día
+                                    </a>
+                                                                        <a class="dropdown-item" href="{{ route('reporte.general') }}">
                                             📄 Reporte General
                                         </a>
                                     </li>

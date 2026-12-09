@@ -12,6 +12,12 @@ use Illuminate\Database\Eloquent\Model;
  * día, promedio por turno y la tendencia del mes. El detalle por vaca es el
  * control lechero, que va aparte.
  */
+/**
+ * @property \Carbon\Carbon $fecha
+ * @property string $litros
+ * @property string $litros_autoconsumo
+ * @property int|null $vacas_ordenadas
+ */
 class ProduccionTanque extends Model
 {
     use BelongsToTenant;

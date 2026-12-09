@@ -26,6 +26,7 @@ use App\Http\Controllers\ProduccionLecheController;
 use App\Http\Controllers\ProduccionTanqueController;
 use App\Http\Controllers\RegistroVacunaController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\ReporteLecheTanqueController;
 use App\Http\Controllers\ReproduccionController;
 use App\Http\Controllers\SuscripcionController;
 use App\Http\Controllers\TratamientoController;
@@ -251,6 +252,10 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
 
     // Reporte producción leche
     Route::get('reportes/leche', [ReporteController::class, 'reporteLeche'])->name('reportes.leche');
+    // Reporte de leche del tanque: produccion, controles y arrime del mes.
+    Route::get('reportes/leche-tanque', [ReporteLecheTanqueController::class, 'index'])
+        ->middleware('can:reportes.ver')
+        ->name('reportes.leche_tanque');
     Route::get('reportes/leche/generar', [ReporteController::class, 'generarLeche'])->name('reportes.leche.generar');
 
     // Reporte Financiero
