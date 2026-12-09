@@ -24,9 +24,21 @@ class ProduccionTanqueController extends Controller
     {
         $inquilino = Auth::user()->inquilino_id;
 
-        $fecha = $request->filled('fecha')
-            ? Carbon::parse((string) $request->input('fecha'))->startOfDay()
-            : now()->startOfDay();
+        // Si la fecha viene vacia, mal escrita o del futuro, se usa hoy: un
+        // valor raro en la URL no debe romper la pantalla ni mentir.
+        $fecha = now()->startOfDay();
+
+        if ($request->filled('fecha')) {
+            try {
+                $pedida = Carbon::parse((string) $request->input('fecha'))->startOfDay();
+
+                if ($pedida->lessThanOrEqualTo(now()->startOfDay())) {
+                    $fecha = $pedida;
+                }
+            } catch (\Throwable) {
+                // Se queda con hoy.
+            }
+        }
 
         $delDia = ProduccionTanque::query()
             ->whereDate('fecha', $fecha->toDateString())
@@ -55,6 +67,7 @@ class ProduccionTanqueController extends Controller
             'turnos' => ProduccionTanque::TURNOS,
             'litrosMes' => $litrosMes,
             'litrosPorVacaMes' => $vacasMes > 0 ? round($litrosMes / $vacasMes, 2) : null,
+            'esHoy' => $fecha->isSameDay(now()),
         ]);
     }
 

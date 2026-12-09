@@ -40,6 +40,27 @@ class Formato
     }
 
     /**
+     * Fecha para leer en pantalla: 07/12/2026.
+     *
+     * `fecha()` devuelve Y-m-d porque es la que se pone en los <input
+     * type="date">; usarla para mostrar dejaba «2026-12-07» en las tablas.
+     */
+    public static function fechaHumana(mixed $valor): string
+    {
+        if ($valor === null || $valor === '') {
+            return '—';
+        }
+
+        try {
+            $fecha = $valor instanceof DateTimeInterface ? $valor : Carbon::parse($valor);
+        } catch (Throwable) {
+            return '—';
+        }
+
+        return $fecha->format('d/m/Y');
+    }
+
+    /**
      * Fecha y hora para <input type="datetime-local"> (Y-m-d\TH:i).
      */
     public static function fechaHora(mixed $valor): string

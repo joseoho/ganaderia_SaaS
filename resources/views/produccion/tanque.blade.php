@@ -3,13 +3,25 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-1">
-    <h2 class="mb-0">Ordeño del día</h2>
-    <form method="GET" action="{{ route('leche.tanque.index') }}" class="d-flex gap-2">
-        <input type="date" name="fecha" class="form-control form-control-sm"
-               value="{{ $fecha->toDateString() }}" max="{{ now()->toDateString() }}">
-        <button class="btn btn-sm btn-outline-secondary">Ver día</button>
-    </form>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+    <h2 class="mb-0">Ordeño del {{ \App\Support\Formato::fechaHumana($fecha) }}</h2>
+    <div class="d-flex align-items-center gap-1">
+        <a href="{{ route('leche.tanque.index', ['fecha' => $fecha->copy()->subDay()->toDateString()]) }}"
+           class="btn btn-sm btn-outline-secondary" title="Día anterior">←</a>
+
+        <form method="GET" action="{{ route('leche.tanque.index') }}" class="d-flex gap-2">
+            <input type="date" name="fecha" class="form-control form-control-sm"
+                   value="{{ $fecha->toDateString() }}" max="{{ now()->toDateString() }}"
+                   onchange="this.form.submit()">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Ver día</button>
+        </form>
+
+        @if(! $esHoy)
+            <a href="{{ route('leche.tanque.index', ['fecha' => $fecha->copy()->addDay()->toDateString()]) }}"
+               class="btn btn-sm btn-outline-secondary" title="Día siguiente">→</a>
+            <a href="{{ route('leche.tanque.index') }}" class="btn btn-sm btn-outline-primary">Hoy</a>
+        @endif
+    </div>
 </div>
 <p class="text-muted">
     Se anota lo que dio el tanque en cada turno: litros y vacas ordeñadas. El detalle por vaca es el
@@ -39,18 +51,24 @@
     </div>
     <div class="col-6 col-md-3">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Turnos anotados hoy</div>
+            <div class="text-muted small">Turnos anotados {{ $esHoy ? "hoy" : "ese día" }}</div>
             <h4 class="mb-0">{{ $delDia->count() }} / 2</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Litros de hoy</div>
+            <div class="text-muted small">Litros {{ $esHoy ? "de hoy" : "del día" }}</div>
             <h4 class="mb-0">{{ number_format((float) $delDia->sum('litros'), 0, ',', '.') }} L</h4>
         </div></div>
     </div>
 </div>
 
+@if($delDia->isEmpty())
+    <div class="alert alert-warning">
+        No hay ordeños anotados el {{ \App\Support\Formato::fechaHumana($fecha) }}.
+        @if($esHoy) Anota el turno de la mañana o de la tarde aquí abajo. @endif
+    </div>
+@endif
 {{-- Los dos turnos del día --}}
 <div class="row g-3 mb-4">
     @foreach(['manana', 'tarde'] as $turno)
@@ -165,7 +183,7 @@
             <tbody>
             @forelse($ultimos as $registro)
                 <tr>
-                    <td>{{ \App\Support\Formato::fecha($registro->fecha) }}</td>
+                    <td>{{ \App\Support\Formato::fechaHumana($registro->fecha) }}</td>
                     <td>{{ $registro->etiquetaTurno() }}</td>
                     <td class="text-end">{{ number_format((float) $registro->litros, 1, ',', '.') }}</td>
                     <td class="text-end">{{ $registro->vacas_ordenadas ?? '—' }}</td>

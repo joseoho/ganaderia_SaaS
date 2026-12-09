@@ -34,7 +34,7 @@
                     <tbody>
                     @forelse($partos as $parto)
                         <tr>
-                            <td>{{ \App\Support\Formato::fecha($parto->fecha) }}</td>
+                            <td>{{ \App\Support\Formato::fechaHumana($parto->fecha) }}</td>
                             <td>{{ $parto->animal?->codigo_interno }}</td>
                             <td>
                                 {{ $parto->cria_codigo ?: '—' }}
@@ -45,7 +45,7 @@
                             <td>{{ $parto->peso_nacimiento ? $parto->peso_nacimiento.' kg' : '—' }}</td>
                             <td>
                                 @if($parto->estaDestetado())
-                                    {{ \App\Support\Formato::fecha($parto->fecha_destete) }}
+                                    {{ \App\Support\Formato::fechaHumana($parto->fecha_destete) }}
                                     @if($parto->peso_destete)<span class="text-muted small">({{ $parto->peso_destete }} kg)</span>@endif
                                 @else
                                     <form method="POST" action="{{ route('partos.destetar', $parto) }}" class="d-flex gap-1">

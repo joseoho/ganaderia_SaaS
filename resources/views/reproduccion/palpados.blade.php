@@ -34,7 +34,7 @@
                     <tbody>
                     @forelse($palpados as $palpado)
                         <tr>
-                            <td>{{ \App\Support\Formato::fecha($palpado->fecha) }}</td>
+                            <td>{{ \App\Support\Formato::fechaHumana($palpado->fecha) }}</td>
                             <td>{{ $palpado->animal?->codigo_interno }}</td>
                             <td>
                                 @if($palpado->estaPrenada())
@@ -43,8 +43,8 @@
                                     <span class="badge bg-secondary">Vacía</span>
                                 @endif
                             </td>
-                            <td>{{ $palpado->fecha_probable_parto ? \App\Support\Formato::fecha($palpado->fecha_probable_parto) : '—' }}</td>
-                            <td>{{ $palpado->fechaDejarDeOrdenar() ? \App\Support\Formato::fecha($palpado->fechaDejarDeOrdenar()) : '—' }}</td>
+                            <td>{{ $palpado->fecha_probable_parto ? \App\Support\Formato::fechaHumana($palpado->fecha_probable_parto) : '—' }}</td>
+                            <td>{{ $palpado->fechaDejarDeOrdenar() ? \App\Support\Formato::fechaHumana($palpado->fechaDejarDeOrdenar()) : '—' }}</td>
                             <td class="text-end">
                                 <form method="POST" action="{{ route('palpados.destroy', $palpado) }}">
                                     @csrf

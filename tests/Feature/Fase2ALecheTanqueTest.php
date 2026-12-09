@@ -143,4 +143,46 @@ class Fase2ALecheTanqueTest extends TestCase
 
         $this->assertSame(1, ProduccionTanque::count());
     }
+
+    public function test_el_filtro_por_fecha_muestra_el_dia_consultado(): void
+    {
+        $admin = $this->admin();
+
+        ProduccionTanque::create([
+            'inquilino_id' => $admin->inquilino_id,
+            'fecha' => '2026-12-07',
+            'turno' => 'manana',
+            'litros' => 630,
+            'vacas_ordenadas' => 58,
+        ]);
+        ProduccionTanque::create([
+            'inquilino_id' => $admin->inquilino_id,
+            'fecha' => now()->toDateString(),
+            'turno' => 'manana',
+            'litros' => 640,
+            'vacas_ordenadas' => 58,
+        ]);
+
+        $respuesta = $this->actingAs($admin)->get('/leche/tanque?fecha=2026-12-07');
+
+        $respuesta->assertOk();
+        // El titulo y las tarjetas hablan del dia consultado, no de hoy.
+        $respuesta->assertSee('Ordeño del 07/12/2026');
+        $respuesta->assertSee('Litros del día');
+        // Y el boton para volver a hoy aparece.
+        $respuesta->assertSee('Hoy');
+    }
+
+    public function test_una_fecha_invalida_o_futura_cae_en_hoy_sin_romper(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->get('/leche/tanque?fecha=no-es-una-fecha')
+            ->assertOk()
+            ->assertSee('Ordeño del '.now()->format('d/m/Y'));
+
+        $this->actingAs($admin)->get('/leche/tanque?fecha=2099-01-01')
+            ->assertOk()
+            ->assertSee('Ordeño del '.now()->format('d/m/Y'));
+    }
 }

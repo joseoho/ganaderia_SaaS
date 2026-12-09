@@ -48,7 +48,7 @@
                     <div class="d-flex justify-content-between small">
                         <span>
                             {{ \App\Models\LaborPotrero::TIPOS[$labor->tipo] ?? $labor->tipo }}
-                            · {{ \App\Support\Formato::fecha($labor->fecha) }}
+                            · {{ \App\Support\Formato::fechaHumana($labor->fecha) }}
                         </span>
                         <form method="POST" action="{{ route('labores.destroy', $labor) }}">
                             @csrf

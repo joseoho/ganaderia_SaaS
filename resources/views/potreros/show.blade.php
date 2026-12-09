@@ -23,8 +23,8 @@
             <p class="mb-1"><strong>Tamaño:</strong> {{ $potrero->tamano }} ha</p>
             <p class="mb-1"><strong>Tipo de pasto:</strong> {{ $potrero->tipo_pasto }}</p>
             <p class="mb-1"><strong>Estado:</strong> {{ ucfirst($potrero->estado ?? '') }}</p>
-            <p class="mb-1"><strong>Último ingreso:</strong> {{ \App\Support\Formato::fecha($potrero->fecha_ultimo_ingreso) }}</p>
-            <p class="mb-3"><strong>Último descanso:</strong> {{ \App\Support\Formato::fecha($potrero->fecha_ultimo_descanso) }}</p>
+            <p class="mb-1"><strong>Último ingreso:</strong> {{ \App\Support\Formato::fechaHumana($potrero->fecha_ultimo_ingreso) }}</p>
+            <p class="mb-3"><strong>Último descanso:</strong> {{ \App\Support\Formato::fechaHumana($potrero->fecha_ultimo_descanso) }}</p>
 
             <div class="alert alert-light border mb-3">
                 <div class="d-flex justify-content-between">
@@ -53,7 +53,7 @@
                         <li class="list-group-item px-0">
                             {{ $a->animal?->codigo_interno }} — {{ $a->animal?->raza }}
                             <span class="text-muted float-end small">
-                                Entrada: {{ \App\Support\Formato::fecha($a->fecha_entrada) }}
+                                Entrada: {{ \App\Support\Formato::fechaHumana($a->fecha_entrada) }}
                             </span>
                         </li>
                     @endforeach
@@ -111,7 +111,7 @@
                     <tbody>
                     @forelse($labores as $labor)
                         <tr>
-                            <td>{{ \App\Support\Formato::fecha($labor->fecha) }}</td>
+                            <td>{{ \App\Support\Formato::fechaHumana($labor->fecha) }}</td>
                             <td>{{ \App\Models\LaborPotrero::TIPOS[$labor->tipo] ?? $labor->tipo }}</td>
                             <td class="small">{{ $labor->insumo ?: '—' }}</td>
                             <td class="text-end">{{ $labor->costo ? '$'.number_format((float) $labor->costo, 2) : '—' }}</td>
@@ -175,8 +175,8 @@
                         <tbody>
                             @foreach($rotaciones as $r)
                                 <tr>
-                                    <td>{{ \App\Support\Formato::fecha($r->fecha_entrada) }}</td>
-                                    <td>{{ \App\Support\Formato::fecha($r->fecha_salida) }}</td>
+                                    <td>{{ \App\Support\Formato::fechaHumana($r->fecha_entrada) }}</td>
+                                    <td>{{ \App\Support\Formato::fechaHumana($r->fecha_salida) }}</td>
                                     <td>{{ $r->dias_ocupacion }}</td>
                                     <td>{{ $r->carga_animal }} animales/ha</td>
                                 </tr>
