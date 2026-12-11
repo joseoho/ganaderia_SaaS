@@ -556,3 +556,27 @@ quien tiene el permiso `dinero.ver`.
 - `ganancia_diaria` con tres decimales.
 - Comando de reparacion **`php artisan pesajes:recalcular`** (opcional `--finca=`)
   para arreglar cadenas cargadas antes de esta fase. Es idempotente.
+
+### Ganado por negocio / a partir pasto (fase 3)
+
+Modulo **opcional por finca** (se enciende en Configuracion). Para cuando se
+entrega ganado a un tercero que lo ceba y la ganancia se reparte.
+
+- **/pastoreos**: negocios con tercero, fecha de entrega, modalidad, animales,
+  kilos ganados y estado (abierto/cerrado).
+- **Nuevo negocio**: se marcan los animales y se escribe el **peso de entrega**
+  (y el valor si se quiere). Mientras dura el negocio el animal queda en estado
+  **«en pastoreo»** y no se vende.
+- **Salida por animal**: peso final, fecha y resultado (vuelve a la finca o se
+  vendio). El animal vuelve a «activo» o queda «vendido».
+- **Cierre del negocio**: se indica el **precio por kilo de venta** y el sistema
+  liquida: kg ganados, ganancia valorizada y reparto.
+- **Dos modalidades**:
+  - **porcentaje**: la ganancia valorizada se parte segun el % del dueno
+    (por defecto 50/50).
+  - **precio por kilo**: el cuidador cobra un precio fijo por kilo ganado y el
+    dueno se queda con el resto.
+- La liquidacion es **sobre la ganancia**: el dueno conserva el animal o su valor
+  de entrega. Los animales sin salida registrada no cuentan.
+- Eliminar un negocio abierto devuelve sus animales a «activo».
+- El dinero del reparto solo se muestra con el permiso `dinero.ver`.

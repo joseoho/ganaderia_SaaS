@@ -19,6 +19,7 @@ use App\Http\Controllers\MovilizacionController;
 use App\Http\Controllers\NotificacionController;
 use App\Http\Controllers\PalpadoController;
 use App\Http\Controllers\PartoController;
+use App\Http\Controllers\PastoreoController;
 use App\Http\Controllers\PlataformaController;
 use App\Http\Controllers\PotreroController;
 use App\Http\Controllers\ProduccionCarneController;
@@ -143,6 +144,19 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 3: ganado por negocio («a partir pasto»). Modulo opcional por finca.
+    Route::middleware('modulo:pastoreo')->group(function () {
+        Route::get('pastoreos', [PastoreoController::class, 'index'])->name('pastoreos.index');
+        Route::get('pastoreos/nuevo', [PastoreoController::class, 'create'])->name('pastoreos.create');
+        Route::post('pastoreos', [PastoreoController::class, 'store'])->name('pastoreos.store');
+        Route::get('pastoreos/{pastoreo}', [PastoreoController::class, 'show'])->name('pastoreos.show');
+        Route::post('pastoreos/{pastoreo}/animales', [PastoreoController::class, 'agregarAnimales'])->name('pastoreos.agregar');
+        Route::post('pastoreos/{pastoreo}/cerrar', [PastoreoController::class, 'cerrar'])->name('pastoreos.cerrar');
+        Route::post('pastoreos/animales/{pastoreoAnimal}/salida', [PastoreoController::class, 'salida'])->name('pastoreos.salida');
+        Route::delete('pastoreos/{pastoreo}', [PastoreoController::class, 'destroy'])
+            ->middleware('solo-admin')
+            ->name('pastoreos.destroy');
+    });
     // Fase 2C: arrime de leche (entrega a la empresa y su cobro). Es dinero.
     Route::middleware('can:dinero.ver')->group(function () {
         Route::get('leche/arrime', [ArrimeLecheController::class, 'index'])->name('leche.arrime.index');
