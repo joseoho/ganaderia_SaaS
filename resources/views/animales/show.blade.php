@@ -35,8 +35,16 @@
                                 <td>{{ \Carbon\Carbon::parse($animal->fecha_nacimiento)->age }} años</td>
                             </tr>
                             <tr>
-                                <th>Peso Entrada:</th>
-                                <td>{{ $animal->peso_entrada }} kg</td>
+                                <th>Peso actual:</th>
+                                <td>
+                                    @php($ultimoPeso = $animal->ultimoPeso())
+                                    @if($ultimoPeso !== null)
+                                        <strong>{{ number_format($ultimoPeso, 2, ',', '.') }} kg</strong>
+                                        <span class="text-muted small">(último pesaje)</span>
+                                    @else
+                                        {{ $animal->peso_entrada }} kg
+                                    @endif
+                                </td>
                             </tr>
                             {{-- El potrero actual lo resuelve el controlador: la vista
                                  leia `$animal->animalPotreros->last()->potrero`, que

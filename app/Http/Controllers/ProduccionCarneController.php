@@ -5,143 +5,200 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProduccionCarneRequest;
 use App\Http\Requests\UpdateProduccionCarneRequest;
 use App\Models\Animal;
+use App\Models\Lote;
 use App\Models\ProduccionCarne;
-use Carbon\Carbon;
+use App\Services\RecalcularPesajes;
+use App\Support\CatalogoAnimal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Producción de carne: pesajes por animal.
+ *
+ * Toda la cadena de pesajes (peso anterior y ganancia diaria) la recalcula
+ * `RecalcularPesajes` después de crear, editar o borrar, así el historial queda
+ * coherente aunque se cargue atrasado o se corrija un pesaje intermedio.
+ */
 class ProduccionCarneController extends Controller
 {
+    public function __construct(private readonly RecalcularPesajes $recalcular) {}
+
     public function index(Request $request)
     {
-        $query = ProduccionCarne::where('inquilino_id', Auth::user()->inquilino_id);
+        $producciones = ProduccionCarne::query()
+            ->with('animal:id,codigo_interno,lote_id')
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $q->whereHas('animal', fn ($a) => $a->where('codigo_interno', 'like', '%'.$request->search.'%'));
+            })
+            ->when($request->filled('lote'), function ($q) use ($request) {
+                $q->whereHas('animal', fn ($a) => $a->where('lote_id', $request->integer('lote')));
+            })
+            ->when($request->filled('tipo_pesaje'), function ($q) use ($request) {
+                $q->where('tipo_pesaje', $request->input('tipo_pesaje'));
+            })
+            ->when($request->filled('desde'), fn ($q) => $q->whereDate('fecha', '>=', $request->input('desde')))
+            ->when($request->filled('hasta'), fn ($q) => $q->whereDate('fecha', '<=', $request->input('hasta')))
+            ->orderByDesc('fecha')
+            ->orderByDesc('id')
+            ->paginate(15)
+            ->withQueryString();
 
-        if ($request->filled('search')) {
-            $query->whereHas('animal', function ($q) use ($request) {
-                $q->where('codigo_interno', 'like', '%'.$request->search.'%');
-            });
-        }
-
-        $producciones = $query->orderBy('fecha', 'desc')->paginate(10);
-
-        return view('produccion_carne.index', compact('producciones'));
+        return view('produccion_carne.index', [
+            'producciones' => $producciones,
+            'lotes' => Lote::query()->orderBy('nombre')->get(['id', 'nombre']),
+            'tipos' => CatalogoAnimal::TIPOS_PESAJE,
+        ]);
     }
 
     public function create()
     {
-        $animales = Animal::where('inquilino_id', Auth::user()->inquilino_id)->get();
+        $animales = Animal::query()
+            ->where('inquilino_id', Auth::user()->inquilino_id)
+            ->orderBy('codigo_interno')
+            ->get(['id', 'codigo_interno']);
 
-        return view('produccion_carne.create', compact('animales'));
+        return view('produccion_carne.create', [
+            'animales' => $animales,
+            'tipos' => CatalogoAnimal::TIPOS_PESAJE,
+        ]);
     }
 
     public function store(StoreProduccionCarneRequest $request)
     {
-        $ultimo = ProduccionCarne::where('animal_id', $request->animal_id)
-            ->orderBy('fecha', 'desc')
-            ->first();
+        $datos = $request->validated();
 
-        $peso_anterior = $ultimo->peso ?? null;
-        $ganancia = null;
+        $duplicado = ProduccionCarne::query()
+            ->where('animal_id', $datos['animal_id'])
+            ->whereDate('fecha', $datos['fecha'])
+            ->exists();
 
-        if ($peso_anterior && $ultimo) {
-            $dias = max(1, Carbon::parse($request->fecha)->diffInDays(Carbon::parse($ultimo->fecha)));
-            $ganancia = ($request->peso - $peso_anterior) / $dias;
+        if ($duplicado) {
+            return back()->withInput()->withErrors([
+                'fecha' => 'Ese animal ya tiene un pesaje en esa fecha. Edita el existente en vez de duplicarlo.',
+            ]);
         }
 
-        ProduccionCarne::create([
+        $pesaje = ProduccionCarne::create([
             'inquilino_id' => Auth::user()->inquilino_id,
-            'animal_id' => $request->animal_id,
-            'fecha' => $request->fecha,
-            'tipo_pesaje' => $request->tipo_pesaje ?? 'mensual',
-            'peso' => $request->peso,
-            'peso_anterior' => $peso_anterior,
-            'ganancia_diaria' => $ganancia,
-            'observaciones' => $request->observaciones,
+            'animal_id' => $datos['animal_id'],
+            'fecha' => $datos['fecha'],
+            'tipo_pesaje' => $datos['tipo_pesaje'] ?? 'mensual',
+            'peso' => $datos['peso'],
+            'peso_anterior' => null,
+            'ganancia_diaria' => null,
+            'observaciones' => $datos['observaciones'] ?? null,
         ]);
 
-        return redirect()->route('produccion.index')->with('success', 'Registro de producción guardado');
+        // La cadena completa se rearma: no importa si el pesaje es nuevo o va en
+        // medio de los que ya estaban.
+        $this->recalcular->delAnimal($pesaje->animal);
+
+        return redirect()
+            ->route('produccion.index')
+            ->with('success', 'Pesaje guardado y ganancia recalculada.');
     }
 
     public function show(ProduccionCarne $produccion)
     {
-        if ($produccion->inquilino_id !== Auth::user()->inquilino_id) {
-            abort(403);
+        abort_unless((int) $produccion->inquilino_id === (int) Auth::user()->inquilino_id, 403);
+
+        $animal = $produccion->animal;
+
+        $historial = ProduccionCarne::query()
+            ->where('animal_id', $produccion->animal_id)
+            ->orderBy('fecha')
+            ->orderBy('id')
+            ->get();
+
+        $resumen = $this->recalcular->resumen($historial);
+
+        $alerta = null;
+        $gdp = $produccion->ganancia_diaria !== null ? (float) $produccion->ganancia_diaria : null;
+
+        if ($gdp !== null && $gdp < 0) {
+            $alerta = 'Atención: este animal perdió peso entre este pesaje y el anterior.';
+        } elseif ($gdp !== null && $gdp < 0.2) {
+            $alerta = 'Advertencia: la ganancia diaria es muy baja ('.number_format($gdp, 2).' kg/día).';
         }
 
-        $mes = Carbon::parse($produccion->fecha)->month;
-        $anio = Carbon::parse($produccion->fecha)->year;
-
-        $total_mes = ProduccionCarne::where('animal_id', $produccion->animal_id)
-            ->whereMonth('fecha', $mes)
-            ->whereYear('fecha', $anio)
-            ->sum('ganancia_diaria');
-
-        $alerta_baja = null;
-        if (! is_null($produccion->ganancia_diaria) && $produccion->ganancia_diaria < 0) {
-            $alerta_baja = 'Atención: este animal perdió peso recientemente.';
-        } elseif (! is_null($produccion->ganancia_diaria) && $produccion->ganancia_diaria >= 0 && $produccion->ganancia_diaria < 0.2) {
-            $alerta_baja = 'Advertencia: la ganancia diaria de peso es muy baja ('.number_format($produccion->ganancia_diaria, 2).' kg/día).';
-        }
-
-        return view('produccion_carne.show', compact('produccion', 'total_mes', 'alerta_baja'));
+        return view('produccion_carne.show', [
+            'produccion' => $produccion,
+            'animal' => $animal,
+            'historial' => $historial,
+            'resumen' => $resumen,
+            'alerta_baja' => $alerta,
+        ]);
     }
 
     public function edit(ProduccionCarne $produccion)
     {
-        if ($produccion->inquilino_id !== Auth::user()->inquilino_id) {
-            abort(403);
-        }
+        abort_unless((int) $produccion->inquilino_id === (int) Auth::user()->inquilino_id, 403);
 
-        $animales = Animal::where('inquilino_id', Auth::user()->inquilino_id)->get();
+        $animales = Animal::query()
+            ->where('inquilino_id', Auth::user()->inquilino_id)
+            ->orderBy('codigo_interno')
+            ->get(['id', 'codigo_interno']);
 
-        return view('produccion_carne.edit', compact('produccion', 'animales'));
+        return view('produccion_carne.edit', [
+            'produccion' => $produccion,
+            'animales' => $animales,
+            'tipos' => CatalogoAnimal::TIPOS_PESAJE,
+        ]);
     }
 
     public function update(UpdateProduccionCarneRequest $request, ProduccionCarne $produccion)
     {
-        $produccion->update($request->validated());
+        $animalAnterior = $produccion->animal_id;
 
-        // Recalcular campos derivados
-        $ultimoAnterior = ProduccionCarne::where('animal_id', $produccion->animal_id)
-            ->where('id', '<', $produccion->id)
-            ->orderBy('fecha', 'desc')
-            ->first();
+        $datos = $request->validated();
 
-        if ($ultimoAnterior) {
-            $dias = max(1, Carbon::parse($produccion->fecha)->diffInDays(Carbon::parse($ultimoAnterior->fecha)));
-            $produccion->peso_anterior = $ultimoAnterior->peso;
-            $produccion->ganancia_diaria = ($produccion->peso - $ultimoAnterior->peso) / $dias;
-        } else {
-            $produccion->peso_anterior = null;
-            $produccion->ganancia_diaria = null;
+        $duplicado = ProduccionCarne::query()
+            ->where('animal_id', $datos['animal_id'])
+            ->whereDate('fecha', $datos['fecha'])
+            ->whereKeyNot($produccion->id)
+            ->exists();
+
+        if ($duplicado) {
+            return back()->withInput()->withErrors([
+                'fecha' => 'Ese animal ya tiene otro pesaje en esa fecha.',
+            ]);
         }
 
-        // Recalcular el siguiente registro si existe
-        $siguiente = ProduccionCarne::where('animal_id', $produccion->animal_id)
-            ->where('id', '>', $produccion->id)
-            ->orderBy('fecha', 'asc')
-            ->first();
+        $produccion->update([
+            'animal_id' => $datos['animal_id'],
+            'fecha' => $datos['fecha'],
+            'tipo_pesaje' => $datos['tipo_pesaje'] ?? 'mensual',
+            'peso' => $datos['peso'],
+            'observaciones' => $datos['observaciones'] ?? null,
+        ]);
 
-        if ($siguiente) {
-            $dias = max(1, Carbon::parse($siguiente->fecha)->diffInDays(Carbon::parse($produccion->fecha)));
-            $siguiente->peso_anterior = $produccion->peso;
-            $siguiente->ganancia_diaria = ($siguiente->peso - $produccion->peso) / $dias;
-            $siguiente->save();
+        // Si cambió de animal, se rearman las dos cadenas.
+        $this->recalcular->delAnimal($produccion->animal);
+
+        if ((int) $animalAnterior !== (int) $produccion->animal_id) {
+            $anterior = Animal::query()->find($animalAnterior);
+
+            if ($anterior !== null) {
+                $this->recalcular->delAnimal($anterior);
+            }
         }
 
-        $produccion->save();
-
-        return redirect()->route('produccion.index')->with('success', 'Registro actualizado');
+        return redirect()->route('produccion.index')->with('success', 'Pesaje actualizado y ganancia recalculada.');
     }
 
     public function destroy(ProduccionCarne $produccion)
     {
-        if ($produccion->inquilino_id !== Auth::user()->inquilino_id) {
-            abort(403);
-        }
+        abort_unless((int) $produccion->inquilino_id === (int) Auth::user()->inquilino_id, 403);
 
+        $animal = $produccion->animal;
         $produccion->delete();
 
-        return redirect()->route('produccion.index')->with('success', 'Registro eliminado');
+        // Sin el pesaje borrado, el siguiente debe compararse contra el que
+        // queda atrás, no contra el que ya no existe.
+        if ($animal !== null) {
+            $this->recalcular->delAnimal($animal);
+        }
+
+        return redirect()->route('produccion.index')->with('success', 'Pesaje eliminado y ganancia recalculada.');
     }
 }

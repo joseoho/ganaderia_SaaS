@@ -51,10 +51,20 @@ class DashboardController extends Controller
             ->whereYear('fecha', $anioActual)
             ->sum('litros');
 
-        $totalCarneMes = \App\Models\ProduccionCarne::where('inquilino_id', $inquilinoId)
+        // Ganancia de carne del mes = kilos ganados (ultimo peso menos primero),
+        // no la suma de las ganancias diarias, que son velocidades.
+        $pesajesMes = \App\Models\ProduccionCarne::where('inquilino_id', $inquilinoId)
             ->whereMonth('fecha', $mesActual)
             ->whereYear('fecha', $anioActual)
-            ->sum('ganancia_diaria');
+            ->get();
+
+        $kgGanadosMes = 0.0;
+        foreach ($pesajesMes->groupBy('animal_id') as $delAnimal) {
+            $resumen = app(\App\Services\RecalcularPesajes::class)->resumen($delAnimal);
+            $kgGanadosMes += $resumen['kg_ganados'];
+        }
+
+        $totalCarneMes = round($kgGanadosMes, 2);
 
         return view('dashboard.index', compact(
             'totalAnimales',

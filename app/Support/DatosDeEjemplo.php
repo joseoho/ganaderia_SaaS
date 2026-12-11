@@ -169,17 +169,26 @@ final class DatosDeEjemplo
 
         $carne = $animales->firstWhere('categoria', 'maute');
         $carne?->update(['lote_id' => $loteLevante->id]);
-        foreach ([60, 30, 5] as $i => $dias) {
+        $pesajesDemo = [
+            ['dias' => 60, 'peso' => 240.00, 'tipo' => 'destete'],
+            ['dias' => 30, 'peso' => 262.50, 'tipo' => 'mensual'],
+            ['dias' => 5, 'peso' => 285.00, 'tipo' => 'mensual'],
+        ];
+
+        foreach ($pesajesDemo as $pesaje) {
             ProduccionCarne::create([
                 'inquilino_id' => $tenant,
                 'animal_id' => $carne->id,
-                'fecha' => now()->subDays($dias)->toDateString(),
-                'peso' => 240.00 + ($i * 22.50),
-                'peso_anterior' => $i === 0 ? 240.00 : 240.00 + (($i - 1) * 22.50),
-                'ganancia_diaria' => 0.75,
-                'observaciones' => 'Pesaje mensual.',
+                'fecha' => now()->subDays($pesaje['dias'])->toDateString(),
+                'tipo_pesaje' => $pesaje['tipo'],
+                'peso' => $pesaje['peso'],
+                'observaciones' => 'Pesaje de ejemplo.',
             ]);
         }
+
+        // La ganancia la calcula el sistema, no el seeder: si no, el ejemplo
+        // mostraba animales que «no ganan» con una GDP de 0,75.
+        app(\App\Services\RecalcularPesajes::class)->delAnimal($carne);
 
         // --- Genealogia ---
         Genealogia::create([

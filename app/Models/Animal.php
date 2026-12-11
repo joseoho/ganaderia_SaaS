@@ -34,6 +34,22 @@ class Animal extends Model
         return $this->belongsTo(Lote::class, 'lote_id');
     }
 
+    /**
+     * Peso del último pesaje, que es el peso real del animal hoy.
+     *
+     * `peso_entrada` es el peso con el que entró a la finca y no cambia: la ficha
+     * mostraba ese peso viejo aunque hubiera diez pesajes después.
+     */
+    public function ultimoPeso(): ?float
+    {
+        $peso = $this->produccionCarne()
+            ->orderByDesc('fecha')
+            ->orderByDesc('id')
+            ->value('peso');
+
+        return $peso !== null ? (float) $peso : null;
+    }
+
     /** @return HasOne<Genealogia, $this> */
     public function genealogia(): HasOne
     {

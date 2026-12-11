@@ -537,3 +537,22 @@ quien tiene el permiso `dinero.ver`.
   Accesos rapidos «Este mes» y «Mes pasado», y boton **Imprimir**.
 - En el **Dashboard de Reportes** solo hay una tarjeta («Reporte de leche del
   mes») que abre este reporte; el dia a dia del tanque vive en su propia pantalla.
+
+### Produccion de carne consistente (fase 3.1)
+
+- **Una sola regla de calculo**: la cadena de pesajes de cada animal se recalcula
+  completa despues de crear, editar o borrar. Cada pesaje se compara contra el
+  anterior **por fecha** (y por id si hay dos el mismo dia). Antes un pesaje
+  atrasado o borrado dejaba los posteriores con el peso anterior equivocado.
+- **Kilos ganados** = ultimo peso menos primero; **GDP** = kilos ganados dividido
+  por los dias. El dashboard, el detalle del pesaje y el reporte ya no suman
+  kg/dia (que no da kilos).
+- Formulario con **tipo de pesaje** (al nacer, al destete, control mensual, a la
+  venta), fecha no futura, peso mayor que cero y **un solo pesaje por animal y
+  fecha**.
+- La ficha del animal muestra el **peso del ultimo pesaje** como «Peso actual»
+  (el de entrada ya no se pisa).
+- Indice con filtros por animal, lote, tipo y rango de fechas.
+- `ganancia_diaria` con tres decimales.
+- Comando de reparacion **`php artisan pesajes:recalcular`** (opcional `--finca=`)
+  para arreglar cadenas cargadas antes de esta fase. Es idempotente.

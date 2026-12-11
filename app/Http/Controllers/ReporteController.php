@@ -214,8 +214,20 @@ class ReporteController extends Controller
             ->get();
 
         $totalRegistros = $carne->count();
-        $totalGanado = $carne->sum('ganancia_diaria');
-        $promedioGanancia = $totalRegistros > 0 ? $totalGanado / $totalRegistros : 0;
+
+        // Kilos ganados y GDP real por animal (no la suma de las GDP).
+        $recalcular = app(\App\Services\RecalcularPesajes::class);
+        $totalGanado = 0.0;
+        $diasTotales = 0;
+
+        foreach ($carne->groupBy('animal_id') as $delAnimal) {
+            $resumen = $recalcular->resumen($delAnimal);
+            $totalGanado += $resumen['kg_ganados'];
+            $diasTotales += $resumen['dias'];
+        }
+
+        $totalGanado = round($totalGanado, 2);
+        $promedioGanancia = $diasTotales > 0 ? round($totalGanado / $diasTotales, 3) : 0;
 
         return view('reportes.carne.reporte', compact('carne', 'totalRegistros', 'totalGanado', 'promedioGanancia'));
     }
