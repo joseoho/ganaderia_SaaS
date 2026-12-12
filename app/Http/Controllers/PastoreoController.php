@@ -113,7 +113,9 @@ class PastoreoController extends Controller
         return view('pastoreos.show', [
             'pastoreo' => $pastoreo,
             'animales' => $pastoreo->animales()->with('animal:id,codigo_interno')->get(),
-            'liquidacion' => $this->liquidar->calcular($pastoreo),
+            'liquidacion' => $liquidacion = $this->liquidar->calcular($pastoreo),
+            'totalesDueno' => \App\Support\Moneda::equivalentes((float) ($liquidacion['parte_dueno'] ?? 0), $pastoreo->fecha_cierre),
+            'totalesTercero' => \App\Support\Moneda::equivalentes((float) ($liquidacion['parte_tercero'] ?? 0), $pastoreo->fecha_cierre),
             'disponibles' => $this->animalesDisponibles(),
             'resultados' => PastoreoAnimal::RESULTADOS,
         ]);

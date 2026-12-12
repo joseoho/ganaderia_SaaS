@@ -26,19 +26,22 @@
     <div class="col-md-4">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
             <div class="text-muted small">Ingresos</div>
-            <h4 class="mb-0 text-success">${{ number_format($ingresos, 2, ',', '.') }}</h4>
+            <h4 class="mb-1 text-success">${{ number_format($ingresos, 2, ',', '.') }}</h4>
+                @include('parciales.monto', ['montos' => $totalesIngresos])
         </div></div>
     </div>
     <div class="col-md-4">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
             <div class="text-muted small">Egresos</div>
-            <h4 class="mb-0 text-danger">${{ number_format($egresos, 2, ',', '.') }}</h4>
+            <h4 class="mb-1 text-danger">${{ number_format($egresos, 2, ',', '.') }}</h4>
+                @include('parciales.monto', ['montos' => $totalesEgresos])
         </div></div>
     </div>
     <div class="col-md-4">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
             <div class="text-muted small">Neto</div>
-            <h4 class="mb-0 {{ $neto < 0 ? 'text-danger' : 'text-success' }}">${{ number_format($neto, 2, ',', '.') }}</h4>
+            <h4 class="mb-1 {{ $neto < 0 ? 'text-danger' : 'text-success' }}">${{ number_format($neto, 2, ',', '.') }}</h4>
+                @include('parciales.monto', ['montos' => $totalesNeto])
         </div></div>
     </div>
 </div>

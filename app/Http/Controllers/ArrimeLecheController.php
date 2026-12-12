@@ -41,7 +41,11 @@ class ArrimeLecheController extends Controller
             ->selectRaw('COALESCE(SUM(litros - litros_autoconsumo), 0) as total')
             ->value('total');
 
+        $resumen = app(\App\Services\ResumenMonetario::class);
+
         return view('leche.arrime', [
+            'totalesPendiente' => $resumen->de($pendientes),
+            'totalesCobrado' => $resumen->de($mes->where('estado', EntregaLeche::PAGADO)->values()),
             'entregas' => EntregaLeche::query()->orderByDesc('fecha')->limit(60)->get(),
             'estados' => EntregaLeche::ESTADOS,
             'monedas' => EntregaLeche::MONEDAS,

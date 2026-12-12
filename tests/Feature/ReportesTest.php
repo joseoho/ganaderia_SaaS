@@ -140,7 +140,7 @@ class ReportesTest extends TestCase
 
         // La compra aparece con su proveedor y su importe.
         $respuesta->assertSee($proveedor);
-        $respuesta->assertSee('12,345.67');
+        $respuesta->assertSee('12.345,67');
 
         // Y el gasto NO se cuela en un informe de compras.
         $respuesta->assertDontSee($categoria);

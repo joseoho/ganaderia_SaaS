@@ -43,7 +43,7 @@
 
                     <ul class="list-group list-group-flush mb-3">
                         <li class="list-group-item"><strong>Fecha:</strong> {{ \App\Support\Formato::fecha($compra->fecha) }}</li>
-                        <li class="list-group-item"><strong>Monto:</strong> ${{ number_format($compra->monto_total, 2) }}</li>
+                        <li class="list-group-item"><strong>Monto:</strong> {{ \App\Support\Moneda::simbolo($compra->moneda ?? 'USD') }} {{ number_format((float) $compra->monto_total, 2, ',', '.') }}`n                            <div>@include('parciales.monto', ['usd' => (float) ($compra->monto_usd ?? $compra->monto_total), 'fecha' => $compra->fecha])</div></li>
                     </ul>
 
                     <div class="d-flex justify-content-between">

@@ -91,11 +91,13 @@
                     </div>
                     <div class="col-md-3">
                         <div class="text-muted small">Para el dueño</div>
-                        <h5 class="text-success">${{ number_format((float) $liquidacion['parte_dueno'], 2, ',', '.') }}</h5>
+                        <h5 class="text-success mb-1">${{ number_format((float) $liquidacion['parte_dueno'], 2, ',', '.') }}</h5>
+                            @include('parciales.monto', ['montos' => $totalesDueno])
                     </div>
                     <div class="col-md-3">
                         <div class="text-muted small">Para el cuidador</div>
-                        <h5>${{ number_format((float) $liquidacion['parte_tercero'], 2, ',', '.') }}</h5>
+                        <h5 class="mb-1">${{ number_format((float) $liquidacion['parte_tercero'], 2, ',', '.') }}</h5>
+                            @include('parciales.monto', ['montos' => $totalesTercero])
                     </div>
                 </div>
                 <p class="small text-muted mb-0 mt-2">

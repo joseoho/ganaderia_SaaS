@@ -601,3 +601,16 @@ entrega ganado a un tercero que lo ceba y la ganancia se reparte.
   eliminan desde su origen y desaparecen solos.
 - Comando de reparacion **`php artisan movimientos:sincronizar`** (opcional
   `--finca=`), idempotente, para llenar el libro con lo anterior a esta fase.
+
+### Montos en las tres monedas (USD base, Bs y COP)
+
+- Todo lo monetario se muestra en **dolares (base)** y su equivalente en
+  **bolivares** y **pesos colombianos**, cada registro con **la tasa de su fecha**.
+- Se aplica en: dashboard, reporte financiero, reportes de compras y ventas (fila
+  por fila y totales), listas de compras/ventas/gastos, libro de ingresos y
+  egresos, arrime de leche (pendiente y cobrado), reporte de leche y liquidacion
+  de pastoreo.
+- Un total con registros de fechas distintas no se convierte con una sola tasa:
+  se acumula por registro (servicio `ResumenMonetario`).
+- Si un registro no tiene tasa para su fecha se usa la ultima anterior o, si no
+  hay ninguna, la primera cargada; el informe avisa cuantos quedaron «sin tasa».

@@ -180,8 +180,9 @@ class ReporteController extends Controller
 
         $totalCompras = $compras->count();
         $montoTotal = $compras->sum('monto_usd');
+        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($compras);
 
-        return view('reportes.compras.reporte', compact('compras', 'totalCompras', 'montoTotal'));
+        return view('reportes.compras.reporte', compact('compras', 'totalCompras', 'montoTotal', 'totalesMonto'));
     }
 
     public function generarVentas(Request $request)
@@ -197,8 +198,9 @@ class ReporteController extends Controller
 
         $totalVentas = $ventas->count();
         $montoTotal = $ventas->sum('monto_usd');
+        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($ventas);
 
-        return view('reportes.ventas.reporte', compact('ventas', 'totalVentas', 'montoTotal'));
+        return view('reportes.ventas.reporte', compact('ventas', 'totalVentas', 'montoTotal', 'totalesMonto'));
     }
 
     public function generarCarne(Request $request)
@@ -256,10 +258,22 @@ class ReporteController extends Controller
         $inquilino = Auth::user()->inquilino_id;
         $anioActual = now()->year;
 
-        $totalCompras = Compra::where('inquilino_id', $inquilino)->sum('monto_usd');
-        $totalVentas = Venta::where('inquilino_id', $inquilino)->sum('monto_usd');
-        $totalGastos = Gastos::where('inquilino_id', $inquilino)->sum('monto_usd');
-        $balance = $totalVentas - ($totalCompras + $totalGastos);
+        $resumen = app(\App\Services\ResumenMonetario::class);
+
+        $totalesCompras = $resumen->de(Compra::where('inquilino_id', $inquilino)->get(['monto_usd', 'fecha']));
+        $totalesVentas = $resumen->de(Venta::where('inquilino_id', $inquilino)->get(['monto_usd', 'fecha']));
+        $totalesGastos = $resumen->de(Gastos::where('inquilino_id', $inquilino)->get(['monto_usd', 'fecha']));
+
+        $totalCompras = $totalesCompras['usd'];
+        $totalVentas = $totalesVentas['usd'];
+        $totalGastos = $totalesGastos['usd'];
+        $balance = round($totalVentas - ($totalCompras + $totalGastos), 2);
+
+        $totalesBalance = [
+            'usd' => $balance,
+            'ves' => round($totalesVentas['ves'] - $totalesCompras['ves'] - $totalesGastos['ves'], 2),
+            'cop' => round($totalesVentas['cop'] - $totalesCompras['cop'] - $totalesGastos['cop'], 2),
+        ];
 
         $ventasMes = Venta::where('inquilino_id', $inquilino)
             ->whereYear('fecha', $anioActual)
@@ -287,6 +301,7 @@ class ReporteController extends Controller
 
         return view('reportes.financiero', compact(
             'totalCompras', 'totalVentas', 'totalGastos', 'balance',
+            'totalesCompras', 'totalesVentas', 'totalesGastos', 'totalesBalance',
             'labels', 'dataVentas', 'dataGastos'
         ));
     }

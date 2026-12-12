@@ -53,6 +53,15 @@ final class Moneda
             ->orderByDesc('fecha')
             ->first();
 
+        // Datos viejos cargados antes de tener tasas: si no hay nada anterior,
+        // se usa la primera tasa conocida para no dejar el informe en cero.
+        if ($tasa === null) {
+            $tasa = TasaCambio::query()
+                ->where('moneda', $moneda)
+                ->orderBy('fecha')
+                ->first();
+        }
+
         return $tasa !== null ? (float) $tasa->valor : null;
     }
 
@@ -107,6 +116,27 @@ final class Moneda
     public static function etiqueta(string $moneda): string
     {
         return self::MONEDAS[strtoupper($moneda)] ?? strtoupper($moneda);
+    }
+
+    /**
+     * El mismo monto en las tres monedas, con la tasa de la fecha indicada.
+     *
+     * Es lo que se muestra en informes y paneles: dólares (base) y su equivalente
+     * en bolívares y pesos. Si no hay tasa para esa fecha, la moneda queda en
+     * null y la vista muestra «—» en vez de un número falso.
+     *
+     * @return array{usd: float, ves: float|null, cop: float|null}
+     */
+    public static function equivalentes(float $usd, Carbon|string|null $fecha = null): array
+    {
+        $tasaVes = self::tasa('VES', $fecha);
+        $tasaCop = self::tasa('COP', $fecha);
+
+        return [
+            'usd' => round($usd, 2),
+            'ves' => $tasaVes !== null ? round($usd * $tasaVes, 2) : null,
+            'cop' => $tasaCop !== null ? round($usd * $tasaCop, 2) : null,
+        ];
     }
 
     /** Símbolo corto para mostrar montos. */

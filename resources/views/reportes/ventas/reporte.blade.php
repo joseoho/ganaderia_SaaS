@@ -34,7 +34,7 @@
                 <td>{{ $v->cliente }}</td>
                 <td>{{ $v->descripcion }}</td>
                 <td>{{ \App\Support\Formato::fecha($v->fecha) }}</td>
-                <td>${{ number_format($v->monto_total, 2) }}</td>
+                <td>@include('parciales.monto', ['usd' => (float) ($v->monto_usd ?? $v->monto_total), 'fecha' => $v->fecha])</td>
             </tr>
             @endforeach
         </tbody>
@@ -45,7 +45,8 @@
 
     <h4>Totales</h4>
     <p><strong>Total de ventas:</strong> {{ $totalVentas }}</p>
-    <p><strong>Monto total vendido:</strong> ${{ number_format($montoTotal, 2) }}</p>
+    <p><strong>Monto total vendido:</strong> ${{ number_format($montoTotal, 2) }}
+                @include('parciales.monto', ['montos' => $totalesMonto])</p>
 
 </div>
 

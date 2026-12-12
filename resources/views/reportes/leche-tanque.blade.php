@@ -132,10 +132,12 @@
                     <div class="d-flex justify-content-between mb-1">
                         <span>Cobrado</span>
                         <strong class="text-success">${{ number_format($cobrado, 2, ',', '.') }}</strong>
+                        <div>@include('parciales.monto', ['montos' => $totalesCobrado])</div>
                     </div>
                     <div class="d-flex justify-content-between">
                         <span>Pendiente de cobro</span>
                         <strong class="text-danger">${{ number_format($pendienteCobro, 2, ',', '.') }}</strong>
+                        <div>@include('parciales.monto', ['montos' => $totalesPendiente])</div>
                     </div>
 
                     @php($diferencia = $disponibles - $entregados)

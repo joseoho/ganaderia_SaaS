@@ -46,8 +46,19 @@ class MovimientoController extends Controller
             ->when($request->filled('desde'), fn ($q) => $q->whereDate('fecha', '>=', $request->input('desde')))
             ->when($request->filled('hasta'), fn ($q) => $q->whereDate('fecha', '<=', $request->input('hasta')));
 
-        $ingresos = (float) (clone $base)->where('tipo', Movimiento::INGRESO)->sum('monto_usd');
-        $egresos = (float) (clone $base)->where('tipo', Movimiento::EGRESO)->sum('monto_usd');
+        $resumen = app(\App\Services\ResumenMonetario::class);
+
+        $totalesIngresos = $resumen->de((clone $base)->where('tipo', Movimiento::INGRESO)->get(['monto_usd', 'fecha']));
+        $totalesEgresos = $resumen->de((clone $base)->where('tipo', Movimiento::EGRESO)->get(['monto_usd', 'fecha']));
+
+        $ingresos = $totalesIngresos['usd'];
+        $egresos = $totalesEgresos['usd'];
+
+        $totalesNeto = [
+            'usd' => round($ingresos - $egresos, 2),
+            'ves' => round($totalesIngresos['ves'] - $totalesEgresos['ves'], 2),
+            'cop' => round($totalesIngresos['cop'] - $totalesEgresos['cop'], 2),
+        ];
 
         return view('movimientos.index', [
             'movimientos' => $movimientos,
@@ -57,6 +68,9 @@ class MovimientoController extends Controller
             'ingresos' => $ingresos,
             'egresos' => $egresos,
             'neto' => round($ingresos - $egresos, 2),
+            'totalesIngresos' => $totalesIngresos,
+            'totalesEgresos' => $totalesEgresos,
+            'totalesNeto' => $totalesNeto,
         ]);
     }
 

@@ -24,9 +24,22 @@ class DashboardController extends Controller
 
         // Totales
         $totalAnimales = Animal::where('inquilino_id', $inquilinoId)->count();
-        $totalCompras = Compra::where('inquilino_id', $inquilinoId)->sum('monto_usd');
-        $totalVentas = Venta::where('inquilino_id', $inquilinoId)->sum('monto_usd');
-        $totalGastos = Gastos::where('inquilino_id', $inquilinoId)->sum('monto_usd');
+        // En las tres monedas: cada registro con la tasa de su propio dia.
+        $resumen = app(\App\Services\ResumenMonetario::class);
+
+        $totalesCompras = $resumen->de(Compra::where('inquilino_id', $inquilinoId)->get(['monto_usd', 'fecha']));
+        $totalesVentas = $resumen->de(Venta::where('inquilino_id', $inquilinoId)->get(['monto_usd', 'fecha']));
+        $totalesGastos = $resumen->de(Gastos::where('inquilino_id', $inquilinoId)->get(['monto_usd', 'fecha']));
+
+        $totalCompras = $totalesCompras['usd'];
+        $totalVentas = $totalesVentas['usd'];
+        $totalGastos = $totalesGastos['usd'];
+
+        $totalesBalance = [
+            'usd' => round($totalesVentas['usd'] - $totalesCompras['usd'] - $totalesGastos['usd'], 2),
+            'ves' => round($totalesVentas['ves'] - $totalesCompras['ves'] - $totalesGastos['ves'], 2),
+            'cop' => round($totalesVentas['cop'] - $totalesCompras['cop'] - $totalesGastos['cop'], 2),
+        ];
         $notificacionesPendientes = Notificacion::where('usuario_id', Auth::id())
             ->where('estado', 'pendiente')
             ->count();
@@ -76,7 +89,7 @@ class DashboardController extends Controller
             'ultimasVentas',
             'partosProximos',
             'totalLecheMes',
-            'totalCarneMes'
+            'totalCarneMes', 'totalesCompras', 'totalesVentas', 'totalesGastos', 'totalesBalance',
         ));
     }
 }

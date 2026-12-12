@@ -24,14 +24,16 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
             <div class="text-muted small">Pendiente de cobro</div>
-            <h4 class="mb-0 text-danger">${{ number_format((float) $pendienteTotal, 2, ',', '.') }}</h4>
+            <h4 class="mb-1 text-danger">${{ number_format((float) $pendienteTotal, 2, ',', '.') }}</h4>
+            @include('parciales.monto', ['montos' => $totalesPendiente])
             <div class="small text-muted">{{ number_format((float) $pendienteLitros, 0, ',', '.') }} L</div>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
         <div class="card shadow-sm text-center h-100"><div class="card-body">
             <div class="text-muted small">Cobrado este mes</div>
-            <h4 class="mb-0 text-success">${{ number_format((float) $cobradoMes, 2, ',', '.') }}</h4>
+            <h4 class="mb-1 text-success">${{ number_format((float) $cobradoMes, 2, ',', '.') }}</h4>
+            @include('parciales.monto', ['montos' => $totalesCobrado])
         </div></div>
     </div>
     <div class="col-6 col-md-3">

@@ -117,6 +117,8 @@ class ReporteLecheTanqueController extends Controller
             'promedioControl' => $controles->count() > 0 ? (float) $controles->sum('litros') / $controles->count() : null,
             'entregados' => $entregados,
             'montoEntregado' => $montoEntregado,
+            'totalesCobrado' => app(\App\Services\ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PAGADO)->values()),
+            'totalesPendiente' => app(\App\Services\ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PENDIENTE)->values()),
             'cobrado' => $cobrado,
             'pendienteCobro' => $pendienteCobro,
             'precioPromedio' => $entregados > 0 ? $montoEntregado / $entregados : null,

@@ -200,6 +200,6 @@ class Fase45MonedaYLibroTest extends TestCase
 
         $respuesta->assertOk();
         // 100 + 50 = 150, no 4050.
-        $respuesta->assertSee('150.00');
+        $respuesta->assertSee('150,00');
     }
 }

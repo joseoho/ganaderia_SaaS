@@ -34,7 +34,7 @@
                 <td>{{ $compra->proveedor }}</td>
                 <td>{{ $compra->descripcion }}</td>
                 <td>{{ \App\Support\Formato::fecha($compra->fecha) }}</td>
-                <td>${{ number_format((float) $compra->monto_total, 2) }}</td>
+                <td>@include('parciales.monto', ['usd' => (float) ($compra->monto_usd ?? $compra->monto_total), 'fecha' => $compra->fecha])</td>
             </tr>
             @empty
             <tr>
@@ -52,6 +52,7 @@
     <h4>Totales</h4>
     <p><strong>Total de compras:</strong> {{ $totalCompras }}</p>
     <p><strong>Monto total:</strong> ${{ number_format((float) $montoTotal, 2) }}</p>
+                @include('parciales.monto', ['montos' => $totalesMonto])
 
 </div>
 

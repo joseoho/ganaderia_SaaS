@@ -51,7 +51,7 @@
                     <td>{{ \Carbon\Carbon::parse($g->fecha)->format('d/m/Y') }}</td>
                     <td><span class="badge bg-info text-dark">{{ $g->categoria }}</span></td>
                     <td>{{ $g->descripcion ?? 'Sin descripción' }}</td>
-                    <td class="text-end fw-bold text-danger">${{ number_format($g->monto, 2) }}</td> 
+                    <td class="text-end fw-bold text-danger">@include('parciales.monto', ['usd' => (float) ($g->monto_usd ?? $g->monto), 'fecha' => $g->fecha])</td> 
                     <td class="text-center">
                         <a href="{{ route('gastos.show', $g->id) }}" class="btn btn-sm btn-info" title="Ver Detalle">
                             <i class="fas fa-eye"></i>

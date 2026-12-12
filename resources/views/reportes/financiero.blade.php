@@ -16,7 +16,8 @@
             <div class="card shadow-sm border-0 border-start border-success border-4">
                 <div class="card-body">
                     <h6 class="text-muted text-uppercase small">Ventas Totales</h6>
-                    <h3 class="text-success">${{ number_format($totalVentas, 2) }}</h3>
+                    <h3 class="text-success mb-1">${{ number_format($totalVentas, 2, ',', '.') }}</h3>
+                    @include('parciales.monto', ['montos' => $totalesVentas])
                 </div>
             </div>
         </div>
@@ -24,7 +25,8 @@
             <div class="card shadow-sm border-0 border-start border-danger border-4">
                 <div class="card-body">
                     <h6 class="text-muted text-uppercase small">Compras Animales</h6>
-                    <h3 class="text-danger">${{ number_format($totalCompras, 2) }}</h3>
+                    <h3 class="text-danger mb-1">${{ number_format($totalCompras, 2, ',', '.') }}</h3>
+                    @include('parciales.monto', ['montos' => $totalesCompras])
                 </div>
             </div>
         </div>
@@ -32,7 +34,8 @@
             <div class="card shadow-sm border-0 border-start border-warning border-4">
                 <div class="card-body">
                     <h6 class="text-muted text-uppercase small">Gastos Operativos</h6>
-                    <h3 class="text-warning">${{ number_format($totalGastos, 2) }}</h3>
+                    <h3 class="text-warning mb-1">${{ number_format($totalGastos, 2, ',', '.') }}</h3>
+                    @include('parciales.monto', ['montos' => $totalesGastos])
                 </div>
             </div>
         </div>
@@ -40,7 +43,8 @@
             <div class="card shadow-sm border-0 {{ $balance >= 0 ? 'bg-success text-white' : 'bg-danger text-white' }}">
                 <div class="card-body text-center">
                     <h6 class="text-uppercase small">Balance Neto</h6>
-                    <h3>${{ number_format($balance, 2) }}</h3>
+                    <h3 class="mb-1">${{ number_format($balance, 2, ',', '.') }}</h3>
+                    @include('parciales.monto', ['montos' => $totalesBalance])
                 </div>
             </div>
         </div>
