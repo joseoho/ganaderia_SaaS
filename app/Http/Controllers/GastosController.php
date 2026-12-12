@@ -51,6 +51,7 @@ class GastosController extends Controller
             'monto' => $request->monto,
             'fecha' => $request->fecha,
             'descripcion' => $request->descripcion,
+            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('gastos.index')->with('success', 'Gasto registrado correctamente.');
@@ -93,6 +94,7 @@ class GastosController extends Controller
             'monto' => $request->monto,
             'fecha' => $request->fecha,
             'descripcion' => $request->descripcion,
+            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('gastos.index')->with('success', 'Gasto actualizado correctamente.');

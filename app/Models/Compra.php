@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string|null $moneda
+ * @property string|null $tasa
+ * @property string|null $monto_usd
+ */
 class Compra extends Model
 {
     use BelongsToTenant;
@@ -14,7 +19,7 @@ class Compra extends Model
 
     protected $table = 'compras';
 
-    protected $fillable = ['inquilino_id', 'fecha', 'proveedor', 'descripcion', 'monto_total'];
+    protected $fillable = ['inquilino_id', 'fecha', 'proveedor', 'descripcion', 'monto_total', 'moneda', 'tasa', 'monto_usd'];
 
     /**
      * Aislamiento por ganaderia y asignacion automatica de inquilino_id:
@@ -38,11 +43,14 @@ class Compra extends Model
      * una fecha dentro de un <input type="date"> deben formatearla con
      * ->format('Y-m-d'), o el navegador mostrara el campo vacio.
      */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'fecha' => 'date',
             'monto_total' => 'decimal:2',
+            'tasa' => 'decimal:4',
+            'monto_usd' => 'decimal:2',
         ];
     }
 }

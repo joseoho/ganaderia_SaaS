@@ -51,7 +51,7 @@ class ReporteController extends Controller
         $total_gastos_operativos = Gastos::where('inquilino_id', $inquilino)
             ->when($desde, fn ($q) => $q->whereDate('fecha', '>=', $desde))
             ->when($hasta, fn ($q) => $q->whereDate('fecha', '<=', $hasta))
-            ->sum('monto');
+            ->sum('monto_usd');
 
         $movilizaciones = Movilizacion::where('inquilino_id', $inquilino)->count();
         $reproducciones = Reproduccion::where('inquilino_id', $inquilino)->count();
@@ -179,7 +179,7 @@ class ReporteController extends Controller
             ->get();
 
         $totalCompras = $compras->count();
-        $montoTotal = $compras->sum('monto_total');
+        $montoTotal = $compras->sum('monto_usd');
 
         return view('reportes.compras.reporte', compact('compras', 'totalCompras', 'montoTotal'));
     }
@@ -196,7 +196,7 @@ class ReporteController extends Controller
             ->get();
 
         $totalVentas = $ventas->count();
-        $montoTotal = $ventas->sum('monto_total');
+        $montoTotal = $ventas->sum('monto_usd');
 
         return view('reportes.ventas.reporte', compact('ventas', 'totalVentas', 'montoTotal'));
     }
@@ -256,9 +256,9 @@ class ReporteController extends Controller
         $inquilino = Auth::user()->inquilino_id;
         $anioActual = now()->year;
 
-        $totalCompras = Compra::where('inquilino_id', $inquilino)->sum('monto_total');
-        $totalVentas = Venta::where('inquilino_id', $inquilino)->sum('monto_total');
-        $totalGastos = Gastos::where('inquilino_id', $inquilino)->sum('monto');
+        $totalCompras = Compra::where('inquilino_id', $inquilino)->sum('monto_usd');
+        $totalVentas = Venta::where('inquilino_id', $inquilino)->sum('monto_usd');
+        $totalGastos = Gastos::where('inquilino_id', $inquilino)->sum('monto_usd');
         $balance = $totalVentas - ($totalCompras + $totalGastos);
 
         $ventasMes = Venta::where('inquilino_id', $inquilino)

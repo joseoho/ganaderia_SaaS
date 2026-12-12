@@ -46,12 +46,12 @@ class ArrimeLecheController extends Controller
             'estados' => EntregaLeche::ESTADOS,
             'monedas' => EntregaLeche::MONEDAS,
             'clientes' => EntregaLeche::query()->distinct()->orderBy('cliente')->pluck('cliente'),
-            'pendienteTotal' => $pendientes->sum(fn (EntregaLeche $e): float => (float) $e->monto_total),
+            'pendienteTotal' => $pendientes->sum(fn (EntregaLeche $e): float => (float) ($e->monto_usd ?? $e->monto_total)),
             'pendienteLitros' => $pendientes->sum(fn (EntregaLeche $e): float => (float) $e->litros),
             'litrosMes' => $mes->sum(fn (EntregaLeche $e): float => (float) $e->litros),
-            'cobradoMes' => $mes->where('estado', EntregaLeche::PAGADO)->sum(fn (EntregaLeche $e): float => (float) $e->monto_total),
+            'cobradoMes' => $mes->where('estado', EntregaLeche::PAGADO)->sum(fn (EntregaLeche $e): float => (float) ($e->monto_usd ?? $e->monto_total)),
             'precioPromedio' => $mes->sum(fn (EntregaLeche $e): float => (float) $e->litros) > 0
-                ? $mes->sum(fn (EntregaLeche $e): float => (float) $e->monto_total)
+                ? $mes->sum(fn (EntregaLeche $e): float => (float) ($e->monto_usd ?? $e->monto_total))
                     / $mes->sum(fn (EntregaLeche $e): float => (float) $e->litros)
                 : null,
             'disponiblesMes' => $disponibles,

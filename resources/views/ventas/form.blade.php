@@ -36,4 +36,7 @@
     <div class="mb-3">
         <label for="monto_total" class="form-label">Monto Total</label>
         <input type="number" step="0.01" name="monto_total" class="form-control" required>
+
+    @include('parciales.moneda')
+
     </div>

@@ -45,9 +45,10 @@ class EntregaLeche extends Model
 
     protected $fillable = [
         'inquilino_id', 'fecha', 'cliente', 'litros', 'precio_litro', 'moneda',
-        'monto_total', 'estado', 'fecha_pago', 'referencia', 'notas', 'venta_id',
+        'monto_total', 'moneda', 'tasa', 'monto_usd', 'estado', 'fecha_pago', 'referencia', 'notas', 'venta_id',
     ];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -56,6 +57,8 @@ class EntregaLeche extends Model
             'litros' => 'decimal:2',
             'precio_litro' => 'decimal:4',
             'monto_total' => 'decimal:2',
+            'tasa' => 'decimal:4',
+            'monto_usd' => 'decimal:2',
         ];
     }
 

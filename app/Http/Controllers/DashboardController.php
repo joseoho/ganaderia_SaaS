@@ -24,9 +24,9 @@ class DashboardController extends Controller
 
         // Totales
         $totalAnimales = Animal::where('inquilino_id', $inquilinoId)->count();
-        $totalCompras = Compra::where('inquilino_id', $inquilinoId)->sum('monto_total');
-        $totalVentas = Venta::where('inquilino_id', $inquilinoId)->sum('monto_total');
-        $totalGastos = Gastos::where('inquilino_id', $inquilinoId)->sum('monto');
+        $totalCompras = Compra::where('inquilino_id', $inquilinoId)->sum('monto_usd');
+        $totalVentas = Venta::where('inquilino_id', $inquilinoId)->sum('monto_usd');
+        $totalGastos = Gastos::where('inquilino_id', $inquilinoId)->sum('monto_usd');
         $notificacionesPendientes = Notificacion::where('usuario_id', Auth::id())
             ->where('estado', 'pendiente')
             ->count();

@@ -7,12 +7,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string|null $moneda
+ * @property string|null $tasa
+ * @property string|null $monto_usd
+ */
 class Gastos extends Model
 {
     use BelongsToTenant;
     use HasFactory;
 
-    protected $fillable = ['inquilino_id', 'categoria', 'monto', 'fecha', 'descripcion'];
+    protected $fillable = ['inquilino_id', 'categoria', 'monto', 'moneda', 'tasa', 'monto_usd', 'fecha', 'descripcion'];
 
     /** @return BelongsTo<Inquilino, $this> */
     public function inquilino(): BelongsTo
@@ -28,11 +33,14 @@ class Gastos extends Model
      * una fecha dentro de un <input type="date"> deben formatearla con
      * ->format('Y-m-d'), o el navegador mostrara el campo vacio.
      */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'fecha' => 'date',
             'monto' => 'decimal:2',
+            'tasa' => 'decimal:4',
+            'monto_usd' => 'decimal:2',
         ];
     }
 }

@@ -25,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Libro unico: compras, ventas y gastos se reflejan solos en movimientos.
+        \App\Models\Compra::observe(\App\Observers\CompraObserver::class);
+        \App\Models\Venta::observe(\App\Observers\VentaObserver::class);
+        \App\Models\Gastos::observe(\App\Observers\GastoObserver::class);
         // Cada permiso de la matriz es una puerta de Laravel, para poder
         // escribir `can:dinero.ver` en las rutas y `@can('dinero.ver')` en las
         // vistas sin repetir condiciones por toda la aplicacion.

@@ -49,6 +49,7 @@ class VentaController extends Controller
             'unidad' => $request->unidad,
             'precio_unitario' => $request->precio_unitario,
             'monto_total' => $request->monto_total,
+            ...\App\Support\Moneda::campos((float) $request->monto_total, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('ventas.index')->with('success', 'Venta registrada correctamente');

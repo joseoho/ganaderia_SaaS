@@ -34,6 +34,9 @@
                                 <label class="form-label">Monto ($)</label>
                                 <input type="number" step="0.01" name="monto" class="form-control @error('monto') is-invalid @enderror" placeholder="0.00" required>
                                 @error('monto') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
+    @include('parciales.moneda')
+
                             </div>
                         </div>
 

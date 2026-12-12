@@ -580,3 +580,24 @@ entrega ganado a un tercero que lo ceba y la ganancia se reparte.
   de entrega. Los animales sin salida registrada no cuentan.
 - Eliminar un negocio abierto devuelve sus animales a «activo».
 - El dinero del reparto solo se muestra con el permiso `dinero.ver`.
+
+### Multimoneda (fase 4)
+
+- **Base USD**. Cada compra, venta, gasto y entrega de leche guarda **moneda,
+  tasa y monto en USD**. Los informes suman siempre en dolares.
+- **Tasas de cambio** (/tasas, en Configuracion): una tasa por moneda y fecha
+  (bolivares y pesos colombianos). Un movimiento usa la tasa **de su fecha**; si
+  no hay tasa ese dia se usa la ultima anterior. Sin tasa, el monto en USD queda
+  vacio y el movimiento se marca «sin tasa» en vez de inventar un numero.
+- Formularios de compras, ventas y gastos con selector de moneda.
+
+### Libro unico de ingresos y egresos (fase 5)
+
+- **/movimientos**: todo el dinero en un solo lugar. Las compras, ventas, gastos
+  y el arrime de leche entran **solos** (observadores de los modelos, tambien por
+  importacion); el administrador puede cargar movimientos a mano.
+- Totales filtrables: ingresos, egresos y neto, siempre en USD.
+- Los movimientos que vienen de otra pantalla no se borran desde el libro: se
+  eliminan desde su origen y desaparecen solos.
+- Comando de reparacion **`php artisan movimientos:sincronizar`** (opcional
+  `--finca=`), idempotente, para llenar el libro con lo anterior a esta fase.

@@ -16,6 +16,7 @@ use App\Http\Controllers\InventarioInsumoController;
 use App\Http\Controllers\LaborPotreroController;
 use App\Http\Controllers\LoteController;
 use App\Http\Controllers\MovilizacionController;
+use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\NotificacionController;
 use App\Http\Controllers\PalpadoController;
 use App\Http\Controllers\PartoController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ReporteLecheTanqueController;
 use App\Http\Controllers\ReproduccionController;
 use App\Http\Controllers\SuscripcionController;
+use App\Http\Controllers\TasaCambioController;
 use App\Http\Controllers\TratamientoController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
@@ -144,6 +146,22 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         ->parameters(['genealogia' => 'genealogium'])
         ->middleware('modulo:genealogia');
 
+    // Fase 5: libro unico de ingresos y egresos.
+    Route::middleware('can:dinero.ver')->group(function () {
+        Route::get('movimientos', [MovimientoController::class, 'index'])->name('movimientos.index');
+        Route::post('movimientos', [MovimientoController::class, 'store'])
+            ->middleware('can:usuarios.gestionar')
+            ->name('movimientos.store');
+        Route::delete('movimientos/{movimiento}', [MovimientoController::class, 'destroy'])
+            ->middleware('solo-admin')
+            ->name('movimientos.destroy');
+    });
+    // Fase 4: tasas de cambio (lo administra el dueno).
+    Route::middleware('can:usuarios.gestionar')->group(function () {
+        Route::get('tasas', [TasaCambioController::class, 'index'])->name('tasas.index');
+        Route::post('tasas', [TasaCambioController::class, 'store'])->name('tasas.store');
+        Route::delete('tasas/{tasa}', [TasaCambioController::class, 'destroy'])->name('tasas.destroy');
+    });
     // Fase 3: ganado por negocio («a partir pasto»). Modulo opcional por finca.
     Route::middleware('modulo:pastoreo')->group(function () {
         Route::get('pastoreos', [PastoreoController::class, 'index'])->name('pastoreos.index');

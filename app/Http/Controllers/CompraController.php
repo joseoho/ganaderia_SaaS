@@ -49,6 +49,7 @@ class CompraController extends Controller
             'proveedor' => $request->proveedor,
             'descripcion' => $request->descripcion,
             'monto_total' => $request->monto,
+            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('compras.index')->with('success', 'Compra registrada correctamente');

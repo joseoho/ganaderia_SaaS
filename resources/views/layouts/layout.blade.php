@@ -112,6 +112,11 @@
                                     <i class="fas fa-cash-register"></i> Ventas
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('movimientos.index') }}">
+                                    <i class="fas fa-balance-scale"></i> Ingresos y egresos
+                                </a>
+                            </li>
                         @endcan
                             {{-- <li class="nav-item">
                                 <a class="nav-link" href="/movilizaciones">
