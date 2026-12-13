@@ -84,9 +84,16 @@ class CompraController extends Controller
             'proveedor' => 'required|string|max:255',
             'descripcion' => 'required|string',
             'monto_total' => 'required|numeric',
+            'moneda' => 'nullable|string|size:3',
         ]);
 
-        $compra->update($datos);
+        // Si cambia la fecha o el monto, el monto en USD se recalcula con la
+        // tasa de la nueva fecha: no puede quedar el de antes.
+        $compra->update(array_merge($datos, \App\Support\Moneda::campos(
+            (float) $datos['monto_total'],
+            $datos['moneda'] ?? $compra->moneda,
+            $datos['fecha'],
+        )));
 
         return redirect()->route('compras.index')->with('success', 'Compra actualizada correctamente');
     }

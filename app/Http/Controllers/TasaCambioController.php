@@ -47,7 +47,17 @@ class TasaCambioController extends Controller
             ['valor' => $datos['valor'], 'fuente' => $datos['fuente']]
         );
 
-        return back()->with('success', 'Tasa guardada: 1 USD = '.number_format((float) $datos['valor'], 2, ',', '.').' '.$datos['moneda'].'.');
+        // Si habia registros de esa moneda sin monto en USD (tasa cargada tarde),
+        // se completan ahora con esta tasa.
+        $completados = app(\App\Services\RecalcularMontos::class)->completarSinTasa($datos['moneda']);
+
+        $mensaje = 'Tasa guardada: 1 USD = '.number_format((float) $datos['valor'], 2, ',', '.').' '.$datos['moneda'].'.';
+
+        if ($completados > 0) {
+            $mensaje .= ' Se completaron '.$completados.' registro(s) que estaban sin monto en dolares.';
+        }
+
+        return back()->with('success', $mensaje);
     }
 
     public function destroy(TasaCambio $tasa): RedirectResponse

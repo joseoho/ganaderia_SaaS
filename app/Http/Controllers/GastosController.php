@@ -87,6 +87,7 @@ class GastosController extends Controller
             'categoria' => 'required|string',
             'monto' => 'required|numeric|min:0',
             'fecha' => 'required|date',
+            'moneda' => 'nullable|string|size:3',
         ]);
 
         $gasto->update([
@@ -94,7 +95,7 @@ class GastosController extends Controller
             'monto' => $request->monto,
             'fecha' => $request->fecha,
             'descripcion' => $request->descripcion,
-            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
+            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda ?? $gasto->moneda, $request->fecha),
         ]);
 
         return redirect()->route('gastos.index')->with('success', 'Gasto actualizado correctamente.');

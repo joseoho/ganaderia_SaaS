@@ -614,3 +614,15 @@ entrega ganado a un tercero que lo ceba y la ganancia se reparte.
   se acumula por registro (servicio `ResumenMonetario`).
 - Si un registro no tiene tasa para su fecha se usa la ultima anterior o, si no
   hay ninguna, la primera cargada; el informe avisa cuantos quedaron «sin tasa».
+
+### Correcciones monetarias (cierres de huecos)
+
+- El **arrime de leche** guarda moneda, tasa y monto en USD: antes una entrega en
+  bolivares se sumaba como si fuera dolar.
+- **Editar** una compra, venta o gasto **recalcula** moneda, tasa y monto en USD
+  con la fecha y la moneda nuevas (los formularios de edicion ya permiten cambiar
+  la moneda). El libro unico se actualiza solo.
+- Al **guardar una tasa**, el sistema completa los registros de esa moneda que
+  habian quedado sin monto en USD (tasa cargada tarde) y lo avisa en pantalla.
+- Comando **`php artisan montos:recalcular`** para reparar en bloque:
+  `--finca=`, `--moneda=`, `--todo` (recalcula tambien los que ya tienen USD).

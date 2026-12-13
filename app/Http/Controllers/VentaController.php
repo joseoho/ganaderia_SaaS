@@ -75,7 +75,14 @@ class VentaController extends Controller
 
     public function update(UpdateVentaRequest $request, Venta $venta)
     {
-        $venta->update($request->validated());
+        $datos = $request->validated();
+
+        // El monto en USD se recalcula con la fecha y la moneda nuevas.
+        $venta->update(array_merge($datos, \App\Support\Moneda::campos(
+            (float) $datos['monto_total'],
+            $datos['moneda'] ?? $venta->moneda,
+            $datos['fecha'],
+        )));
 
         return redirect()->route('ventas.index')->with('success', 'Venta actualizada correctamente');
     }

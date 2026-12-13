@@ -43,6 +43,7 @@
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Monto ($)</label>
                                 <input type="number" step="0.01" name="monto" class="form-control @error('monto') is-invalid @enderror" value="{{ old('monto', $gasto->monto) }}" required>
+                    @include('parciales.moneda', ['moneda' => $gasto->moneda])
                                 @error('monto') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>

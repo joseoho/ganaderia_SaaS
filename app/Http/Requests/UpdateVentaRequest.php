@@ -27,6 +27,7 @@ class UpdateVentaRequest extends FormRequest
             'descripcion' => 'required|string|max:500',
             'fecha' => 'required|date',
             'monto_total' => 'required|numeric|min:0',
+            'moneda' => ['nullable', 'string', 'size:3'],
         ];
     }
 }

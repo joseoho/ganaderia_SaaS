@@ -22,6 +22,7 @@
     <div class="mb-3">
         <label for="monto" class="form-label">Monto</label>
         <input type="number" step="0.01" name="monto_total" class="form-control" value="{{ $compra->monto_total }}" required>
+            @include('parciales.moneda', ['moneda' => $compra->moneda])
     </div>
     <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
