@@ -626,3 +626,20 @@ entrega ganado a un tercero que lo ceba y la ganancia se reparte.
   habian quedado sin monto en USD (tasa cargada tarde) y lo avisa en pantalla.
 - Comando **`php artisan montos:recalcular`** para reparar en bloque:
   `--finca=`, `--moneda=`, `--todo` (recalcula tambien los que ya tienen USD).
+
+### Aves (fase 6)
+
+Modulo **opcional por finca** (interruptor «aves» en Configuracion). Para fincas
+con galpones de postura o de engorde.
+
+- **/aves**: lotes con su galpon, tipo, aves vivas, mortalidad, huevos, postura y
+  conversion.
+- **Nuevo galpón y lote**: se crea el galpón y su primer lote (tipo postura o
+  engorde, fecha de entrada y cantidad de aves).
+- **Parte diario** (/aves/{lote}): huevos (o peso promedio en engorde), muertes,
+  alimento y observaciones. Un parte por lote y dia: si se vuelve a guardar, se
+  corrige.
+- **Indicadores**: aves vivas (inicial menos muertes), mortalidad acumulada y %,
+  huevos totales, **postura** (huevos promedio / aves vivas) y **conversion**
+  (kg de alimento por docena de huevos o por kg vivo en engorde).
+- Cerrar un lote lo deja de solo lectura y conserva su historial.

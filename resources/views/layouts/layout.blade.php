@@ -220,6 +220,13 @@
                                     <i class="fas fa-layer-group"></i> Lotes
                                 </a>
                             </li>
+                            @if(auth()->user()?->inquilino?->tieneModulo('aves'))
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('aves.index') }}">
+                                        <i class="fas fa-egg"></i> Aves
+                                    </a>
+                                </li>
+                            @endif
                             @if(auth()->user()?->inquilino?->tieneModulo('pastoreo'))
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('pastoreos.index') }}">

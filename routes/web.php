@@ -4,6 +4,7 @@ use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
 use App\Http\Controllers\ArrimeLecheController;
+use App\Http\Controllers\AvesController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\ControlLecheroController;
@@ -161,6 +162,18 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         Route::get('tasas', [TasaCambioController::class, 'index'])->name('tasas.index');
         Route::post('tasas', [TasaCambioController::class, 'store'])->name('tasas.store');
         Route::delete('tasas/{tasa}', [TasaCambioController::class, 'destroy'])->name('tasas.destroy');
+    });
+    // Fase 6: aves (galpones, lotes y parte diario). Modulo opcional por finca.
+    Route::middleware('modulo:aves')->group(function () {
+        Route::get('aves', [AvesController::class, 'index'])->name('aves.index');
+        Route::get('aves/nuevo', [AvesController::class, 'create'])->name('aves.create');
+        Route::post('aves', [AvesController::class, 'store'])->name('aves.store');
+        Route::get('aves/{lote}', [AvesController::class, 'show'])->name('aves.show');
+        Route::post('aves/{lote}/parte', [AvesController::class, 'registrar'])->name('aves.registrar');
+        Route::post('aves/{lote}/cerrar', [AvesController::class, 'cerrar'])->name('aves.cerrar');
+        Route::delete('aves/{lote}', [AvesController::class, 'destroy'])
+            ->middleware('solo-admin')
+            ->name('aves.destroy');
     });
     // Fase 3: ganado por negocio («a partir pasto»). Modulo opcional por finca.
     Route::middleware('modulo:pastoreo')->group(function () {
