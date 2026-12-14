@@ -70,153 +70,107 @@
     @endif
 </div>
 
-<!-- Tarjetas de resumen -->
-<div class="row mb-4">
-
-    <div class="col-md-4">
-        <x-kpi etiqueta="Animales" :valor="$totalAnimales" />
-    </div>
-
-    {{-- Compras y Gastos van en tarjetas separadas porque son dos cosas
-         distintas, y porque el balance resta las dos: sin la de compras, el
-         balance no se puede cuadrar mirando la pantalla.
-
-         Todo esto es DINERO: sin el permiso `dinero.ver` no se pinta. Ocultarlo
-         no es la seguridad (las rutas responden 403 por su cuenta), es no
-         enseñarle al usuario cifras que no le tocan. --}}
-    @can('dinero.ver')
-        <div class="col-md-4">
-            <x-kpi etiqueta="Compras" :valor="'$'.number_format($totalCompras, 2, ',', '.')">
-                @include('parciales.monto', ['montos' => $totalesCompras])
+{{-- Bloque DINERO DEL MES: no es el acumulado de toda la vida; es el mes que
+     corre. Solo quien tiene `dinero.ver` lo ve. --}}
+@can('dinero.ver')
+    <div class="seccion-titulo">Dinero del mes</div>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <x-kpi etiqueta="Compras" :valor="'$'.number_format($mesCompras['usd'], 2, ',', '.')" :pista="$pistaComprasMes">
+                @include('parciales.monto', ['montos' => $mesCompras])
             </x-kpi>
         </div>
-
-        <div class="col-md-4">
-            <x-kpi etiqueta="Gastos operativos" :valor="'$'.number_format($totalGastos, 2, ',', '.')">
-                @include('parciales.monto', ['montos' => $totalesGastos])
+        <div class="col-6 col-md-3">
+            <x-kpi etiqueta="Gastos operativos" :valor="'$'.number_format($mesGastos['usd'], 2, ',', '.')" :pista="$pistaGastosMes">
+                @include('parciales.monto', ['montos' => $mesGastos])
             </x-kpi>
         </div>
-
-        <div class="col-md-4">
-            <x-kpi etiqueta="Ventas" :valor="'$'.number_format($totalVentas, 2, ',', '.')">
-                @include('parciales.monto', ['montos' => $totalesVentas])
+        <div class="col-6 col-md-3">
+            <x-kpi etiqueta="Ventas" :valor="'$'.number_format($mesVentas['usd'], 2, ',', '.')" :pista="$pistaVentasMes">
+                @include('parciales.monto', ['montos' => $mesVentas])
             </x-kpi>
         </div>
-
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
             <x-kpi etiqueta="Balance Neto"
-                   :valor="'$'.number_format($totalVentas - ($totalCompras + $totalGastos), 2, ',', '.')"
-                   :color="($totalVentas - ($totalCompras + $totalGastos)) >= 0 ? 'text-success' : 'text-danger'"
-                   pista="Ventas − (compras + gastos)">
-                @include('parciales.monto', ['montos' => $totalesBalance])
+                   :valor="'$'.number_format($mesBalance['usd'], 2, ',', '.')"
+                   :color="$mesBalance['usd'] >= 0 ? 'text-success' : 'text-danger'"
+                   :pista="$pistaBalanceMes">
+                @include('parciales.monto', ['montos' => $mesBalance])
+                <div class="small text-muted">Ventas − (compras + gastos)</div>
             </x-kpi>
         </div>
-    @endcan
-
-    <div class="col-md-4">
-        <a href="{{ route('notificaciones.index') }}" class="text-decoration-none text-reset">
-            <x-kpi etiqueta="Notificaciones pendientes" :valor="$notificacionesPendientes" pista="Ver avisos" />
-        </a>
     </div>
 
-</div>
+    <div class="seccion-titulo">Últimos movimientos</div>
+    <div class="card mb-4">
+        <div class="table-responsive">
+            <table class="table table-app align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Detalle</th>
+                        <th class="numero">Monto</th>
+                        <th class="numero">En dólares</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @forelse($movimientos as $mov)
+                    <tr>
+                        <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($mov['fecha']) }}</td>
+                        <td><span class="badge bg-{{ $mov['tono'] }}">{{ $mov['tipo'] }}</span></td>
+                        <td>{{ $mov['detalle'] }}</td>
+                        <td class="numero text-nowrap">
+                            {{ \App\Support\Moneda::simbolo($mov['moneda']) }}
+                            {{ number_format($mov['monto'], 2, ',', '.') }}
+                        </td>
+                        <td class="numero text-nowrap">
+                            @include('parciales.monto', ['usd' => $mov['usd'], 'fecha' => $mov['fecha']])
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ $mov['url'] }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6">
+                            <x-empty mensaje="Todavía no hay movimientos de dinero." icono="scale-balanced" />
+                        </td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endcan
 
-<!-- Últimas actividades -->
-<div class="row">
-
-    {{-- La lista de gastos tambien lleva importes: mismo permiso. --}}
-    @can('dinero.ver')
-    <div class="col-md-6">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                Últimos Gastos
-            </div>
+<div class="seccion-titulo">Producción del mes</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+        <x-kpi etiqueta="Leche del mes" :valor="number_format($totalLecheMes, 0, ',', '.').' L'" />
+    </div>
+    <div class="col-6 col-md-4">
+        <x-kpi etiqueta="Ganancia de carne (mes)" :valor="number_format($totalCarneMes, 2, ',', '.').' kg'" />
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card h-100">
+            <div class="card-header">Partos próximos (30 días)</div>
             <ul class="list-group list-group-flush">
-                @forelse($ultimosGastos as $gasto)
-                    <li class="list-group-item">
-                        {{-- Un gasto tiene CATEGORIA (nomina, mantenimiento); el
-                             proveedor es de las compras y en esta tabla no existe:
-                             aqui salia un guion vacio en cada fila. --}}
-                        <strong>{{ $gasto->categoria }}</strong>
-                        @if($gasto->descripcion)
-                            — {{ $gasto->descripcion }}
-                        @endif
-                        <span class="float-end">${{ number_format((float) $gasto->monto, 2) }}</span>
-                        <span class="text-muted float-end me-3">{{ \App\Support\Formato::fecha($gasto->fecha) }}</span>
+                @forelse($partosProximos as $p)
+                    @php($fpp = \Carbon\Carbon::parse($p->fecha)->addDays(283))
+                    <li class="list-group-item d-flex justify-content-between">
+                        <strong>{{ $p->animal?->codigo_interno }}</strong>
+                        <span>{{ \App\Support\Formato::fechaHumana($fpp) }}</span>
                     </li>
                 @empty
-                    <li class="list-group-item text-center text-muted">Sin gastos recientes</li>
+                    <li class="list-group-item text-muted text-center">No hay partos próximos</li>
                 @endforelse
             </ul>
         </div>
     </div>
-
-    @endcan
-
-    @can('dinero.ver')
-    <div class="col-md-6">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-success text-white">
-                Últimas Ventas
-            </div>
-            <ul class="list-group list-group-flush">
-                @forelse($ultimasVentas as $venta)
-                    <li class="list-group-item">
-                        <strong>{{ $venta->cliente }}</strong> — 
-                        ${{ number_format($venta->monto_total, 2) }}
-                        <span class="text-muted float-end">{{ \App\Support\Formato::fecha($venta->fecha) }}</span>
-                    </li>
-                @empty
-                    <li class="list-group-item text-center text-muted">Sin ventas recientes</li>
-                @endforelse
-            </ul>
-        </div>
-    </div>
-    @endcan
-    <div class="col-md-4">
-    <div class="card shadow-sm text-center mb-4">
-        <div class="card-header bg-primary text-white">
-            Producción de Leche (Mes)
-        </div>
-        <div class="card-body">
-            <h2>{{ $totalLecheMes }} L</h2>
-        </div>
-    </div>
-</div>
-
-    <div class="col-md-4">
-        <div class="card shadow-sm text-center mb-4">
-            <div class="card-header bg-success text-white">
-                Ganancia de Carne (Mes)
-            </div>
-            <div class="card-body">
-                <h2>{{ number_format($totalCarneMes, 2) }} kg</h2>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-warning text-dark">
-            Partos próximos (30 días)
-        </div>
-        <ul class="list-group list-group-flush">
-            @forelse($partosProximos as $p)
-                @php
-                    $fpp = \Carbon\Carbon::parse($p->fecha)->addDays(283)->format('Y-m-d');
-                @endphp
-                <li class="list-group-item">
-                    <strong>{{ $p->animal?->codigo_interno }}</strong>
-                    <span class="float-end">{{ $fpp }}</span>
-                </li>
-            @empty
-                <li class="list-group-item text-center text-muted">
-                    No hay partos próximos
-                </li>
-            @endforelse
-        </ul>
-    </div>
-</div>
-
 </div>
 
 @endsection

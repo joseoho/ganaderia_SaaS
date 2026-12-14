@@ -223,6 +223,84 @@ class DashboardController extends Controller
             ];
         }
 
+        // ---------------------------------------------------------------
+        // Bloque 4: DINERO DEL MES, con comparacion contra el mes anterior.
+        // Cada registro sigue usando la tasa de su propia fecha.
+        // ---------------------------------------------------------------
+        $monetario = app(\App\Services\ResumenMonetario::class);
+
+        $inicioMes = now()->startOfMonth()->toDateString();
+        $finMes = now()->endOfMonth()->toDateString();
+        $inicioMesAnterior = now()->startOfMonth()->subMonth()->toDateString();
+        $finMesAnterior = now()->startOfMonth()->subDay()->toDateString();
+
+        $mesCompras = $monetario->de(Compra::whereBetween('fecha', [$inicioMes, $finMes])->get(['monto_usd', 'fecha']));
+        $mesVentas = $monetario->de(Venta::whereBetween('fecha', [$inicioMes, $finMes])->get(['monto_usd', 'fecha']));
+        $mesGastos = $monetario->de(Gastos::whereBetween('fecha', [$inicioMes, $finMes])->get(['monto_usd', 'fecha']));
+
+        $mesBalance = [
+            'usd' => round($mesVentas['usd'] - $mesCompras['usd'] - $mesGastos['usd'], 2),
+            'ves' => round($mesVentas['ves'] - $mesCompras['ves'] - $mesGastos['ves'], 2),
+            'cop' => round($mesVentas['cop'] - $mesCompras['cop'] - $mesGastos['cop'], 2),
+        ];
+
+        $comprasAnterior = $monetario->de(Compra::whereBetween('fecha', [$inicioMesAnterior, $finMesAnterior])->get(['monto_usd', 'fecha']))['usd'];
+        $ventasAnterior = $monetario->de(Venta::whereBetween('fecha', [$inicioMesAnterior, $finMesAnterior])->get(['monto_usd', 'fecha']))['usd'];
+        $gastosAnterior = $monetario->de(Gastos::whereBetween('fecha', [$inicioMesAnterior, $finMesAnterior])->get(['monto_usd', 'fecha']))['usd'];
+
+        $pistaVariacion = static function (float $actual, float $anterior): string {
+            if ($anterior <= 0) {
+                return 'Sin datos del mes anterior';
+            }
+
+            $pct = round((($actual - $anterior) / $anterior) * 100, 1);
+
+            return ($pct >= 0 ? '▲ ' : '▼ ').number_format(abs($pct), 1, ',', '.').' % vs mes anterior';
+        };
+
+        $pistaComprasMes = $pistaVariacion($mesCompras['usd'], $comprasAnterior);
+        $pistaVentasMes = $pistaVariacion($mesVentas['usd'], $ventasAnterior);
+        $pistaGastosMes = $pistaVariacion($mesGastos['usd'], $gastosAnterior);
+        $pistaBalanceMes = $pistaVariacion($mesBalance['usd'], $ventasAnterior - $comprasAnterior - $gastosAnterior);
+
+        // ---------------------------------------------------------------
+        // Bloque 5: ULTIMOS MOVIMIENTOS (compras, ventas y gastos juntos).
+        // ---------------------------------------------------------------
+        $movimientos = collect()
+            ->concat(Compra::orderBy('fecha', 'desc')->take(5)->get()->map(fn ($c) => [
+                'tipo' => 'Compra',
+                'tono' => 'primary',
+                'fecha' => $c->fecha,
+                'detalle' => $c->proveedor,
+                'moneda' => $c->moneda ?? 'USD',
+                'monto' => (float) $c->monto_total,
+                'usd' => (float) ($c->monto_usd ?? $c->monto_total),
+                'url' => route('compras.show', $c->id),
+            ]))
+            ->concat(Venta::orderBy('fecha', 'desc')->take(5)->get()->map(fn ($v) => [
+                'tipo' => 'Venta',
+                'tono' => 'success',
+                'fecha' => $v->fecha,
+                'detalle' => $v->cliente,
+                'moneda' => $v->moneda ?? 'USD',
+                'monto' => (float) $v->monto_total,
+                'usd' => (float) ($v->monto_usd ?? $v->monto_total),
+                'url' => route('ventas.show', $v->id),
+            ]))
+            ->concat(Gastos::orderBy('fecha', 'desc')->take(5)->get()->map(fn ($g) => [
+                'tipo' => 'Gasto',
+                'tono' => 'warning',
+                'fecha' => $g->fecha,
+                'detalle' => $g->categoria,
+                'moneda' => $g->moneda ?? 'USD',
+                'monto' => (float) $g->monto,
+                'usd' => (float) ($g->monto_usd ?? $g->monto),
+                'url' => route('gastos.show', $g->id),
+            ]))
+            ->sortByDesc(fn ($m) => \Illuminate\Support\Carbon::parse($m['fecha'])->toDateString())
+            ->take(8)
+            ->values();
+
         return view('dashboard.index', compact(
             'totalAnimales',
             'totalCompras',
@@ -237,6 +315,9 @@ class DashboardController extends Controller
             'litrosHoy', 'vacasOrdenadasHoy', 'pistaHoy', 'litrosPorVaca',
             'pendienteCobro', 'pendienteUsd', 'destetesPendientes',
             'animalesActivos', 'vacasOrdeno', 'cargaAnimal', 'prenez', 'atencion',
+            'mesCompras', 'mesVentas', 'mesGastos', 'mesBalance',
+            'pistaComprasMes', 'pistaVentasMes', 'pistaGastosMes', 'pistaBalanceMes',
+            'movimientos',
         ));
     }
 }

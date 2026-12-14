@@ -782,3 +782,15 @@ con galpones de postura o de engorde.
 - Usa las mismas reglas que el comando `avisos:reproduccion`.
 - Sin pendientes muestra «Todo al dia».
 - Prueba DashboardAtencionTest.
+
+### Panel: dinero del mes y movimientos unificados
+
+- **Dinero del mes**: compras, gastos operativos, ventas y balance ahora son del
+  mes que corre, con **comparacion contra el mes anterior** (▲/▼ %). Cada monto
+  con su equivalente en bolivares y pesos, usando la tasa de cada registro.
+- **Ultimos movimientos**: una sola tabla con compras, ventas y gastos juntos
+  (fecha, tipo, detalle, monto original y en dolares), con enlace a la ficha.
+- **Produccion del mes** con el mismo estilo de indicador y los partos proximos
+  en fecha legible.
+- Todo el bloque de dinero sigue oculto sin el permiso `dinero.ver`.
+- Prueba DashboardDineroDelMesTest.
