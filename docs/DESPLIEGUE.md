@@ -823,3 +823,9 @@ con galpones de postura o de engorde.
   rango) y que la produccion y los gastos son **del periodo**; muestra el rango
   consultado o "todo el historial".
 - Prueba del reporte de gastos (permiso incluido).
+
+### Correccion: titulo del analisis financiero
+
+El encabezado del informe llevaba una etiqueta `<i>` dentro del prop `titulo`, que
+Blade escapa: se veia el texto `<i class="fas fa-chart-pie text-warning"></i>` en
+la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
