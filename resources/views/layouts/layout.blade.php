@@ -23,6 +23,8 @@
 </head>
 <body>
 
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
 @php
     $usuario = auth()->user();
     $finca = $usuario?->inquilino;
@@ -286,7 +288,7 @@
             </div>
         </nav>
 
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-3">
+        <main id="contenido" class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-3">
             @include('parciales.mensajes')
 
             @if($finca?->esDemo())
@@ -340,6 +342,28 @@
                 bootstrap.Alert.getOrCreateInstance(alerta).close();
             });
         }, 6000);
+    });
+
+    // U5: en pantalla angosta cada celda muestra su etiqueta (el texto del <th>).
+    // Se calcula aqui para no repetirla en 15 tablas.
+    document.querySelectorAll('.table-app').forEach(function (tabla) {
+        var encabezados = Array.prototype.map.call(tabla.querySelectorAll('thead th'), function (th) {
+            return th.textContent.trim();
+        });
+        tabla.querySelectorAll('tbody tr').forEach(function (fila) {
+            var celdas = fila.querySelectorAll('td');
+            if (celdas.length <= 1) return;
+            // Se ignoran las filas ocultas del estado vacio.
+            if (fila.querySelector('[colspan]')) return;
+            celdas.forEach(function (celda, i) {
+                celda.setAttribute('data-etiqueta', encabezados[i] || '');
+            });
+        });
+    });
+
+    // El enlace del menu donde estas se anuncia como pagina actual al lector de pantalla.
+    document.querySelectorAll('.app-sidebar .nav-link.active').forEach(function (enlace) {
+        enlace.setAttribute('aria-current', 'page');
     });
 
     if ('serviceWorker' in navigator) {

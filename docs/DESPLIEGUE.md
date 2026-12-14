@@ -737,3 +737,16 @@ con galpones de postura o de engorde.
 - Las fichas de tratamiento muestran ahora sintomas, diagnostico y temperatura,
   que ya estaban en la base pero no se veian.
 - FichasUnificadasTest fija el patron.
+
+### Movil, impresion y acceso (U5 del plan de UI/UX)
+
+- **Tablas que se vuelven fichas en pantalla angosta**: el guion del layout copia
+  el texto de cada encabezado a su celda y el CSS, por debajo de 768 px, muestra
+  cada fila como una tarjeta con su etiqueta. Ya no hay que arrastrar de lado
+  para leer un animal o un gasto.
+- **Botones y campos de 44 px** cuando se usa con el dedo (`pointer: coarse`).
+- **Saltar al contenido** para teclado y lectores de pantalla; el enlace del menu
+  donde estas se anuncia como pagina actual (`aria-current`).
+- **Hoja de impresion comun**: oculta menu, barra superior y botones de accion
+  al imprimir. Se respeta `prefers-reduced-motion`.
+- MovilAccesibilidadTest fija el patron.

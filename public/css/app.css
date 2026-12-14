@@ -287,3 +287,98 @@ body {
         font-size: .85rem;
     }
 }
+
+/* ---------- U5: movil, impresion y accesibilidad ---------- */
+
+/* Enlace para saltar el menu (solo aparece con teclado). */
+.saltar-contenido {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 2000;
+    background: var(--app-primario);
+    color: #fff;
+    padding: .6rem 1rem;
+    border-radius: 0 0 8px 0;
+}
+
+.saltar-contenido:focus {
+    left: 0;
+}
+
+/* Con dedo, los botones y campos tienen al menos 44 px de alto. */
+@media (pointer: coarse) {
+    .btn,
+    .nav-link,
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+}
+
+/* En pantalla angosta la tabla se vuelve una ficha por fila: cada celda muestra
+   su etiqueta (la toma del <th> correspondiente). Asi no hay que arrastrar de
+   lado para leer un animal o un gasto. */
+@media (max-width: 767.98px) {
+    .table-app thead {
+        display: none;
+    }
+
+    .table-app,
+    .table-app tbody,
+    .table-app tr,
+    .table-app td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-app tbody tr {
+        border: 1px solid var(--app-borde);
+        border-radius: 10px;
+        background: #fff;
+        margin: .5rem .75rem;
+        padding: .25rem 0;
+    }
+
+    .table-app tbody td {
+        border: 0;
+        padding: .3rem .75rem;
+        text-align: right;
+    }
+
+    .table-app tbody td[data-etiqueta]::before {
+        content: attr(data-etiqueta);
+        font-weight: 600;
+        color: var(--app-gris);
+        font-size: .78rem;
+        text-align: left;
+        margin-right: auto;
+        padding-right: .75rem;
+    }
+
+    .table-app tbody td[colspan]::before {
+        content: "";
+    }
+
+    .table-app tbody td[colspan] {
+        text-align: center;
+    }
+
+    .table-app tbody td.text-end {
+        text-align: right;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .saltar-contenido {
+        display: none !important;
+    }
+}
