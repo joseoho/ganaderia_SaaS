@@ -1,24 +1,24 @@
 @extends('layouts.layout')
-@section('title', 'Registrar Compra')
+@section('title', 'Registrar compra')
 
 @section('content')
-<div class="container">
-    <div class="card shadow">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Registrar Nueva Compra</h4>
-        </div>
-        <div class="card-body">
-            <form method="POST" action="{{ route('compras.store') }}">
-                @csrf
-                
-                @include('compras.form')
 
-                <div class="mt-4 d-flex justify-content-between">
-                    <a href="{{ route('compras.index') }}" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-success">Guardar Registro</button>
-                </div>
-            </form>
-        </div>
+<x-page-header titulo="Registrar compra" subtitulo="Una compra tiene proveedor. Un gasto es el costo de operar la finca." />
+
+@if($errors->any())
+    <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+@endif
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ route('compras.store') }}">
+            @csrf
+
+            @include('compras.form', ['compra' => null])
+
+            @include('parciales.form-acciones', ['cancelar' => route('compras.index'), 'textoBoton' => 'Guardar compra'])
+        </form>
     </div>
 </div>
+
 @endsection

@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1 class="mb-4">Editar Vacuna</h1>
+    
 
     <!-- Mostrar errores si los hay -->
     @if($errors->any())
@@ -171,7 +171,7 @@
             </div>
 
             <div class="card-footer">
-                <button type="submit" class="btn btn-primary">Actualizar Vacuna</button>
+                @include('parciales.form-acciones', ['cancelar' => route('registro_vacunas.index'), 'textoBoton' => 'Actualizar vacuna'])
                 <a href="{{ route('registro_vacunas.index') }}" class="btn btn-secondary">Cancelar</a>
             </div>
         </div>

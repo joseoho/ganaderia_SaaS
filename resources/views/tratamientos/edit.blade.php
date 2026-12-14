@@ -2,7 +2,7 @@
 @section('title', 'Editar Tratamiento')
 
 @section('content')
-<h1 class="mb-4">Editar Tratamiento</h1>
+<x-page-header titulo="Editar tratamiento" :subtitulo="$tratamiento->animal?->codigo_interno" />
 
 <div class="card shadow-sm">
     <div class="card-body">
@@ -82,8 +82,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="d-flex justify-content-between">
-                        <a href="{{ route('tratamientos.index') }}" class="btn btn-secondary">Cancelar</a>
-                        <button type="submit" class="btn btn-primary">Actualizar Tratamiento</button>
+                        @include('parciales.form-acciones', ['cancelar' => route('tratamientos.index'), 'textoBoton' => 'Actualizar tratamiento'])
                     </div>
                 </div>
             </div>

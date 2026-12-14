@@ -36,6 +36,8 @@ class CompraController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate(['moneda' => 'nullable|string|size:3']);
+
         // $request->validate([
         //     'fecha' => $request->fecha,
         //     'proveedor' => $request->proveedor,
@@ -48,8 +50,8 @@ class CompraController extends Controller
             'fecha' => $request->fecha,
             'proveedor' => $request->proveedor,
             'descripcion' => $request->descripcion,
-            'monto_total' => $request->monto,
-            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
+            'monto_total' => $request->input('monto_total', $request->monto),
+            ...\App\Support\Moneda::campos((float) $request->input('monto_total', $request->monto), $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('compras.index')->with('success', 'Compra registrada correctamente');

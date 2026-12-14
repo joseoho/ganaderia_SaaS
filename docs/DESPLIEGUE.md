@@ -713,3 +713,16 @@ con galpones de postura o de engorde.
   ficha del potrero (boton Ver).
 - **Usuarios**: encabezado comun y tabla con el estilo de la app.
 - Prueba de patron extendida a nueve listados.
+
+### Formularios unificados (U3 del plan de UI/UX)
+
+- Patron unico en registrar y editar: **encabezado de pagina** con subtitulo,
+  etiquetas arriba con obligatorio marcado (`*`), error bajo cada campo, y pie
+  comun `parciales.form-acciones` (Cancelar a la izquierda, guardar en verde a la
+  derecha).
+- Formularios compartidos entre crear y editar: compras, ventas, gastos,
+  animales, tratamientos, vacunas e inventario.
+- Los campos traen el valor guardado (old) y el select de moneda conserva la
+  moneda del registro; la categoria de gasto acepta valores viejos en minuscula o
+  fuera de la lista sin perderlos al guardar.
+- Prueba FormulariosUnificadosTest fija el patron.

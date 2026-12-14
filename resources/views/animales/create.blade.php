@@ -1,24 +1,24 @@
 @extends('layouts.layout')
-@section('title', 'Registrar Animal')
+@section('title', 'Registrar animal')
 
 @section('content')
-<div class="container">
-    <div class="card shadow">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Registrar Nuevo Animal</h4>
-        </div>
-        <div class="card-body">
-            <form method="POST" action="{{ route('animales.store') }}">
-                @csrf
-                
-                @include('animales.form')
 
-                <div class="mt-4 d-flex justify-content-between">
-                    <a href="{{ route('animales.index') }}" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-success">Guardar Registro</button>
-                </div>
-            </form>
-        </div>
+<x-page-header titulo="Registrar animal" subtitulo="Ficha de un animal nuevo en el hato." />
+
+@if($errors->any())
+    <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+@endif
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ route('animales.store') }}">
+            @csrf
+
+            @include('animales.form')
+
+            @include('parciales.form-acciones', ['cancelar' => route('animales.index'), 'textoBoton' => 'Guardar animal'])
+        </form>
     </div>
 </div>
+
 @endsection

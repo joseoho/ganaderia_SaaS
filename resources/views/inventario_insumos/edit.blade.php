@@ -2,7 +2,7 @@
 @section('title', 'Editar Insumo')
 
 @section('content')
-<h1 class="mb-4">Editar Insumo</h1>
+
 
 <div class="card shadow-sm">
     <div class="card-body">

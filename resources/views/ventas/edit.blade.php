@@ -1,29 +1,25 @@
 @extends('layouts.layout')
-@section('title', 'Editar Venta')
+@section('title', 'Editar venta')
 
 @section('content')
-<h1>Editar Venta</h1>
 
-<form action="{{ route('ventas.update', $venta->id) }}" method="POST">
-    @csrf
-    @method('PUT')
-    <div class="mb-3">
-        <label for="cliente" class="form-label">Cliente</label>
-        <input type="text" name="cliente" class="form-control" value="{{ $venta->cliente }}" required>
+<x-page-header titulo="Editar venta" :subtitulo="$venta->cliente" />
+
+@if($errors->any())
+    <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+@endif
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ route('ventas.update', $venta->id) }}">
+            @csrf
+            @method('PUT')
+
+            @include('ventas.form', ['venta' => $venta])
+
+            @include('parciales.form-acciones', ['cancelar' => route('ventas.index'), 'textoBoton' => 'Actualizar venta'])
+        </form>
     </div>
-    <div class="mb-3">
-        <label for="descripcion" class="form-label">Descripción</label>
-        <textarea name="descripcion" class="form-control" required>{{ $venta->descripcion }}</textarea>
-    </div>
-    <div class="mb-3">
-        <label for="fecha" class="form-label">Fecha</label>
-        <input type="date" name="fecha" class="form-control" value="{{ \App\Support\Formato::fecha($venta->fecha) }}" required>
-    </div>
-    <div class="mb-3">
-        <label for="monto" class="form-label">Monto</label>
-        <input type="number" step="0.01" name="monto_total" class="form-control" value="{{ $venta->monto_total }}" required>
-            @include('parciales.moneda', ['moneda' => $venta->moneda])
-    </div>
-    <button type="submit" class="btn btn-primary">Actualizar</button>
-</form>
+</div>
+
 @endsection

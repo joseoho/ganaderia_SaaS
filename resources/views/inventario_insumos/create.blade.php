@@ -1,24 +1,24 @@
 @extends('layouts.layout')
-@section('title', 'Registrar Insumo')
+@section('title', 'Registrar insumo')
 
 @section('content')
-<h1 class="mb-4">Registrar Insumo</h1>
 
-<div class="card shadow-sm">
+<x-page-header titulo="Registrar insumo" subtitulo="Alimento, medicina o herramientas con su minimo de existencia." />
+
+@if($errors->any())
+    <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+@endif
+
+<div class="card">
     <div class="card-body">
-
-        <form action="{{ route('inventario.store') }}" method="POST">
+        <form method="POST" action="{{ route('inventario.store') }}">
             @csrf
 
+            @include('inventario_insumos.form')
 
-                @include('inventario_insumos.form')
-
-                <div class="mt-4 d-flex justify-content-between">
-                    <a href="{{ route('inventario.index') }}" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-success">Guardar Registro</button>
-                </div>
-            </form>
-        </div>
+            @include('parciales.form-acciones', ['cancelar' => route('inventario.index'), 'textoBoton' => 'Guardar insumo'])
+        </form>
     </div>
 </div>
+
 @endsection
