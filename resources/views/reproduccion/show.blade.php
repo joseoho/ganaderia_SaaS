@@ -2,7 +2,7 @@
 @section('title', 'Detalle Reproductivo')
 
 @section('content')
-<h1 class="mb-4">Detalle Reproductivo</h1>
+<x-page-header titulo="Detalle Reproductivo" />
 
 <div class="card shadow-sm">
     <div class="card-body">

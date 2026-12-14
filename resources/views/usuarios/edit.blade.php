@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h3 mb-4">Editar usuario</h1>
+<x-page-header titulo="Editar usuario" />
 
 <div class="card shadow-sm p-4">
     <form method="POST" action="{{ route('usuarios.update', $usuario) }}">

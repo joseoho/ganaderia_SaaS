@@ -2,6 +2,9 @@
 @section('title', 'Editar pesaje')
 
 @section('content')
+
+<x-page-header titulo="Editar pesaje" subtitulo="Al corregir la fecha o el peso se recalcula la cadena." />
+
 <div class="container">
     <div class="card shadow">
         <div class="card-header bg-warning text-dark">

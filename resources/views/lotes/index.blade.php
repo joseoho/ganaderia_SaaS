@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h3 mb-4">Lotes de animales</h1>
+<x-page-header titulo="Lotes de animales" />
 
 <p class="text-muted">
     Los lotes son la forma de manejar la finca por grupos: vacas de ordeño, escoteras, becerros en
@@ -14,7 +14,7 @@
     <div class="col-md-7">
         <div class="card shadow-sm">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover align-middle mb-0 table-app">
                     <thead class="table-light">
                         <tr>
                             <th>Lote</th>

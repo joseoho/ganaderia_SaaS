@@ -2,7 +2,7 @@
 @section('title', 'Detalle de Genealogía')
 
 @section('content')
-<h1 class="mb-4">Detalle de Genealogía</h1>
+<x-page-header titulo="Detalle de Genealogía" />
 
 <div class="card shadow-sm">
     <div class="card-body">

@@ -3,6 +3,9 @@
 
 @section('content')
 
+<x-page-header titulo="Editar insumo" />
+
+
 
 <div class="card shadow-sm">
     <div class="card-body">

@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Ganado por negocio</h2>
+    <x-page-header titulo="Ganado por negocio" />
     <a href="{{ route('pastoreos.create') }}" class="btn btn-success">Nuevo negocio</a>
 </div>
 <p class="text-muted">
@@ -24,7 +24,7 @@
 
 <div class="card shadow-sm">
     <div class="table-responsive">
-        <table class="table align-middle mb-0">
+        <table class="table align-middle mb-0 table-app">
             <thead class="table-light">
                 <tr>
                     <th>Inicio</th>

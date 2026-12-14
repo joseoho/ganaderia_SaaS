@@ -13,7 +13,7 @@
 
 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
     <div>
-        <h2 class="mb-0">Reporte de leche</h2>
+        <x-page-header titulo="Reporte de leche" />
         <p class="text-muted mb-0">
             Del {{ \App\Support\Formato::fechaHumana($desde) }} al {{ \App\Support\Formato::fechaHumana($hasta) }}
             @if($cliente !== '')
@@ -78,27 +78,27 @@
 {{-- Producción --}}
 <div class="row g-3 mb-3">
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Litros producidos</div>
-            <h4 class="mb-0">{{ number_format($litros, 0, ',', '.') }} L</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Litros producidos</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format($litros, 0, ',', '.') }} L</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Para vender (sin autoconsumo)</div>
-            <h4 class="mb-0">{{ number_format($disponibles, 0, ',', '.') }} L</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Para vender (sin autoconsumo)</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format($disponibles, 0, ',', '.') }} L</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Litros por vaca</div>
-            <h4 class="mb-0">{{ $vacas > 0 ? number_format($litros / $vacas, 2, ',', '.') : '—' }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Litros por vaca</div>
+            <h4 class="mb-0 kpi-valor">{{ $vacas > 0 ? number_format($litros / $vacas, 2, ',', '.') : '—' }}</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Días con ordeño anotado</div>
-            <h4 class="mb-0">{{ $diasConOrdeo }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Días con ordeño anotado</div>
+            <h4 class="mb-0 kpi-valor">{{ $diasConOrdeo }}</h4>
         </div></div>
     </div>
 </div>
@@ -165,7 +165,7 @@
             <span class="text-muted small">{{ $entregas->count() }} entrega(s)</span>
         </div>
         <div class="table-responsive">
-            <table class="table table-sm align-middle mb-0">
+            <table class="table table-sm align-middle mb-0 table-app">
                 <thead class="table-light">
                     <tr>
                         <th>Fecha</th>
@@ -205,7 +205,7 @@
 <div class="card shadow-sm mb-3">
     <div class="card-header"><strong>Últimos 6 meses</strong></div>
     <div class="table-responsive">
-        <table class="table table-sm align-middle mb-0">
+        <table class="table table-sm align-middle mb-0 table-app">
             <thead class="table-light">
                 <tr>
                     <th>Mes</th>
@@ -234,7 +234,7 @@
 <div class="card shadow-sm">
     <div class="card-header"><strong>Detalle por día</strong></div>
     <div class="table-responsive">
-        <table class="table table-sm align-middle mb-0">
+        <table class="table table-sm align-middle mb-0 table-app">
             <thead class="table-light">
                 <tr>
                     <th>Fecha</th>

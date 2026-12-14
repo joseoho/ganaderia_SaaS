@@ -3,7 +3,7 @@
 @section('content')
 
 
-<h1>Detalle de Notificación</h1>
+<x-page-header titulo="Detalle de Notificación" />
 <p><strong>Mensaje:</strong> {{ $notificacion->mensaje }}</p>
 <p><strong>Tipo:</strong> {{ $notificacion->tipo }}</p>
 <p><strong>Fecha:</strong> {{ \App\Support\Formato::fecha($notificacion->fecha_envio) }}</p>

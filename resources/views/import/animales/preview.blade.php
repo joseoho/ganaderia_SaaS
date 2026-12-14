@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-4">Vista previa de importación</h2>
+<x-page-header titulo="Vista previa de importación" />
 
 <div class="card shadow-sm p-4">
 

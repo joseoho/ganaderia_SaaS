@@ -2,6 +2,9 @@
 @section('title', 'Registrar pesaje')
 
 @section('content')
+
+<x-page-header titulo="Registrar pesaje" subtitulo="Un pesaje por animal y fecha; la ganancia se recalcula sola." />
+
 <div class="container">
     <div class="card shadow">
         <div class="card-header bg-success text-white">

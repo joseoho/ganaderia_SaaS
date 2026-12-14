@@ -3,6 +3,9 @@
 @section('title', 'Editar Vacuna')
 
 @section('content')
+
+<x-page-header titulo="Editar vacuna" />
+
 <div class="container mt-4">
     
 

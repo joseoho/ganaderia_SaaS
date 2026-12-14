@@ -2,7 +2,7 @@
 @section('title', 'Mapear columnas del archivo')
 
 @section('content')
-<h2 class="mb-4">Mapear columnas del archivo</h2>
+<x-page-header titulo="Mapear columnas del archivo" />
 
 <div class="card shadow-sm p-4">
 

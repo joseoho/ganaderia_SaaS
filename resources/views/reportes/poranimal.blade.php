@@ -45,7 +45,7 @@
 </style>
 <div id="area-imprimir" class="card shadow-sm p-4">
 
-    <h2 class="text-center mb-4">Reporte por Animal</h2>
+    <x-page-header titulo="Reporte por Animal" />
 
     <h4>Animal: {{ $animal->codigo_interno }}</h4>
     <p><strong>Raza:</strong> {{ $animal->raza }}</p>

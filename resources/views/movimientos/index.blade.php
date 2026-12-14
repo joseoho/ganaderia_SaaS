@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Ingresos y egresos</h2>
+    <x-page-header titulo="Ingresos y egresos" />
     <a href="{{ route('tasas.index') }}" class="btn btn-outline-secondary btn-sm">Tasas de cambio</a>
 </div>
 <p class="text-muted">
@@ -98,7 +98,7 @@
     </a>
 </div>
 
-<table class="table align-middle mb-0">
+<table class="table align-middle mb-0 table-app">
                     <thead class="table-light">
                         <tr>
                             <th>Fecha</th>

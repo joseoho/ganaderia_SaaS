@@ -49,7 +49,7 @@
  <div id="area-imprimir" class="card shadow-sm p-4">
 
 
-    <h2 class="text-center mb-4">Reporte General del Inquilino:{{ Auth::user()->inquilino->nombre }}</h2>
+    <x-page-header titulo="Reporte general" :subtitulo="Auth::user()->inquilino->nombre" />
 
     <hr>
 
@@ -93,7 +93,7 @@
 
     <h4>6. Inventario de Insumos</h4>
     <div class="table-responsive">
-    <table class="table table-bordered">
+    <table class="table table-bordered table-app">
         <thead>
             <tr>
                 <th>Insumo</th>

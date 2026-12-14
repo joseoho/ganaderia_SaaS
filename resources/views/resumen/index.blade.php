@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Resumen del día</h2>
+    <x-page-header titulo="Resumen del día" />
     <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary btn-sm">Ir al panel</a>
 </div>
 <p class="text-muted">

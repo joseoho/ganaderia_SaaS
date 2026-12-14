@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Producción de carne</h2>
+    <x-page-header titulo="Producción de carne" />
     <a href="{{ route('produccion.create') }}" class="btn btn-success">Registrar pesaje</a>
 </div>
 <p class="text-muted">
@@ -60,7 +60,7 @@
 
 <div class="card shadow-sm">
     <div class="table-responsive">
-        <table class="table align-middle mb-0">
+        <table class="table align-middle mb-0 table-app">
             <thead class="table-light">
                 <tr>
                     <th>Fecha</th>

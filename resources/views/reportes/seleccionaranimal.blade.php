@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-4">Generar Reporte por Animal</h2>
+<x-page-header titulo="Generar Reporte por Animal" />
 
 <div class="card shadow-sm p-4">
 

@@ -16,7 +16,7 @@
 
 <div id="area-imprimir">
 
-    <h2 class="mb-4">Reporte de Producción de Carne por Fecha</h2>
+    <x-page-header titulo="Reporte de Producción de Carne por Fecha" />
 
     <div class="table-responsive">
     <table class="table table-bordered">

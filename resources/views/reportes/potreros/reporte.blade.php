@@ -16,7 +16,7 @@
 
 <div id="area-imprimir">
 
-    <h2 class="mb-4">Reporte de Animales en Potreros</h2>
+    <x-page-header titulo="Reporte de Animales en Potreros" />
 
     <div class="table-responsive">
     <table class="table table-bordered">

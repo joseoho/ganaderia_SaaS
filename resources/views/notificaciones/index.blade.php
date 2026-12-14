@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
 @section('content')
-<h1>Notificaciones</h1>
+<x-page-header titulo="Notificaciones" />
 
   <!-- Mensajes -->
     @if(session('success'))
@@ -49,7 +49,7 @@
 <a href="{{ route('notificaciones.create') }}" class="btn btn-success mb-3">Nueva Notificación</a>
 
 <div class="table-responsive">
-<table class="table table-bordered">
+<table class="table table-bordered table-app">
     <thead>
         <tr>
             <th>ID</th>

@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Control lechero</h2>
+    <x-page-header titulo="Control lechero" subtitulo="Ordeño del día por vaca, con su control anterior." />
     <a href="{{ route('leche.control.crear') }}" class="btn btn-success">Nuevo control</a>
 </div>
 <p class="text-muted">
@@ -58,8 +58,8 @@
         </div>
 
         <div class="card shadow-sm mt-3 p-3">
-            <div class="text-muted small">Vacas en ordeño según lotes</div>
-            <h4 class="mb-0">{{ $vacasEnOrdeno }} vacas</h4>
+            <div class="kpi-etiqueta">Vacas en ordeño según lotes</div>
+            <h4 class="mb-0 kpi-valor">{{ $vacasEnOrdeno }} vacas</h4>
             <div class="small text-muted">
                 Se miden las del lote de ordeño; si no hay lote, las marcadas como vaca de ordeño.
             </div>

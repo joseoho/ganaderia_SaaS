@@ -41,29 +41,29 @@
 {{-- Liquidación --}}
 <div class="row g-3 mb-3">
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Kilos de entrega</div>
-            <h4 class="mb-0">{{ number_format($liquidacion['kilos_iniciales'], 1, ',', '.') }} kg</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Kilos de entrega</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format($liquidacion['kilos_iniciales'], 1, ',', '.') }} kg</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Kilos de salida</div>
-            <h4 class="mb-0">{{ number_format($liquidacion['kilos_finales'], 1, ',', '.') }} kg</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Kilos de salida</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format($liquidacion['kilos_finales'], 1, ',', '.') }} kg</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Kilos ganados</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Kilos ganados</div>
             <h4 class="mb-0 {{ $liquidacion['kilos_ganados'] < 0 ? 'text-danger' : 'text-success' }}">
                 {{ number_format($liquidacion['kilos_ganados'], 1, ',', '.') }} kg
             </h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Animales sin salida</div>
-            <h4 class="mb-0">{{ $liquidacion['animales_sin_salida'] }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Animales sin salida</div>
+            <h4 class="mb-0 kpi-valor">{{ $liquidacion['animales_sin_salida'] }}</h4>
         </div></div>
     </div>
 </div>
@@ -82,20 +82,20 @@
             @else
                 <div class="row text-center">
                     <div class="col-md-3">
-                        <div class="text-muted small">Precio por kilo</div>
+                        <div class="kpi-etiqueta">Precio por kilo</div>
                         <h5>${{ number_format((float) $liquidacion['precio_kilo'], 2, ',', '.') }}</h5>
                     </div>
                     <div class="col-md-3">
-                        <div class="text-muted small">Ganancia valorizada</div>
+                        <div class="kpi-etiqueta">Ganancia valorizada</div>
                         <h5>${{ number_format((float) $liquidacion['ganancia_valorizada'], 2, ',', '.') }}</h5>
                     </div>
                     <div class="col-md-3">
-                        <div class="text-muted small">Para el dueño</div>
+                        <div class="kpi-etiqueta">Para el dueño</div>
                         <h5 class="text-success mb-1">${{ number_format((float) $liquidacion['parte_dueno'], 2, ',', '.') }}</h5>
                             @include('parciales.monto', ['montos' => $totalesDueno])
                     </div>
                     <div class="col-md-3">
-                        <div class="text-muted small">Para el cuidador</div>
+                        <div class="kpi-etiqueta">Para el cuidador</div>
                         <h5 class="mb-1">${{ number_format((float) $liquidacion['parte_tercero'], 2, ',', '.') }}</h5>
                             @include('parciales.monto', ['montos' => $totalesTercero])
                     </div>

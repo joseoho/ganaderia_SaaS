@@ -2,66 +2,74 @@
 @section('title', 'Genealogía')
 
 @section('content')
-<h1 class="mb-4">Genealogía</h1>
 
-<form method="GET" action="{{ route('genealogia.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control"
-               placeholder="Buscar por código del animal..."
-               value="{{ request('search') }}">
+<x-page-header titulo="Genealogía" subtitulo="Padre y madre de cada animal, para seguir la genética del hato.">
+    <a href="{{ route('genealogia.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar genealogía
+    </a>
+</x-page-header>
+
+<form method="GET" action="{{ route('genealogia.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Animal</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Código del animal" value="{{ request('search') }}">
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('genealogia.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
     </div>
-    <div class="col-md-2 d-grid">
-        <button class="btn btn-primary">Filtrar</button>
-    </div>
-   <div class="col-md-2">
-        <a href="{{ route('genealogia.index') }}" class="btn btn-secondary">
-        <i class="fas fa-broom"></i> Limpiar</a> 
-    </div>  
 </form>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('genealogia.create') }}" class="btn btn-success">Registrar Genealogía</a>
-</div>
-
-<div class="row">
-    @forelse($genealogias as $g)
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Animal: {{ $g->animal?->codigo_interno }}
-                    </h5>
-
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item">
-                            <strong>Padre:</strong>
-                            {{ $g->padre?->codigo_interno ?? 'No registrado' }}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Madre:</strong>
-                            {{ $g->madre?->codigo_interno ?? 'No registrado' }}
-                        </li>
-                    </ul>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('genealogia.show', $g->id) }}" class="btn btn-info btn-sm">Ver</a>
-                        <a href="{{ route('genealogia.edit', $g->id) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                        <form action="{{ route('genealogia.destroy', $g->id) }}" method="POST">
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Animal</th>
+                    <th>Padre</th>
+                    <th>Madre</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($genealogias as $g)
+                <tr>
+                    <td class="fw-semibold">{{ $g->animal?->codigo_interno ?? '—' }}</td>
+                    <td>{{ $g->padre?->codigo_interno ?? 'No registrado' }}</td>
+                    <td>{{ $g->madre?->codigo_interno ?? 'No registrado' }}</td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('genealogia.show', $g->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('genealogia.edit', $g->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <form action="{{ route('genealogia.destroy', $g->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este registro de genealogía?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @empty
-        <div class="col-12 text-center">
-            <div class="alert alert-secondary">No hay registros de genealogía</div>
-        </div>
-    @endforelse
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="4">
+                        <x-empty mensaje="No hay registros de genealogía con esos filtros." icono="sitemap" />
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
-{{ $genealogias->links() }}
+<div class="mt-3">{{ $genealogias->links() }}</div>
 
 @endsection

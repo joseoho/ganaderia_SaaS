@@ -4,7 +4,7 @@
 
 <div class="container">
 
-    <h2 class="mb-4">Editar Potrero</h2>
+    <x-page-header titulo="Editar Potrero" />
 
     <div class="card shadow-sm p-4">
 

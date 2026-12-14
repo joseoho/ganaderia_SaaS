@@ -39,14 +39,14 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Aves vivas</div>
-            <h4 class="mb-0">{{ number_format($resumen['aves_vivas'], 0, ',', '.') }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Aves vivas</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format($resumen['aves_vivas'], 0, ',', '.') }}</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Mortalidad</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Mortalidad</div>
             <h4 class="mb-0 {{ $resumen['mortalidad_pct'] > 5 ? 'text-danger' : '' }}">
                 {{ number_format($resumen['mortalidad_pct'], 1, ',', '.') }}%
             </h4>
@@ -54,17 +54,17 @@
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">{{ $lote->tipo === 'postura' ? 'Huevos' : 'Días anotados' }}</div>
-            <h4 class="mb-0">
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">{{ $lote->tipo === 'postura' ? 'Huevos' : 'Días anotados' }}</div>
+            <h4 class="mb-0 kpi-valor">
                 {{ $lote->tipo === 'postura' ? number_format($resumen['huevos'], 0, ',', '.') : $resumen['dias'] }}
             </h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">{{ $lote->tipo === 'postura' ? 'Postura' : 'Conversión' }}</div>
-            <h4 class="mb-0">
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">{{ $lote->tipo === 'postura' ? 'Postura' : 'Conversión' }}</div>
+            <h4 class="mb-0 kpi-valor">
                 @if($lote->tipo === 'postura')
                     {{ $resumen['postura_pct'] !== null ? number_format($resumen['postura_pct'], 1, ',', '.').'%' : '—' }}
                 @else

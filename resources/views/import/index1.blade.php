@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-4">Importación de datos</h2>
+<x-page-header titulo="Importación de datos" />
 
 <div class="row">
 

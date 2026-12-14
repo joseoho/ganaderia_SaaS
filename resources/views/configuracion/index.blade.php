@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h3 mb-4">Configuración de la finca</h1>
+<x-page-header titulo="Configuración de la finca" />
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>

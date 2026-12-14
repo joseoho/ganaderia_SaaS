@@ -4,7 +4,7 @@
 
 <div class="container">
 
-    <h2 class="mb-4">Dashboard de Reportes</h2>
+    <x-page-header titulo="Dashboard de Reportes" />
 
     {{-- TARJETAS SUPERIORES --}}
     <div class="row">
@@ -110,7 +110,7 @@
         <h4 class="mb-3">Producción Total por Animal (Carne + Leche)</h4>
 
         <div class="table-responsive">
-        <table class="table table-bordered">
+        <table class="table table-bordered table-app">
             <thead>
                 <tr>
                     <th>Animal</th>

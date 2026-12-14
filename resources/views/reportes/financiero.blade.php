@@ -4,7 +4,7 @@
 @section('content')
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2><i class="fas fa-chart-pie text-warning"></i> Análisis Financiero</h2>
+        <x-page-header titulo="<i class=&quot;fas fa-chart-pie text-warning&quot;></i> Análisis Financiero" />
         <button onclick="window.print()" class="btn btn-outline-secondary">
             <i class="fas fa-print"></i> Imprimir Informe
         </button>

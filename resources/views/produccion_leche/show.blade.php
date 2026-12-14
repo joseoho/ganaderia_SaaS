@@ -2,7 +2,7 @@
 @section('title', 'Detalle de Producción de Leche')
 
 @section('content')
-<h1 class="mb-4">Detalle de Producción de Leche</h1>
+<x-page-header titulo="Detalle de Producción de Leche" />
 
 <div class="card shadow-sm">
     <div class="card-body">

@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Nuevo galpón y lote</h2>
+    <x-page-header titulo="Nuevo galpón y lote" />
     <a href="{{ route('aves.index') }}" class="btn btn-outline-secondary btn-sm">Volver</a>
 </div>
 <p class="text-muted">

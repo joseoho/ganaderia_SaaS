@@ -2,7 +2,7 @@
 @section('title', 'Detalle de Movilización')
 
 @section('content')
-<h1 class="mb-4">Detalle de Movilización</h1>
+<x-page-header titulo="Detalle de Movilización" />
 
 <div class="card shadow-sm">
     <div class="card-body">

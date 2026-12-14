@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h3 mb-4">Suscripción y pagos</h1>
+<x-page-header titulo="Suscripción y pagos" />
 
 @php($vigente = $suscripcion?->estaVigente() ?? false)
 
@@ -130,7 +130,7 @@
 <div class="card shadow-sm">
     <div class="card-header">Últimos pagos</div>
     <div class="table-responsive">
-        <table class="table table-sm align-middle mb-0">
+        <table class="table table-sm align-middle mb-0 table-app">
             <thead class="table-light">
                 <tr>
                     <th>Fecha del pago</th>

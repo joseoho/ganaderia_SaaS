@@ -2,7 +2,7 @@
 @section('title', 'Registrar Evento Reproductivo')
 
 @section('content')
-<h1 class="mb-4">Registrar Evento Reproductivo</h1>
+<x-page-header titulo="Registrar Evento Reproductivo" />
 
 <div class="card shadow-sm">
     <div class="card-body">

@@ -15,21 +15,21 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Peso del pesaje</div>
-            <h4 class="mb-0">{{ number_format((float) $produccion->peso, 2, ',', '.') }} kg</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Peso del pesaje</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format((float) $produccion->peso, 2, ',', '.') }} kg</h4>
             <div class="small text-muted">{{ \App\Support\Formato::fechaHumana($produccion->fecha) }}</div>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Peso anterior</div>
-            <h4 class="mb-0">{{ $produccion->peso_anterior !== null ? number_format((float) $produccion->peso_anterior, 2, ',', '.') : '—' }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Peso anterior</div>
+            <h4 class="mb-0 kpi-valor">{{ $produccion->peso_anterior !== null ? number_format((float) $produccion->peso_anterior, 2, ',', '.') : '—' }}</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">GDP de este intervalo</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">GDP de este intervalo</div>
             <h4 class="mb-0 {{ $produccion->ganancia_diaria !== null && (float) $produccion->ganancia_diaria < 0 ? 'text-danger' : '' }}">
                 {{ $produccion->ganancia_diaria !== null ? number_format((float) $produccion->ganancia_diaria, 2, ',', '.') : '—' }}
             </h4>
@@ -37,8 +37,8 @@
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Tipo de pesaje</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Tipo de pesaje</div>
             <h4 class="mb-0" style="font-size:1.1rem">
                 {{ \App\Support\CatalogoAnimal::TIPOS_PESAJE[$produccion->tipo_pesaje] ?? '—' }}
             </h4>

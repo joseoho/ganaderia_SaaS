@@ -2,7 +2,7 @@
 @section('title', 'Detalle de Vacuna')
 
 @section('content')
-<h1 class="mb-4">Detalle de Vacuna</h1>
+<x-page-header titulo="Detalle de Vacuna" />
 
 <div class="card shadow-sm">
     <div class="card-body">

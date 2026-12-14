@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-1">Arrime de leche</h2>
+<x-page-header titulo="Arrime de leche" subtitulo="Lo que sale de la finca hacia la planta o el cliente." />
 <p class="text-muted">
     Lo que se entregó a la empresa que compra: litros, precio del litro y si ya pagaron.
     Al marcar una entrega como pagada se registra su venta en el módulo de dinero.
@@ -22,30 +22,30 @@
 {{-- Indicadores --}}
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Pendiente de cobro</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Pendiente de cobro</div>
             <h4 class="mb-1 text-danger">${{ number_format((float) $pendienteTotal, 2, ',', '.') }}</h4>
             @include('parciales.monto', ['montos' => $totalesPendiente])
             <div class="small text-muted">{{ number_format((float) $pendienteLitros, 0, ',', '.') }} L</div>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Cobrado este mes</div>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Cobrado este mes</div>
             <h4 class="mb-1 text-success">${{ number_format((float) $cobradoMes, 2, ',', '.') }}</h4>
             @include('parciales.monto', ['montos' => $totalesCobrado])
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Litros entregados (mes)</div>
-            <h4 class="mb-0">{{ number_format((float) $litrosMes, 0, ',', '.') }} L</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Litros entregados (mes)</div>
+            <h4 class="mb-0 kpi-valor">{{ number_format((float) $litrosMes, 0, ',', '.') }} L</h4>
         </div></div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center h-100"><div class="card-body">
-            <div class="text-muted small">Precio promedio / litro</div>
-            <h4 class="mb-0">{{ $precioPromedio !== null ? '$'.number_format($precioPromedio, 3, ',', '.') : '—' }}</h4>
+        <div class="card kpi-card shadow-sm text-center h-100"><div class="card-body">
+            <div class="kpi-etiqueta">Precio promedio / litro</div>
+            <h4 class="mb-0 kpi-valor">{{ $precioPromedio !== null ? '$'.number_format($precioPromedio, 3, ',', '.') : '—' }}</h4>
         </div></div>
     </div>
 </div>

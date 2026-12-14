@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h3 mb-4">Nuevo usuario</h1>
+<x-page-header titulo="Nuevo usuario" />
 
 <div class="card shadow-sm p-4">
     <form method="POST" action="{{ route('usuarios.store') }}">

@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2>Ficha del Animal: {{ $animal->codigo_interno }}</h2>
+<x-page-header titulo="Ficha del Animal" :subtitulo="$animal->codigo_interno" />
 
 <div class="card">
     <p><strong>Raza:</strong> {{ $animal->raza }}</p>

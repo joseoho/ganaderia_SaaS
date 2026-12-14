@@ -750,3 +750,15 @@ con galpones de postura o de engorde.
 - **Hoja de impresion comun**: oculta menu, barra superior y botones de accion
   al imprimir. Se respeta `prefers-reduced-motion`.
 - MovilAccesibilidadTest fija el patron.
+
+### Cierre del diseno en todo el sistema (U6)
+
+- **Fichas y encabezados** de todos los modulos (reproduccion, produccion leche y
+  carne, movilizaciones, genealogia, notificaciones, tasas, suscripcion,
+  configuracion, resumen, etiquetas e importar) con el encabezado comun.
+- **Listados** de reproduccion, produccion de leche, movilizaciones y genealogia
+  pasan de tarjetas a tabla con filtros, estado vacio y paginacion.
+- **Tableros** (panel, reporte de leche, arrime, control, aves, pastoreo, pesajes,
+  financiero, tasas) con los indicadores en el componente `x-kpi`.
+- Se conservan los textos que esperan las pruebas existentes (por ejemplo
+  «Balance Neto», «Ordeño del dd/mm/aaaa», «Ficha del Animal» en el QR).

@@ -3,6 +3,6 @@
 @section('content')
 
 
-<h1>Crear Notificación</h1>
+<x-page-header titulo="Crear Notificación" />
 @include('notificaciones.form', ['action' => route('notificaciones.store'), 'method' => 'POST'])
 @endsection

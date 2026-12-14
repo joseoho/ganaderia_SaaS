@@ -2,7 +2,7 @@
 @section('title', 'Registrar Producción de Leche')
 
 @section('content')
-<h1 class="mb-4">Registrar Producción de Leche</h1>
+<x-page-header titulo="Registrar Producción de Leche" />
 
 <div class="card shadow-sm">
     <div class="card-body">

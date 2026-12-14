@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-4">Mapear columnas de Ventas</h2>
+<x-page-header titulo="Mapear columnas de Ventas" />
 
 <div class="card shadow-sm p-4">
 

@@ -2,6 +2,9 @@
 @section('title', 'Registrar Potrero')
 
 @section('content')
+
+<x-page-header titulo="Nuevo potrero" subtitulo="Nombre, tamaño, pasto y estado del potrero." />
+
 <div class="container">
     <div class="card shadow">
         <div class="card-header bg-success text-white">

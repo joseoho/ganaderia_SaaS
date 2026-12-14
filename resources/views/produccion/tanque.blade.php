@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Ordeño del {{ \App\Support\Formato::fechaHumana($fecha) }}</h2>
+    <x-page-header :titulo="'Ordeño del '.\App\Support\Formato::fechaHumana($fecha)" />
     <div class="d-flex align-items-center gap-1">
         <a href="{{ route('leche.tanque.index', ['fecha' => $fecha->copy()->subDay()->toDateString()]) }}"
            class="btn btn-sm btn-outline-secondary" title="Día anterior">←</a>

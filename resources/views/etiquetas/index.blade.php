@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h2 class="mb-4">Imprimir Etiquetas QR</h2>
+<x-page-header titulo="Imprimir Etiquetas QR" />
 
 <div class="card shadow-sm p-4">
 

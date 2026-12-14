@@ -2,80 +2,78 @@
 @section('title', 'Reproducción')
 
 @section('content')
-<h1 class="mb-4">Reproducción</h1>
 
-<form method="GET" action="{{ route('reproduccion.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control"
-               placeholder="Buscar por código del animal..."
-               value="{{ request('search') }}">
-    </div>
-    
+<x-page-header titulo="Reproducción" subtitulo="Servicios, montas e inseminaciones de cada animal.">
+    <a href="{{ route('reproduccion.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar evento
+    </a>
+</x-page-header>
 
-    <div class="col-md-3">
-        <select name="tipo" class="form-select">
-            <option value="">-- Tipo --</option>
-            <option value="monta">Monta</option>
-            <option value="inseminación">Inseminación</option>
-            <option value="diagnóstico">Diagnóstico</option>
-            <option value="parto">Parto</option>
-            <option value="aborto">Aborto</option>
-        </select>
-    </div>
-
-    <div class="col-md-2 d-grid">
-        <button class="btn btn-primary">Filtrar</button>
-    </div>
-     <div class="col-md-2">
-            <a href="{{ route('reproduccion.index') }}" class="btn btn-secondary">
-            <i class="fas fa-broom"></i> Limpiar</a>
+<form method="GET" action="{{ route('reproduccion.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Animal</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Código del animal" value="{{ request('search') }}">
         </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('reproduccion.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
+    </div>
 </form>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('reproduccion.create') }}" class="btn btn-success">Registrar Evento</a>
-</div>
-
-<div class="row">
-    @forelse($reproducciones as $r)
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <h5 class="card-title">
-                        Animal: {{ $r->animal?->codigo_interno }}
-                    </h5>
-
-                    <p class="text-muted">{{ ucfirst($r->tipo) }}</p>
-
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item"><strong>Fecha:</strong> {{ \App\Support\Formato::fecha($r->fecha) }}</li>
-                        <li class="list-group-item"><strong>Toro:</strong> {{ $r->toro ?? 'N/A' }}</li>
-                        <li class="list-group-item"><strong>Resultado:</strong> {{ $r->resultado ?? 'N/A' }}</li>
-                    </ul>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('reproduccion.show', $r->id) }}" class="btn btn-info btn-sm">Ver</a>
-                        <a href="{{ route('reproduccion.edit', $r->id) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                        <form action="{{ route('reproduccion.destroy', $r->id) }}" method="POST">
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Animal</th>
+                    <th>Tipo</th>
+                    <th>Toro</th>
+                    <th>Resultado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($reproducciones as $r)
+                <tr>
+                    <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($r->fecha) }}</td>
+                    <td class="fw-semibold">{{ $r->animal?->codigo_interno ?? '—' }}</td>
+                    <td>{{ ucfirst($r->tipo) }}</td>
+                    <td>{{ $r->toro ?: '—' }}</td>
+                    <td>{{ $r->resultado ?: '—' }}</td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('reproduccion.show', $r->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('reproduccion.edit', $r->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <form action="{{ route('reproduccion.destroy', $r->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este evento?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </form>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    @empty
-        <div class="col-12 text-center">
-            <div class="alert alert-secondary">No hay registros reproductivos</div>
-        </div>
-    @endforelse
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="6">
+                        <x-empty mensaje="No hay eventos de reproducción con esos filtros." icono="heart-pulse" />
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
-{{ $reproducciones->links() }}
+<div class="mt-3">{{ $reproducciones->links() }}</div>
 
 @endsection

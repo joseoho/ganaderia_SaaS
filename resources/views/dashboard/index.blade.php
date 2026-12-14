@@ -8,12 +8,7 @@
 <div class="row mb-4">
 
     <div class="col-md-4">
-        <div class="card shadow-sm text-center">
-            <div class="card-body">
-                <h5 class="card-title">Animales</h5>
-                <h2>{{ $totalAnimales }}</h2>
-            </div>
-        </div>
+        <x-kpi etiqueta="Animales" :valor="$totalAnimales" />
     </div>
 
     {{-- Compras y Gastos van en tarjetas separadas porque son dos cosas
@@ -25,58 +20,36 @@
          enseñarle al usuario cifras que no le tocan. --}}
     @can('dinero.ver')
         <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5 class="card-title">Compras</h5>
-                    <h2 class="mb-1">${{ number_format($totalCompras, 2, ',', '.') }}</h2>
-                    @include('parciales.monto', ['montos' => $totalesCompras])
-                </div>
-            </div>
+            <x-kpi etiqueta="Compras" :valor="'$'.number_format($totalCompras, 2, ',', '.')">
+                @include('parciales.monto', ['montos' => $totalesCompras])
+            </x-kpi>
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5 class="card-title">Gastos operativos</h5>
-                    <h2 class="mb-1">${{ number_format($totalGastos, 2, ',', '.') }}</h2>
-                    @include('parciales.monto', ['montos' => $totalesGastos])
-                </div>
-            </div>
+            <x-kpi etiqueta="Gastos operativos" :valor="'$'.number_format($totalGastos, 2, ',', '.')">
+                @include('parciales.monto', ['montos' => $totalesGastos])
+            </x-kpi>
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5 class="card-title">Ventas</h5>
-                    <h2 class="mb-1">${{ number_format($totalVentas, 2, ',', '.') }}</h2>
-                    @include('parciales.monto', ['montos' => $totalesVentas])
-                </div>
-            </div>
+            <x-kpi etiqueta="Ventas" :valor="'$'.number_format($totalVentas, 2, ',', '.')">
+                @include('parciales.monto', ['montos' => $totalesVentas])
+            </x-kpi>
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm text-center bg-light">
-                <div class="card-body">
-                    <h5 class="card-title">Balance Neto</h5>
-                    <h2 class="mb-1 {{ ($totalVentas - ($totalCompras + $totalGastos)) >= 0 ? 'text-success' : 'text-danger' }}">
-                        ${{ number_format($totalVentas - ($totalCompras + $totalGastos), 2, ',', '.') }}
-                    </h2>
-                    @include('parciales.monto', ['montos' => $totalesBalance])
-                    <small class="text-muted d-block mt-1">Ventas − (compras + gastos)</small>
-                </div>
-            </div>
+            <x-kpi etiqueta="Balance Neto"
+                   :valor="'$'.number_format($totalVentas - ($totalCompras + $totalGastos), 2, ',', '.')"
+                   :color="($totalVentas - ($totalCompras + $totalGastos)) >= 0 ? 'text-success' : 'text-danger'"
+                   pista="Ventas − (compras + gastos)">
+                @include('parciales.monto', ['montos' => $totalesBalance])
+            </x-kpi>
         </div>
     @endcan
 
     <div class="col-md-4">
         <a href="{{ route('notificaciones.index') }}" class="text-decoration-none text-reset">
-            <div class="card shadow-sm text-center h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Notificaciones Pendientes</h5>
-                    <h2>{{ $notificacionesPendientes }}</h2>
-                    <small class="text-muted">Ver avisos</small>
-                </div>
-            </div>
+            <x-kpi etiqueta="Notificaciones pendientes" :valor="$notificacionesPendientes" pista="Ver avisos" />
         </a>
     </div>
 
