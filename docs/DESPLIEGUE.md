@@ -772,3 +772,13 @@ con galpones de postura o de engorde.
   potreros y animales dentro) y preñez de los ultimos 90 dias (palpados).
 - El bloque de dinero sigue oculto sin el permiso `dinero.ver`.
 - Prueba DashboardHoyYHatoTest.
+
+### Panel: bloque «Requiere tu atencion»
+
+- Lista de lo que hay que resolver, con enlace a la pantalla donde se hace:
+  vacas por dejar de ordeñar (7 meses de preñez), partos en los proximos 15 dias,
+  vacunas por vencer o vencidas, insumos con stock bajo, ganado por pastoreo
+  abierto y notificaciones pendientes.
+- Usa las mismas reglas que el comando `avisos:reproduccion`.
+- Sin pendientes muestra «Todo al dia».
+- Prueba DashboardAtencionTest.

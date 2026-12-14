@@ -6,13 +6,17 @@ use App\Models\Animal;
 use App\Models\Compra;
 use App\Models\EntregaLeche;
 use App\Models\Gastos;
+use App\Models\InventarioInsumo;
 use App\Models\Notificacion;
 use App\Models\Palpado;
 use App\Models\Parto;
+use App\Models\Pastoreo;
 use App\Models\Potrero;
 use App\Models\ProduccionTanque;
+use App\Models\RegistroVacuna;
 use App\Models\Reproduccion;
 use App\Models\Venta;
+use App\Support\Formato;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -133,6 +137,92 @@ class DashboardController extends Controller
             ? (int) round($palpados->where('resultado', 'prenada')->count() / $palpados->count() * 100)
             : null;
 
+        // ---------------------------------------------------------------
+        // Bloque 2: REQUIERE TU ATENCION. Mismas reglas que los avisos
+        // programados, para que el panel y el correo digan lo mismo.
+        // ---------------------------------------------------------------
+        $atencion = [];
+
+        $porSecar = Palpado::where('resultado', 'prenada')
+            ->whereNotNull('fecha_probable_parto')
+            ->whereDate('fecha_probable_parto', '>=', now()->toDateString())
+            ->whereDate('fecha_probable_parto', '<=', now()->addDays(70)->toDateString())
+            ->count();
+        if ($porSecar > 0) {
+            $atencion[] = [
+                'tono' => 'warning',
+                'icono' => 'hand-paper',
+                'texto' => $porSecar.' vaca'.($porSecar === 1 ? '' : 's').' por dejar de ordeñar: ya tienen 7 meses de preñez.',
+                'url' => route('palpados.index'),
+            ];
+        }
+
+        $proximosPartos = Palpado::where('resultado', 'prenada')
+            ->whereNotNull('fecha_probable_parto')
+            ->whereBetween('fecha_probable_parto', [now()->toDateString(), now()->addDays(15)->toDateString()])
+            ->with('animal:id,codigo_interno')
+            ->orderBy('fecha_probable_parto')
+            ->get();
+        if ($proximosPartos->count() > 0) {
+            $detalle = $proximosPartos->take(3)
+                ->map(fn ($p) => ($p->animal->codigo_interno ?? '—').' · '.Formato::fechaHumana($p->fecha_probable_parto))
+                ->implode(', ');
+            $atencion[] = [
+                'tono' => 'danger',
+                'icono' => 'baby',
+                'texto' => 'Parto'.($proximosPartos->count() === 1 ? '' : 's').' en los próximos 15 días: '.$detalle
+                    .($proximosPartos->count() > 3 ? ' y '.($proximosPartos->count() - 3).' más' : ''),
+                'url' => route('palpados.index'),
+            ];
+        }
+
+        $vacunasPorVencer = RegistroVacuna::whereNotNull('proxima_dosis')
+            ->whereDate('proxima_dosis', '<=', now()->addDays(7)->toDateString())
+            ->with('animal:id,codigo_interno')
+            ->orderBy('proxima_dosis')
+            ->get();
+        if ($vacunasPorVencer->count() > 0) {
+            $detalle = $vacunasPorVencer->take(3)
+                ->map(fn ($v) => ($v->animal->codigo_interno ?? '—').' · '.$v->nombre.' · '.Formato::fechaHumana($v->proxima_dosis))
+                ->implode(', ');
+            $atencion[] = [
+                'tono' => 'warning',
+                'icono' => 'syringe',
+                'texto' => 'Vacuna'.($vacunasPorVencer->count() === 1 ? '' : 's').' por vencer o vencida'.($vacunasPorVencer->count() === 1 ? '' : 's').': '.$detalle
+                    .($vacunasPorVencer->count() > 3 ? ' y '.($vacunasPorVencer->count() - 3).' más' : ''),
+                'url' => route('registro_vacunas.index'),
+            ];
+        }
+
+        $stockBajo = InventarioInsumo::whereColumn('cantidad', '<=', 'minimo')->count();
+        if ($stockBajo > 0) {
+            $atencion[] = [
+                'tono' => 'warning',
+                'icono' => 'boxes-stacked',
+                'texto' => $stockBajo.' insumo'.($stockBajo === 1 ? '' : 's').' con stock bajo.',
+                'url' => route('inventario.index'),
+            ];
+        }
+
+        $pastoreosAbiertos = Pastoreo::whereNull('fecha_cierre')->count();
+        if ($pastoreosAbiertos > 0) {
+            $atencion[] = [
+                'tono' => 'info',
+                'icono' => 'handshake',
+                'texto' => $pastoreosAbiertos.' negocio'.($pastoreosAbiertos === 1 ? '' : 's').' de ganado por pastoreo abierto'.($pastoreosAbiertos === 1 ? '' : 's').'.',
+                'url' => route('pastoreos.index'),
+            ];
+        }
+
+        if ($notificacionesPendientes > 0) {
+            $atencion[] = [
+                'tono' => 'info',
+                'icono' => 'bell',
+                'texto' => $notificacionesPendientes.' notificación'.($notificacionesPendientes === 1 ? '' : 'es').' pendiente'.($notificacionesPendientes === 1 ? '' : 's').'.',
+                'url' => route('notificaciones.index'),
+            ];
+        }
+
         return view('dashboard.index', compact(
             'totalAnimales',
             'totalCompras',
@@ -146,7 +236,7 @@ class DashboardController extends Controller
             'totalCarneMes', 'totalesCompras', 'totalesVentas', 'totalesGastos', 'totalesBalance',
             'litrosHoy', 'vacasOrdenadasHoy', 'pistaHoy', 'litrosPorVaca',
             'pendienteCobro', 'pendienteUsd', 'destetesPendientes',
-            'animalesActivos', 'vacasOrdeno', 'cargaAnimal', 'prenez',
+            'animalesActivos', 'vacasOrdeno', 'cargaAnimal', 'prenez', 'atencion',
         ));
     }
 }

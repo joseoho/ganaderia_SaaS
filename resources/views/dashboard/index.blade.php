@@ -47,6 +47,29 @@
     </div>
 </div>
 
+{{-- Bloque REQUIERE TU ATENCIÓN: lo que hay que resolver, con enlace a donde se hace. --}}
+<div class="seccion-titulo">Requiere tu atención</div>
+<div class="card mb-4">
+    @if(count($atencion) === 0)
+        <div class="card-body d-flex align-items-center gap-2 text-success">
+            <i class="fas fa-circle-check"></i>
+            <span>Todo al día: no hay pendientes que atender.</span>
+        </div>
+    @else
+        <ul class="list-group list-group-flush">
+            @foreach($atencion as $aviso)
+                <li class="list-group-item d-flex flex-wrap align-items-center gap-2 justify-content-between">
+                    <span class="d-flex align-items-center gap-2">
+                        <span class="badge bg-{{ $aviso['tono'] }}"><i class="fas fa-{{ $aviso['icono'] }}"></i></span>
+                        <span>{{ $aviso['texto'] }}</span>
+                    </span>
+                    <a href="{{ $aviso['url'] }}" class="btn btn-sm btn-outline-secondary">Ver</a>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</div>
+
 <!-- Tarjetas de resumen -->
 <div class="row mb-4">
 
