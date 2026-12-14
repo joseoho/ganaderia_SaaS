@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    {{-- PWA: se puede instalar en el celular y abre sin conexión las pantallas ya visitadas. --}}
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#198754">
+    <link rel="apple-touch-icon" href="/assets/images/bobinonet.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Ganadería">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title') | CONTROL GANADERO SaaS</title>
     
@@ -218,6 +226,11 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('lotes.index') }}">
                                     <i class="fas fa-layer-group"></i> Lotes
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('resumen.index') }}">
+                                    <i class="fas fa-share-alt"></i> Resumen del día
                                 </a>
                             </li>
                             @if(auth()->user()?->inquilino?->tieneModulo('aves'))
@@ -472,5 +485,13 @@
     @endif
     
     @stack('scripts')
+    <!-- Service worker: cachea el armazón y las pantallas visitadas. -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

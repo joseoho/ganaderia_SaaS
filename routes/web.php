@@ -10,6 +10,7 @@ use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\ControlLecheroController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\ExportacionController;
 use App\Http\Controllers\GastosController;
 use App\Http\Controllers\GenealogiController;
 use App\Http\Controllers\ImportController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\RegistroVacunaController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ReporteLecheTanqueController;
 use App\Http\Controllers\ReproduccionController;
+use App\Http\Controllers\ResumenController;
 use App\Http\Controllers\SuscripcionController;
 use App\Http\Controllers\TasaCambioController;
 use App\Http\Controllers\TratamientoController;
@@ -163,6 +165,9 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
         Route::post('tasas', [TasaCambioController::class, 'store'])->name('tasas.store');
         Route::delete('tasas/{tasa}', [TasaCambioController::class, 'destroy'])->name('tasas.destroy');
     });
+    // Fase 7: resumen diario y exportacion a Excel.
+    Route::get('resumen', [ResumenController::class, 'index'])->name('resumen.index');
+    Route::get('exportar/{tipo}', [ExportacionController::class, 'descargar'])->name('exportar');
     // Fase 6: aves (galpones, lotes y parte diario). Modulo opcional por finca.
     Route::middleware('modulo:aves')->group(function () {
         Route::get('aves', [AvesController::class, 'index'])->name('aves.index');

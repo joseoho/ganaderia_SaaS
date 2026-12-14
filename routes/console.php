@@ -13,3 +13,6 @@ Schedule::command('suscripciones:avisar')->dailyAt('08:00');
 
 // Avisos de reproduccion: dejar de ordeñar, destete y partos proximos.
 Schedule::command('avisos:reproduccion')->dailyAt('07:30');
+
+// Resumen del dia por correo a los administradores (19:00).
+Schedule::command('resumen:diario')->dailyAt('19:00');

@@ -5,6 +5,13 @@
 <h1 class="mb-4">Mis Compras</h1>
 
 <!-- 🔍 Barra de búsqueda y filtros -->
+
+<div class="d-flex justify-content-end mb-2">
+    <a href="{{ route('exportar', ['tipo' => 'compras']) }}" class="btn btn-sm btn-outline-success">
+        <i class="fas fa-file-excel"></i> Descargar Excel
+    </a>
+</div>
+
 <form method="GET" action="{{ route('compras.index') }}" class="row g-3 mb-4">
     <div class="col-md-4">
         <input type="text" name="search" class="form-control" placeholder="Buscar por proveedor o descripción..."

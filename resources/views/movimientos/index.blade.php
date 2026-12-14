@@ -91,7 +91,14 @@
         <div class="card shadow-sm">
             <div class="card-header"><strong>Movimientos</strong></div>
             <div class="table-responsive">
-                <table class="table align-middle mb-0">
+                
+<div class="d-flex justify-content-end mb-2">
+    <a href="{{ route('exportar', ['tipo' => 'movimientos']) }}" class="btn btn-sm btn-outline-success">
+        <i class="fas fa-file-excel"></i> Descargar Excel
+    </a>
+</div>
+
+<table class="table align-middle mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Fecha</th>

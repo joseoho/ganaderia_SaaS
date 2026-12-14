@@ -643,3 +643,21 @@ con galpones de postura o de engorde.
   huevos totales, **postura** (huevos promedio / aves vivas) y **conversion**
   (kg de alimento por docena de huevos o por kg vivo en engorde).
 - Cerrar un lote lo deja de solo lectura y conserva su historial.
+
+### Campo: Excel, resumen y app en el celular (fase 7)
+
+- **Exportar a Excel** (`/exportar/{tipo}`): compras, ventas, gastos, ingresos y
+  egresos, animales, produccion de leche y pesajes de carne. Boton «Descargar
+  Excel» en las listas de dinero. Los montos salen con moneda, tasa y USD; los
+  informes monetarios exigen `dinero.ver`.
+- **Resumen del dia** (`/resumen`): produccion del tanque, litros por vaca, leche
+  pendiente de cobro, animales activos y destetes pendientes. Boton **Compartir
+  por WhatsApp** (abre WhatsApp con el texto listo) y **Copiar**.
+- **`resumen:diario`** programado a las 19:00: manda ese resumen por correo a los
+  administradores de cada finca (con `MAIL_MAILER=log` queda en el log).
+- **PWA**: manifiesto, service worker y pagina `/offline.html`. La app se puede
+  **instalar en el celular** y abre las pantallas ya visitadas sin conexion.
+  Limitacion honesta: **no permite registrar datos nuevos sin senal**; para eso
+  hace falta una cola de envio (fase posterior).
+- PDF: los informes ya tienen boton **Imprimir** y desde el navegador se guardan
+  como PDF (no se agrego una libreria de PDF).

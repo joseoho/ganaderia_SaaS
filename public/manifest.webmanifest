@@ -1,0 +1,25 @@
+{
+    "name": "Control Ganadero",
+    "short_name": "Ganadería",
+    "description": "Registro y control de la finca: animales, potreros, leche, carne y dinero.",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#198754",
+    "icons": [
+        {
+            "src": "/assets/images/bobinonet.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/images/bobinonet.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

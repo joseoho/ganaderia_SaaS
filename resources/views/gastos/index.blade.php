@@ -35,7 +35,14 @@
 
     <div class="card shadow-sm pt-3 px-3">
         <div class="table-responsive">
-        <table class="table table-hover align-middle">
+        
+<div class="d-flex justify-content-end mb-2">
+    <a href="{{ route('exportar', ['tipo' => 'gastos']) }}" class="btn btn-sm btn-outline-success">
+        <i class="fas fa-file-excel"></i> Descargar Excel
+    </a>
+</div>
+
+<table class="table table-hover align-middle">
             <thead class="table-light">
                 <tr>
                     <th>Fecha</th>
