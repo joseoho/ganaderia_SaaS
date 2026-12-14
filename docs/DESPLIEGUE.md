@@ -661,3 +661,13 @@ con galpones de postura o de engorde.
   hace falta una cola de envio (fase posterior).
 - PDF: los informes ya tienen boton **Imprimir** y desde el navegador se guardan
   como PDF (no se agrego una libreria de PDF).
+
+### Importacion de dinero con moneda (correccion)
+
+- Las importaciones de compras y ventas guardan **moneda, tasa y monto en USD**,
+  igual que la carga manual. Antes entraban sin USD y no sumaban en el dashboard
+  ni en los informes (que trabajan en dolares).
+- La planilla puede traer una columna **moneda** (opcional). Se aceptan las formas
+  normales de escribirla: `USD`, `US$`, `Bs`, `bolivares`, `VES`, `COP`, `pesos`.
+- `php artisan montos:recalcular` completa lo que se haya importado antes de esta
+  correccion.

@@ -96,6 +96,14 @@ final class Moneda
     {
         $moneda = strtoupper(trim((string) $moneda)) ?: self::USD;
 
+        // Como la gente lo escribe en las planillas.
+        $moneda = match ($moneda) {
+            'BS', 'BS.', 'BSS', 'BOLIVAR', 'BOLIVARES', 'BOLÍVARES', 'VES.' => 'VES',
+            'COP$', 'PESO', 'PESOS', 'PESOS COLOMBIANOS' => 'COP',
+            'US$', 'USD$', 'DOLAR', 'DÓLAR', 'DOLARES', 'DÓLARES' => 'USD',
+            default => $moneda,
+        };
+
         if (! array_key_exists($moneda, self::MONEDAS)) {
             $moneda = self::USD;
         }

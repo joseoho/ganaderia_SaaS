@@ -761,6 +761,7 @@ class ImportController extends Controller
                 'fecha' => 'Fecha',
                 'descripcion' => 'Descripción',
                 'monto_total' => 'Monto Total',
+                'moneda' => 'Moneda (USD, VES, COP)',
                 'proveedor' => 'Proveedor',
             ];
 
@@ -813,7 +814,15 @@ class ImportController extends Controller
             $this->leerFilas('compras'),
             session('map_compras') ?? [],
             function (array $data) use ($inquilino): ?string {
-                Compra::create($data + ['inquilino_id' => $inquilino]);
+                // La moneda de la planilla (si viene) y su equivalente en USD:
+                // sin esto la compra no suma en el dashboard ni en los informes.
+                $moneda = (string) ($data['moneda'] ?? 'USD');
+
+                Compra::create(array_merge($data, ['inquilino_id' => $inquilino], \App\Support\Moneda::campos(
+                    (float) $data['monto_total'],
+                    $moneda,
+                    $data['fecha'] ?? null,
+                )));
 
                 return null;
             }
@@ -879,6 +888,7 @@ class ImportController extends Controller
                 'fecha' => 'Fecha',
                 'descripcion' => 'Descripción',
                 'monto_total' => 'Monto Total',
+                'moneda' => 'Moneda (USD, VES, COP)',
             ];
 
             $sugerencias = $this->sugerirMapeo($headers, array_keys($camposSistema));
@@ -930,7 +940,13 @@ class ImportController extends Controller
             $this->leerFilas('ventas'),
             session('map_ventas') ?? [],
             function (array $data) use ($inquilino): ?string {
-                Venta::create($data + ['inquilino_id' => $inquilino]);
+                $moneda = (string) ($data['moneda'] ?? 'USD');
+
+                Venta::create(array_merge($data, ['inquilino_id' => $inquilino], \App\Support\Moneda::campos(
+                    (float) $data['monto_total'],
+                    $moneda,
+                    $data['fecha'] ?? null,
+                )));
 
                 return null;
             }

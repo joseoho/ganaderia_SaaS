@@ -52,12 +52,12 @@ class MapeoDeColumnasTest extends TestCase
             'compras' => [
                 'compras',
                 "fecha,proveedor,descripcion,monto_total\n2026-02-01,AgroSur,Sal mineral,150000\n",
-                ['fecha', 'proveedor', 'descripcion', 'monto_total'],
+                ['fecha', 'proveedor', 'descripcion', 'monto_total', 'moneda'],
             ],
             'ventas' => [
                 'ventas',
                 "cliente,fecha,descripcion,monto_total\nFinca El Roble,2026-02-01,Novillos,2500000\n",
-                ['cliente', 'fecha', 'descripcion', 'monto_total'],
+                ['cliente', 'fecha', 'descripcion', 'monto_total', 'moneda'],
             ],
             'produccion de leche' => [
                 'produccion/leche',
