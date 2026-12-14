@@ -196,10 +196,15 @@ class Fase1ReproduccionTest extends TestCase
 
         $this->assertSame(1, LaborPotrero::where('potrero_id', $potrero->id)->count());
 
+        // Las labores viven en la ficha del potrero; el listado muestra la carga animal.
+        $this->actingAs($admin)->get("/potreros/{$potrero->id}")
+            ->assertOk()
+            ->assertSee('Historial de labores')
+            ->assertSee('Fumigación');
+
         $this->actingAs($admin)->get('/potreros')
             ->assertOk()
-            ->assertSee('Fumigación')
-            ->assertSee('animales/ha');
+            ->assertSee('Animales/ha');
     }
 
     public function test_el_tratamiento_guarda_sintomas_y_temperatura(): void

@@ -1,87 +1,97 @@
 @extends('layouts.layout')
-@section('title', 'Inventario de Insumos')
+@section('title', 'Inventario')
 
 @section('content')
-<h1 class="mb-4">Inventario de Insumos</h1>
 
-<form method="GET" action="{{ route('inventario.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control"
-               placeholder="Buscar por nombre o categoría..."
-               value="{{ request('search') }}">
-    </div>
+<x-page-header titulo="Inventario de insumos" subtitulo="Alimento, medicina y herramientas, con su mínimo de existencia.">
+    <a href="{{ route('inventario.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar insumo
+    </a>
+</x-page-header>
 
-    <div class="col-md-3">
-        <select name="categoria" class="form-select">
-            <option value="">-- Categoría --</option>
-            <option value="alimento">Alimento</option>
-            <option value="medicina">Medicina</option>
-            <option value="herramienta">Herramienta</option>
-            <option value="otros">Otros</option>
-        </select>
+<form method="GET" action="{{ route('inventario.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Buscar</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Nombre o categoría" value="{{ request('search') }}">
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label" for="f-categoria">Categoría</label>
+            <select id="f-categoria" name="categoria" class="form-select">
+                <option value="">Todas</option>
+                @foreach(['alimento' => 'Alimento', 'medicina' => 'Medicina', 'herramienta' => 'Herramienta', 'otros' => 'Otros'] as $valor => $etiqueta)
+                    <option value="{{ $valor }}" @if(request('categoria') === $valor) selected @endif>{{ $etiqueta }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('inventario.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
     </div>
-
-    <div class="col-md-2 d-grid">
-        <button class="btn btn-primary">Filtrar</button>
-    </div>
-        <div class="col-md-2">
-        <a href="{{ route('inventario.index') }}" class="btn btn-secondary">
-        <i class="fas fa-broom"></i> Limpiar</a> 
-    </div>   
 </form>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('inventario.create') }}" class="btn btn-success">Registrar Insumo</a>
-</div>
-
-<div class="row">
-    @forelse($insumos as $i)
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    @if($i->estaBajo())
-                        <span class="badge bg-danger mb-2">Stock bajo</span>
-                    @endif
-                    <h5 class="card-title">{{ $i->nombre }}</h5>
-                    <p class="text-muted">{{ $i->categoria ?? 'Sin categoría' }}</p>
-
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item">
-                            <strong>Cantidad:</strong> 
-                            {{ $i->cantidad }} {{ $i->unidad }}
-
-                            @if($i->estaBajo())
-                                <span class="badge bg-danger float-end">Bajo</span>
-                            @endif
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Cantidad:</strong> {{ $i->cantidad }} {{ $i->unidad }}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Ingreso:</strong> {{ \App\Support\Formato::fecha($i->fecha_ingreso) ?: 'No registrado' }}
-                        </li>
-                    </ul>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('inventario.show', $i->id) }}" class="btn btn-info btn-sm">Ver</a>
-                        <a href="{{ route('inventario.edit', $i->id) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                        <form action="{{ route('inventario.destroy', $i->id) }}" method="POST">
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Insumo</th>
+                    <th>Categoría</th>
+                    <th class="numero">Cantidad</th>
+                    <th class="numero">Mínimo</th>
+                    <th>Ubicación</th>
+                    <th>Ingreso</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($insumos as $insumo)
+                <tr>
+                    <td class="fw-semibold">
+                        {{ $insumo->nombre }}
+                        @if($insumo->estaBajo())
+                            <span class="badge bg-danger ms-1">Stock bajo</span>
+                        @endif
+                    </td>
+                    <td class="small">{{ ucfirst($insumo->categoria ?? '—') }}</td>
+                    <td class="numero text-nowrap">{{ $insumo->cantidad }} {{ $insumo->unidad }}</td>
+                    <td class="numero text-nowrap">{{ $insumo->minimo ?? '—' }}</td>
+                    <td class="small text-muted">{{ $insumo->ubicacion ?: '—' }}</td>
+                    <td class="text-nowrap">
+                        {{ $insumo->fecha_ingreso ? \App\Support\Formato::fechaHumana($insumo->fecha_ingreso) : '—' }}
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('inventario.show', $insumo->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('inventario.edit', $insumo->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <form action="{{ route('inventario.destroy', $insumo->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este insumo?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </form>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    @empty
-        <div class="col-12 text-center">
-            <div class="alert alert-secondary">No hay insumos registrados</div>
-        </div>
-    @endforelse
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">
+                        <x-empty mensaje="No hay insumos con esos filtros." icono="boxes-stacked" />
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
-{{ $insumos->links() }}
+<div class="mt-3">{{ $insumos->links() }}</div>
 
 @endsection

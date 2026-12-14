@@ -1,76 +1,94 @@
 @extends('layouts.layout')
-@section('title', 'Registro de Vacunas')
+@section('title', 'Vacunas')
 
 @section('content')
-<h1 class="mb-4">Registro de Vacunas</h1>
 
-<form method="GET" action="{{ route('registro_vacunas.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control"
-               placeholder="Buscar por código del animal..."
-               value="{{ request('search') }}">
-    </div>
+<x-page-header titulo="Vacunas aplicadas" subtitulo="Cada dosis con su lote, proveedor y próxima dosis.">
+    <a href="{{ route('registro_vacunas.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar vacuna
+    </a>
+</x-page-header>
 
-    <div class="col-md-4">
-        <input type="text" name="nombre" class="form-control"
-               placeholder="Buscar por nombre de vacuna..."
-               value="{{ request('nombre') }}">
-    </div>
-
-    <div class="col-md-2 d-grid">
-        <button class="btn btn-primary">Filtrar</button>
-    </div>
-        <div class="col-md-2">
-            <a href="{{ route('registro_vacunas.index') }}" class="btn btn-secondary">
-            <i class="fas fa-broom"></i> Limpiar</a>
+<form method="GET" action="{{ route('registro_vacunas.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Animal</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Código del animal" value="{{ request('search') }}">
         </div>
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-vacuna">Vacuna</label>
+            <input id="f-vacuna" type="text" name="vacuna" class="form-control"
+                   placeholder="Aftosa, brucelosis…" value="{{ request('vacuna') }}">
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('registro_vacunas.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
+    </div>
 </form>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('registro_vacunas.create') }}" class="btn btn-success">Registrar Vacuna</a>
-</div>
-
-<div class="row">
-    @forelse($vacunas as $v)
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <h5 class="card-title">
-                        Animal: {{ $v->animal?->codigo_interno }}
-                    </h5>
-
-                    <p class="text-muted">{{ $v->nombre }}</p>
-
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item"><strong>Lote:</strong> {{ $v->lote ?? 'N/A' }}</li>
-                        <li class="list-group-item"><strong>Fecha:</strong> {{ \App\Support\Formato::fecha($v->fecha_aplicacion) }}</li>
-                        <li class="list-group-item"><strong>Vía:</strong> {{ $v->via ?? 'N/A' }}</li>
-                        <li class="list-group-item"><strong>Proxima Dosis:</strong> {{ \App\Support\Formato::fecha($v->proxima_dosis) ?: 'N/A' }}</li>
-                    </ul>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('registro_vacunas.show', $v->id) }}" class="btn btn-info btn-sm">Ver</a>
-                        <a href="{{ route('registro_vacunas.edit', $v->id) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                        <form action="{{ route('registro_vacunas.destroy', $v->id) }}" method="POST">
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Animal</th>
+                    <th>Vacuna</th>
+                    <th>Lote</th>
+                    <th>Proveedor</th>
+                    <th>Vía</th>
+                    <th>Próxima dosis</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($vacunas as $v)
+                <tr>
+                    <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($v->fecha_aplicacion) }}</td>
+                    <td class="fw-semibold">{{ $v->animal?->codigo_interno ?? '—' }}</td>
+                    <td>{{ $v->nombre }}</td>
+                    <td class="small">{{ $v->lote ?: '—' }}</td>
+                    <td class="small text-muted">{{ $v->proveedor ?: '—' }}</td>
+                    <td class="small">{{ $v->via ?: '—' }}</td>
+                    <td class="text-nowrap">
+                        @if($v->proxima_dosis)
+                            {{ \App\Support\Formato::fechaHumana($v->proxima_dosis) }}
+                        @else
+                            <span class="text-muted">—</span>
+                        @endif
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('registro_vacunas.show', $v->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('registro_vacunas.edit', $v->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <form action="{{ route('registro_vacunas.destroy', $v->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este registro de vacuna?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </form>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    @empty
-        <div class="col-12 text-center">
-            <div class="alert alert-secondary">No hay vacunas registradas</div>
-        </div>
-    @endforelse
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="8">
+                        <x-empty mensaje="No hay vacunas registradas con esos filtros." icono="syringe" />
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
-{{ $vacunas->links() }}
+<div class="mt-3">{{ $vacunas->links() }}</div>
 
 @endsection

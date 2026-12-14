@@ -3,12 +3,11 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">Usuarios de la ganadería</h1>
+<x-page-header titulo="Usuarios" subtitulo="Quien entra a la finca y que puede hacer.">
     <a href="{{ route('usuarios.create') }}" class="btn btn-success">
-        <i class="fas fa-user-plus"></i> Nuevo usuario
+        <i class="fas fa-user-plus me-1"></i> Nuevo usuario
     </a>
-</div>
+</x-page-header>
 
 <p class="text-muted">
     Quien entra como <strong>usuario</strong> trabaja con los animales (registra producción, sanidad y
@@ -17,8 +16,8 @@
 
 <div class="card shadow-sm">
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+        <table class="table table-app align-middle mb-0">
+            <thead>
                 <tr>
                     <th>Nombre</th>
                     <th>Correo</th>
@@ -82,8 +81,8 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center text-muted py-4">
-                        Todavía no hay usuarios en esta ganadería.
+                    <td colspan="6">
+                        <x-empty mensaje="Todavia no hay usuarios en esta ganaderia. Crea el primero con Nuevo usuario." icono="users-gear" />
                     </td>
                 </tr>
             @endforelse

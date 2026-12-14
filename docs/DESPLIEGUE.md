@@ -703,3 +703,13 @@ con galpones de postura o de engorde.
 - La lista de animales muestra **categoria, lote y peso del ultimo pesaje**
   (antes mostraba una columna «Tipo» que ya no existe y el peso de entrada).
 - Filtro por **lote** agregado a animales.
+
+### Resto de listados (U2b del plan de UI/UX)
+
+- **Tratamientos, vacunas e inventario** pasan de tarjetas a tabla con el patron
+  comun (encabezado, filtros, tabla responsive, estado vacio).
+- **Potreros**: listado en tabla con tamano, pasto, estado, **animales dentro** y
+  **animales por hectarea**; las labores y el historial de rotaciones quedan en la
+  ficha del potrero (boton Ver).
+- **Usuarios**: encabezado comun y tabla con el estilo de la app.
+- Prueba de patron extendida a nueve listados.

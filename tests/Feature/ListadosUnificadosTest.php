@@ -30,16 +30,24 @@ class ListadosUnificadosTest extends TestCase
     /** @return array<int, string> */
     public static function listados(): array
     {
-        return [['/animales'], ['/compras'], ['/ventas'], ['/gastos']];
+        // La segunda columna dice si la lista lleva filtros (potreros y usuarios son cortos).
+        return [
+            ['/animales', true], ['/compras', true], ['/ventas', true], ['/gastos', true],
+            ['/tratamientos', true], ['/registro_vacunas', true], ['/inventario', true],
+            ['/potreros', false],
+        ];
     }
 
     #[DataProvider('listados')]
-    public function test_el_listado_usa_el_patron_comun(string $ruta): void
+    public function test_el_listado_usa_el_patron_comun(string $ruta, bool $conFiltros): void
     {
         $html = $this->actingAs($this->admin())->get($ruta)->getContent();
 
         $this->assertStringContainsString('page-header', $html, 'Falta el encabezado de página.');
-        $this->assertStringContainsString('filtros-barra', $html, 'Falta la barra de filtros.');
+
+        if ($conFiltros) {
+            $this->assertStringContainsString('filtros-barra', $html, 'Falta la barra de filtros.');
+        }
         $this->assertStringContainsString('table-app', $html, 'La tabla no usa el estilo común.');
         $this->assertStringContainsString('table-responsive', $html, 'La tabla no scrollea en móvil.');
         $this->assertStringContainsString('empty-state', $html, 'Falta el estado vacío uniforme.');
