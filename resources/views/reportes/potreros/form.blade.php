@@ -1,29 +1,10 @@
 @extends('layouts.layout')
+@section('title', 'Reporte de potreros')
 
 @section('content')
 
-<h2 class="mb-4">Reporte de Animales en Potreros</h2>
+<x-page-header titulo="Reporte de potreros" subtitulo="Entradas de animales a cada potrero en el rango de fechas." />
 
-<div class="card shadow-sm p-4">
-
-    <form action="{{ route('reportes.potreros.generar') }}" method="GET">
-
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Desde</label>
-                <input type="date" name="desde" class="form-control" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Hasta</label>
-                <input type="date" name="hasta" class="form-control" required>
-            </div>
-        </div>
-
-        <button class="btn btn-primary">Generar Reporte</button>
-
-    </form>
-
-</div>
+@include('parciales.rango-fechas', ['accion' => route('reportes.potreros.generar')])
 
 @endsection

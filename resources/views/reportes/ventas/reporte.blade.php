@@ -45,7 +45,7 @@
 
     <h4>Totales</h4>
     <p><strong>Total de ventas:</strong> {{ $totalVentas }}</p>
-    <p><strong>Monto total vendido:</strong> ${{ number_format($montoTotal, 2) }}
+    <p><strong>Monto total vendido:</strong> ${{ number_format($montoTotal, 2, ',', '.') }}
                 @include('parciales.monto', ['montos' => $totalesMonto])</p>
 
 </div>

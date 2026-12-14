@@ -16,8 +16,8 @@
 
 <h4>2. Producción</h4>
 <ul>
-    <li><strong>Producción total de leche:</strong> {{ number_format($produccion_leche_total, 2) }} litros</li>
-    <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2) }} kg</li>
+    <li><strong>Producción total de leche:</strong> {{ number_format($produccion_leche_total, 2, ',', '.') }} litros</li>
+    <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2, ',', '.') }} kg</li>
 </ul>
 
 <hr>
@@ -26,7 +26,7 @@
 <ul>
     <li><strong>Compras registradas:</strong> {{ $compras }}</li>
     <li><strong>Ventas registradas:</strong> {{ $ventas }}</li>
-    <li><strong>Otros Gastos Operativos:</strong> ${{ number_format($total_gastos_operativos, 2) }}</li>
+    <li><strong>Otros Gastos Operativos:</strong> ${{ number_format($total_gastos_operativos, 2, ',', '.') }}</li>
 </ul>
 
 <hr>

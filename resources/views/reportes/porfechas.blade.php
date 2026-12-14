@@ -85,7 +85,7 @@
     <h4>2. Producción</h4>
     <ul>
         <li><strong>Producción total de leche:</strong> {{ $produccion_leche_total }} litros</li>
-        <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2) }} kg</li>
+        <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2, ',', '.') }} kg</li>
     </ul>
 
     <hr>

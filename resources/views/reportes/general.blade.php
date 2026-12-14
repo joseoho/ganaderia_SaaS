@@ -46,6 +46,27 @@
 {{--<div class="card shadow-sm p-4"> --}}
     
 
+ {{-- Rango opcional: sin fechas muestra todo el historial; con fechas, la
+     producción (leche y kilos ganados) y los gastos se cortan al rango. --}}
+<form method="GET" action="{{ route('reporte.general') }}" class="filtros-barra mb-3 no-print">
+    <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="g-desde">Desde (opcional)</label>
+            <input id="g-desde" type="date" name="desde" class="form-control" value="{{ $desde }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="g-hasta">Hasta (opcional)</label>
+            <input id="g-hasta" type="date" name="hasta" class="form-control" value="{{ $hasta }}">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+            <button class="btn btn-primary">Filtrar</button>
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+            <a href="{{ route('reporte.general') }}" class="btn btn-outline-secondary">Todo el historial</a>
+        </div>
+    </div>
+</form>
+
  <div id="area-imprimir" class="card shadow-sm p-4">
 
 
@@ -68,7 +89,7 @@
     <h4>2. Producción</h4>
     <ul>
         <li><strong>Producción total de leche:</strong> {{ $produccion_leche_total }} litros</li>
-        <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2) }} kg</li>
+        <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2, ',', '.') }} kg</li>
     </ul>
 
     <hr>

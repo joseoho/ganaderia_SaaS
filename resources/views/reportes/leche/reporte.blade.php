@@ -53,8 +53,8 @@
 
     <h4>Totales</h4>
     <p><strong>Total de registros:</strong> {{ $totalRegistros }}</p>
-    <p><strong>Total de litros producidos:</strong> {{ number_format($totalLitros, 2) }} litros</p>
-    <p><strong>Promedio por registro:</strong> {{ number_format($promedioLitros, 2) }} litros</p>
+    <p><strong>Total de litros producidos:</strong> {{ number_format($totalLitros, 2, ',', '.') }} litros</p>
+    <p><strong>Promedio por registro:</strong> {{ number_format($promedioLitros, 2, ',', '.') }} litros</p>
 
 </div>
 

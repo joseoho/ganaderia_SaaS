@@ -45,8 +45,8 @@
 
     <h4>Totales</h4>
     <p><strong>Total de registros:</strong> {{ $totalRegistros }}</p>
-    <p><strong>Total de ganancia acumulada:</strong> {{ number_format($totalGanado, 2) }} kg</p>
-    <p><strong>Promedio de ganancia diaria:</strong> {{ number_format($promedioGanancia, 2) }} kg</p>
+    <p><strong>Total de ganancia acumulada:</strong> {{ number_format($totalGanado, 2, ',', '.') }} kg</p>
+    <p><strong>Promedio de ganancia diaria:</strong> {{ number_format($promedioGanancia, 2, ',', '.') }} kg</p>
 
 </div>
 

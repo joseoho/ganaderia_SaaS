@@ -34,7 +34,7 @@
                 <td>{{ $c->proveedor }}</td>
                 <td>{{ $c->descripcion }}</td>
                 <td>{{ \App\Support\Formato::fecha($c->fecha) }}</td>
-                <td>${{ number_format($c->monto, 2) }}</td>
+                <td>${{ number_format($c->monto, 2, ',', '.') }}</td>
             </tr>
             @endforeach
         </tbody>
@@ -45,7 +45,7 @@
 
     <h4>Totales</h4>
     <p><strong>Total de compras:</strong> {{ $totalCompras }}</p>
-    <p><strong>Monto total:</strong> ${{ number_format($montoTotal, 2) }}</p>
+    <p><strong>Monto total:</strong> ${{ number_format($montoTotal, 2, ',', '.') }}</p>
 
 </div>
 

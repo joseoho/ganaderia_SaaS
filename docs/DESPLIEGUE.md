@@ -794,3 +794,21 @@ con galpones de postura o de engorde.
   en fecha legible.
 - Todo el bloque de dinero sigue oculto sin el permiso `dinero.ver`.
 - Prueba DashboardDineroDelMesTest.
+
+### Tablero de reportes y reportes mensuales
+
+- **Tablero de reportes** (`/dashboard-reportes`) rehecho como indice de informes:
+  una tarjeta por reporte agrupadas en Produccion, Dinero (solo con `dinero.ver`)
+  y La finca. Se elimino el ranking que mezclaba kilos con litros y los totales
+  viejos (que sumaban `ganancia_diaria` en vez de kilos ganados). Se quito la
+  tarjeta duplicada de "Reporte mensual" (era la misma pantalla que el general).
+- **Reportes mensuales con rango por defecto**: compras, ventas, leche, carne y
+  potreros (y el general) usan un formulario comun `parciales/rango-fechas` con
+  el mes en curso precargado y botones rapidos **Este mes / Mes pasado / Ultimos
+  30 dias**. Los generadores sin fechas tambien usan el mes en curso.
+- **Reporte general**: filtro opcional de fechas (sin fechas = todo el historial)
+  y **kilos ganados** reales en lugar de la suma de ganancias diarias.
+- **Analisis financiero**: el grafico mes a mes suma en dolares (`monto_usd`) y
+  ya no mezcla monedas; los totales siguen en las tres monedas.
+- Montos y cantidades de los reportes en formato es-VE.
+- Prueba ReportesMensualesTest.

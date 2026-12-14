@@ -1,29 +1,10 @@
 @extends('layouts.layout')
+@section('title', 'Reporte de gastos')
 
 @section('content')
 
-<h2 class="mb-4">Reporte de Compras por Fecha</h2>
+<x-page-header titulo="Reporte de gastos" subtitulo="Gastos operativos del periodo, con su equivalente en dolares." />
 
-<div class="card shadow-sm p-4">
-
-    <form action="{{ route('reportes.compras.generar') }}" method="GET">
-
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Desde</label>
-                <input type="date" name="desde" class="form-control" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Hasta</label>
-                <input type="date" name="hasta" class="form-control" required>
-            </div>
-        </div>
-
-        <button class="btn btn-primary">Generar Reporte</button>
-
-    </form>
-
-</div>
+@include('parciales.rango-fechas', ['accion' => route('reportes.gastos.generar')])
 
 @endsection

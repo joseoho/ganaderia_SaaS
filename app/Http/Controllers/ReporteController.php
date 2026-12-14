@@ -9,7 +9,6 @@ use App\Models\Gastos;
 use App\Models\Genealogia;
 use App\Models\InventarioInsumo;
 use App\Models\Movilizacion;
-use App\Models\Potrero;
 use App\Models\ProduccionCarne;
 use App\Models\ProduccionLeche;
 use App\Models\RegistroVacuna;
@@ -40,10 +39,19 @@ class ReporteController extends Controller
             ->when($hasta, fn ($q) => $q->whereDate('fecha', '<=', $hasta))
             ->sum('litros');
 
-        $produccion_carne_total = ProduccionCarne::where('inquilino_id', $inquilino)
+        // Kilos ganados (ultimo peso menos primero), no la suma de las
+        // ganancias diarias, que son velocidades y no se suman entre vacas.
+        $pesajesCarne = ProduccionCarne::where('inquilino_id', $inquilino)
             ->when($desde, fn ($q) => $q->whereDate('fecha', '>=', $desde))
             ->when($hasta, fn ($q) => $q->whereDate('fecha', '<=', $hasta))
-            ->sum('ganancia_diaria');
+            ->get();
+
+        $produccion_carne_total = 0.0;
+        $recalcularPesajes = app(\App\Services\RecalcularPesajes::class);
+        foreach ($pesajesCarne->groupBy('animal_id') as $delAnimal) {
+            $produccion_carne_total += $recalcularPesajes->resumen($delAnimal)['kg_ganados'];
+        }
+        $produccion_carne_total = round($produccion_carne_total, 2);
 
         $compras = Compra::where('inquilino_id', $inquilino)->count();
         $ventas = Venta::where('inquilino_id', $inquilino)->count();
@@ -146,14 +154,11 @@ class ReporteController extends Controller
 
     public function generarPotreros(Request $request)
     {
-        $request->validate([
-            'desde' => 'required|date',
-            'hasta' => 'required|date',
-        ]);
+        [$desde, $hasta] = $this->rango($request);
 
         $registros = AnimalPotrero::with('animal', 'potrero')
             ->where('inquilino_id', Auth::user()->inquilino_id)
-            ->whereBetween('fecha_entrada', [$request->desde, $request->hasta])
+            ->whereBetween('fecha_entrada', [$desde, $hasta])
             ->get();
 
         $totalAnimales = $registros->count();
@@ -164,17 +169,14 @@ class ReporteController extends Controller
 
     public function generarCompras(Request $request)
     {
-        $request->validate([
-            'desde' => 'required|date',
-            'hasta' => 'required|date',
-        ]);
+        [$desde, $hasta] = $this->rango($request);
 
         // Las compras a proveedores viven en `compras`, no en `gastos`. Esta
         // consulta leia Gastos, asi que el "reporte de compras" mostraba la
         // nomina y el mantenimiento, con una columna "Categoria" que una compra
         // no tiene.
         $compras = Compra::where('inquilino_id', Auth::user()->inquilino_id)
-            ->whereBetween('fecha', [$request->desde, $request->hasta])
+            ->whereBetween('fecha', [$desde, $hasta])
             ->orderBy('fecha')
             ->get();
 
@@ -187,13 +189,10 @@ class ReporteController extends Controller
 
     public function generarVentas(Request $request)
     {
-        $request->validate([
-            'desde' => 'required|date',
-            'hasta' => 'required|date',
-        ]);
+        [$desde, $hasta] = $this->rango($request);
 
         $ventas = Venta::where('inquilino_id', Auth::user()->inquilino_id)
-            ->whereBetween('fecha', [$request->desde, $request->hasta])
+            ->whereBetween('fecha', [$desde, $hasta])
             ->get();
 
         $totalVentas = $ventas->count();
@@ -205,14 +204,11 @@ class ReporteController extends Controller
 
     public function generarCarne(Request $request)
     {
-        $request->validate([
-            'desde' => 'required|date',
-            'hasta' => 'required|date',
-        ]);
+        [$desde, $hasta] = $this->rango($request);
 
         $carne = ProduccionCarne::with('animal')
             ->where('inquilino_id', Auth::user()->inquilino_id)
-            ->whereBetween('fecha', [$request->desde, $request->hasta])
+            ->whereBetween('fecha', [$desde, $hasta])
             ->get();
 
         $totalRegistros = $carne->count();
@@ -236,14 +232,11 @@ class ReporteController extends Controller
 
     public function generarLeche(Request $request)
     {
-        $request->validate([
-            'desde' => 'required|date',
-            'hasta' => 'required|date',
-        ]);
+        [$desde, $hasta] = $this->rango($request);
 
         $leche = ProduccionLeche::with('animal')
             ->where('inquilino_id', Auth::user()->inquilino_id)
-            ->whereBetween('fecha', [$request->desde, $request->hasta])
+            ->whereBetween('fecha', [$desde, $hasta])
             ->get();
 
         $totalRegistros = $leche->count();
@@ -277,17 +270,17 @@ class ReporteController extends Controller
 
         $ventasMes = Venta::where('inquilino_id', $inquilino)
             ->whereYear('fecha', $anioActual)
-            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto_total) as total'))
+            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto_usd) as total'))
             ->groupBy('mes')->pluck('total', 'mes')->all();
 
         $comprasMes = Compra::where('inquilino_id', $inquilino)
             ->whereYear('fecha', $anioActual)
-            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto_total) as total'))
+            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto_usd) as total'))
             ->groupBy('mes')->pluck('total', 'mes')->all();
 
         $gastosOpMes = Gastos::where('inquilino_id', $inquilino)
             ->whereYear('fecha', $anioActual)
-            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto) as total'))
+            ->select(DB::raw('MONTH(fecha) as mes'), DB::raw('SUM(monto_usd) as total'))
             ->groupBy('mes')->pluck('total', 'mes')->all();
 
         $labels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -308,43 +301,27 @@ class ReporteController extends Controller
 
     public function dashboard()
     {
-        $inquilino = Auth::user()->inquilino_id;
+        // El tablero es un indice de informes: cada tarjeta lleva a su reporte
+        // y los filtros se aplican dentro del reporte. Antes esta pantalla
+        // sumaba ganancia_diaria y mezclaba kilos con litros en un ranking.
+        return view('reportes.dashboard');
+    }
 
-        $totalCompras = Compra::where('inquilino_id', $inquilino)->count();
-        $totalVentas = Venta::where('inquilino_id', $inquilino)->count();
-        $totalCarne = ProduccionCarne::where('inquilino_id', $inquilino)->sum('ganancia_diaria');
-        $totalLeche = ProduccionLeche::where('inquilino_id', $inquilino)->sum('litros');
+    /**
+     * Rango de fechas del informe; por defecto, el mes en curso.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function rango(Request $request): array
+    {
+        $request->validate([
+            'desde' => 'nullable|date',
+            'hasta' => 'nullable|date',
+        ]);
 
-        $totalPotreros = Potrero::where('inquilino_id', $inquilino)->count();
-        $totalAnimales = Animal::where('inquilino_id', $inquilino)->count();
+        $desde = (string) ($request->input('desde') ?: now()->startOfMonth()->toDateString());
+        $hasta = (string) ($request->input('hasta') ?: now()->toDateString());
 
-        $produccionTotal = Animal::where('inquilino_id', $inquilino)
-            ->with([
-                'produccionCarne' => function ($q) {
-                    $q->select('animal_id', DB::raw('SUM(ganancia_diaria) as total_carne'))
-                        ->groupBy('animal_id');
-                },
-                'produccionLeche' => function ($q) {
-                    $q->select('animal_id', DB::raw('SUM(litros) as total_leche'))
-                        ->groupBy('animal_id');
-                },
-            ])
-            ->get()
-            ->map(function ($animal) {
-                return [
-                    'codigo' => $animal->codigo_interno,
-                    'total_carne' => $animal->produccionCarne->first()->total_carne ?? 0,
-                    'total_leche' => $animal->produccionLeche->first()->total_leche ?? 0,
-                    'total_general' => ($animal->produccionCarne->first()->total_carne ?? 0) +
-                                       ($animal->produccionLeche->first()->total_leche ?? 0),
-                ];
-            })
-            ->sortByDesc('total_general')
-            ->take(10);
-
-        return view('reportes.dashboard', compact(
-            'totalCompras', 'totalVentas', 'totalCarne', 'totalLeche',
-            'totalPotreros', 'produccionTotal', 'totalAnimales'
-        ));
+        return [$desde, $hasta];
     }
 }
