@@ -4,6 +4,49 @@
 @section('content')
 <x-page-header titulo="Dashboard general" subtitulo="Lo importante de la finca de un vistazo." />
 
+{{-- Bloque HOY: lo mismo que sale en el resumen del día. --}}
+<div class="seccion-titulo">Hoy</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Litros ordeñados" :valor="number_format($litrosHoy, 0, ',', '.').' L'" :pista="$pistaHoy" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Litros por vaca" :valor="$litrosPorVaca !== null ? number_format($litrosPorVaca, 2, ',', '.') : '—'"
+               :pista="$vacasOrdenadasHoy > 0 ? number_format($vacasOrdenadasHoy, 0, ',', '.').' vacas ordenadas' : 'Sin ordeño hoy'" />
+    </div>
+    @can('dinero.ver')
+        <div class="col-6 col-md-3">
+            <x-kpi etiqueta="Leche por cobrar" :valor="'$'.number_format($pendienteUsd, 2, ',', '.')"
+                   :pista="$pendienteUsd > 0 ? 'Entregas de arrime sin cobrar' : 'Nada pendiente de cobro'">
+                @include('parciales.monto', ['montos' => $pendienteCobro])
+            </x-kpi>
+        </div>
+    @endcan
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Destetes pendientes" :valor="$destetesPendientes"
+               :pista="$destetesPendientes === 0 ? 'Al día' : 'Crias listas para destetar'" />
+    </div>
+</div>
+
+{{-- Bloque EL HATO: foto del inventario vivo. --}}
+<div class="seccion-titulo">El hato</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Animales activos" :valor="$animalesActivos" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Vacas en ordeño" :valor="$vacasOrdeno" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Animales por hectárea" :valor="$cargaAnimal !== null ? number_format($cargaAnimal, 2, ',', '.') : '—'"
+               pista="Según potreros y animales dentro" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-kpi etiqueta="Preñez (90 días)" :valor="$prenez !== null ? $prenez.' %' : '—'"
+               pista="Últimos palpados" />
+    </div>
+</div>
+
 <!-- Tarjetas de resumen -->
 <div class="row mb-4">
 

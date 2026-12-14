@@ -382,3 +382,13 @@ body {
         display: none !important;
     }
 }
+
+/* Titulo de seccion dentro de una pantalla (dashboard, bloques). */
+.seccion-titulo {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--app-gris);
+    font-weight: 600;
+    margin: 1.25rem 0 .5rem;
+}

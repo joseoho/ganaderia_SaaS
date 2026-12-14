@@ -762,3 +762,13 @@ con galpones de postura o de engorde.
   financiero, tasas) con los indicadores en el componente `x-kpi`.
 - Se conservan los textos que esperan las pruebas existentes (por ejemplo
   «Balance Neto», «Ordeño del dd/mm/aaaa», «Ficha del Animal» en el QR).
+
+### Panel: bloques HOY y EL HATO
+
+- **Hoy**: litros ordeñados con la variacion contra ayer, litros por vaca,
+  leche por cobrar (entregas de arrime sin pagar, en las tres monedas) y destetes
+  pendientes. Reutiliza las mismas reglas que el resumen diario.
+- **El hato**: animales activos, vacas en ordeño, animales por hectarea (segun
+  potreros y animales dentro) y preñez de los ultimos 90 dias (palpados).
+- El bloque de dinero sigue oculto sin el permiso `dinero.ver`.
+- Prueba DashboardHoyYHatoTest.

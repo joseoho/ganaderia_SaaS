@@ -4,8 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\Compra;
+use App\Models\EntregaLeche;
 use App\Models\Gastos;
 use App\Models\Notificacion;
+use App\Models\Palpado;
+use App\Models\Parto;
+use App\Models\Potrero;
+use App\Models\ProduccionTanque;
 use App\Models\Reproduccion;
 use App\Models\Venta;
 use Illuminate\Support\Facades\Auth;
@@ -79,6 +84,55 @@ class DashboardController extends Controller
 
         $totalCarneMes = round($kgGanadosMes, 2);
 
+        // ---------------------------------------------------------------
+        // Bloque 1: HOY. Lo mismo que dice el resumen que se comparte por
+        // WhatsApp, para que el dueño vea en el panel lo del dia.
+        // ---------------------------------------------------------------
+        $litrosHoy = (float) ProduccionTanque::whereDate('fecha', now()->toDateString())->sum('litros');
+        $vacasOrdenadasHoy = (int) ProduccionTanque::whereDate('fecha', now()->toDateString())->sum('vacas_ordenadas');
+        $litrosAyer = (float) ProduccionTanque::whereDate('fecha', now()->subDay()->toDateString())->sum('litros');
+
+        $variacionHoy = $litrosAyer > 0
+            ? round((($litrosHoy - $litrosAyer) / $litrosAyer) * 100, 1)
+            : null;
+
+        $pistaHoy = $variacionHoy === null
+            ? ($litrosHoy > 0 ? 'Sin ordeño ayer' : 'Sin ordeño registrado hoy')
+            : ($variacionHoy >= 0 ? '▲ ' : '▼ ')
+                .number_format(abs($variacionHoy), 1, ',', '.').' % vs ayer';
+
+        $litrosPorVaca = $vacasOrdenadasHoy > 0
+            ? round($litrosHoy / $vacasOrdenadasHoy, 2)
+            : null;
+
+        $pendienteCobro = app(\App\Services\ResumenMonetario::class)->de(
+            EntregaLeche::where('estado', EntregaLeche::PENDIENTE)->get(['monto_usd', 'fecha'])
+        );
+        $pendienteUsd = $pendienteCobro['usd'];
+
+        $destetesPendientes = Parto::whereNull('fecha_destete')
+            ->whereDate('fecha', '<=', now()->subDays(Parto::DIAS_PARA_DESTETE)->toDateString())
+            ->count();
+
+        // ---------------------------------------------------------------
+        // Bloque 3: EL HATO. La foto del inventario vivo.
+        // ---------------------------------------------------------------
+        $animalesActivos = Animal::where('estado', 'activo')->count();
+        $vacasOrdeno = Animal::where('estado', 'activo')->where('categoria', 'vaca_ordeno')->count();
+
+        $potreros = Potrero::withCount([
+            'animales as animales_dentro' => fn ($q) => $q->whereNull('fecha_salida'),
+        ])->get(['id', 'tamano']);
+
+        $hectareas = (float) $potreros->sum('tamano');
+        $animalesEnPotreros = (int) $potreros->sum('animales_dentro');
+        $cargaAnimal = $hectareas > 0 ? round($animalesEnPotreros / $hectareas, 2) : null;
+
+        $palpados = Palpado::whereDate('fecha', '>=', now()->subDays(90)->toDateString())->get(['resultado']);
+        $prenez = $palpados->count() > 0
+            ? (int) round($palpados->where('resultado', 'prenada')->count() / $palpados->count() * 100)
+            : null;
+
         return view('dashboard.index', compact(
             'totalAnimales',
             'totalCompras',
@@ -90,6 +144,9 @@ class DashboardController extends Controller
             'partosProximos',
             'totalLecheMes',
             'totalCarneMes', 'totalesCompras', 'totalesVentas', 'totalesGastos', 'totalesBalance',
+            'litrosHoy', 'vacasOrdenadasHoy', 'pistaHoy', 'litrosPorVaca',
+            'pendienteCobro', 'pendienteUsd', 'destetesPendientes',
+            'animalesActivos', 'vacasOrdeno', 'cargaAnimal', 'prenez',
         ));
     }
 }
