@@ -74,7 +74,8 @@
 
     <hr>
 
-    <h4>1. Información General de Animales</h4>
+    <h4>1. Hato (estado actual)</h4>
+    <p class="small text-muted">Foto del inventario a hoy; no depende del rango de fechas.</p>
     <ul>
         <li><strong>Total de animales:</strong> {{ $total_animales }}</li>
         <li><strong>Machos:</strong> {{ $machos }}</li>
@@ -86,7 +87,8 @@
 
     <hr>
 
-    <h4>2. Producción</h4>
+    <h4>2. Producción del período</h4>
+    <p class="small text-muted">Período: <?php echo e($desde && $hasta ? \App\Support\Formato::fechaHumana($desde).' al '.\App\Support\Formato::fechaHumana($hasta) : 'todo el historial'); ?>.</p>
     <ul>
         <li><strong>Producción total de leche:</strong> {{ $produccion_leche_total }} litros</li>
         <li><strong>Producción total de carne:</strong> {{ number_format($produccion_carne_total, 2, ',', '.') }} kg</li>

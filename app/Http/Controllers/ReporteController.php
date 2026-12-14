@@ -202,6 +202,29 @@ class ReporteController extends Controller
         return view('reportes.ventas.reporte', compact('ventas', 'totalVentas', 'montoTotal', 'totalesMonto'));
     }
 
+    public function reporteGastos()
+    {
+        return view('reportes.gastos.form');
+    }
+
+    public function generarGastos(Request $request)
+    {
+        [$desde, $hasta] = $this->rango($request);
+
+        $gastos = Gastos::where('inquilino_id', Auth::user()->inquilino_id)
+            ->whereBetween('fecha', [$desde, $hasta])
+            ->orderBy('fecha')
+            ->get();
+
+        $totalGastos = $gastos->count();
+        $montoTotal = (float) $gastos->sum(fn ($g) => (float) $g->monto_usd);
+        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($gastos);
+
+        return view('reportes.gastos.reporte', compact(
+            'gastos', 'totalGastos', 'montoTotal', 'totalesMonto', 'desde', 'hasta'
+        ));
+    }
+
     public function generarCarne(Request $request)
     {
         [$desde, $hasta] = $this->rango($request);

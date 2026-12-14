@@ -812,3 +812,14 @@ con galpones de postura o de engorde.
   ya no mezcla monedas; los totales siguen en las tres monedas.
 - Montos y cantidades de los reportes en formato es-VE.
 - Prueba ReportesMensualesTest.
+
+### Cierre de reportes: gastos y alcance del general
+
+- **Reporte de gastos** con ruta propia (`/reportes/gastos`, `/reportes/gastos/generar`),
+  protegido por `dinero.ver` como compras y ventas: totales del periodo en USD,
+  Bs y COP, tabla con categoria y monto equivalente, e impresion. Tarjeta nueva en
+  el tablero de reportes (ahora 10 informes).
+- **Reporte general** aclara que el hato es la foto **a hoy** (no depende del
+  rango) y que la produccion y los gastos son **del periodo**; muestra el rango
+  consultado o "todo el historial".
+- Prueba del reporte de gastos (permiso incluido).

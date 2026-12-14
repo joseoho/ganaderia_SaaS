@@ -292,6 +292,9 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
     Route::get('reportes/compras', [ReporteController::class, 'reporteCompras'])->name('reportes.compras')->middleware('can:dinero.ver');
     Route::get('reportes/compras/generar', [ReporteController::class, 'generarCompras'])->name('reportes.compras.generar')->middleware('can:dinero.ver');
 
+    Route::get('reportes/gastos', [ReporteController::class, 'reporteGastos'])->name('reportes.gastos')->middleware('can:dinero.ver');
+    Route::get('reportes/gastos/generar', [ReporteController::class, 'generarGastos'])->name('reportes.gastos.generar')->middleware('can:dinero.ver');
+
     // Reporte ventas
     Route::get('reportes/ventas', [ReporteController::class, 'reporteVentas'])->name('reportes.ventas')->middleware('can:dinero.ver');
     Route::get('reportes/ventas/generar', [ReporteController::class, 'generarVentas'])->name('reportes.ventas.generar')->middleware('can:dinero.ver');

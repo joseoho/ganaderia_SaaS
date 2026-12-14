@@ -85,7 +85,7 @@
     <div class="seccion-titulo">Dinero</div>
     <div class="row g-3 mb-2">
 
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body d-flex flex-column">
                     <div class="d-flex align-items-center gap-2 mb-2">
@@ -102,7 +102,7 @@
             </div>
         </div>
 
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body d-flex flex-column">
                     <div class="d-flex align-items-center gap-2 mb-2">
@@ -119,7 +119,24 @@
             </div>
         </div>
 
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary p-2"><i class="fas fa-wallet"></i></span>
+                        <h2 class="page-title h5 mb-0">Gastos</h2>
+                    </div>
+                    <p class="small text-muted flex-grow-1">
+                        Gastos operativos del período por categoría, con su equivalente en dólares.
+                    </p>
+                    <a href="{{ route('reportes.gastos') }}" class="btn btn-outline-secondary btn-sm align-self-start">
+                        Abrir reporte <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body d-flex flex-column">
                     <div class="d-flex align-items-center gap-2 mb-2">

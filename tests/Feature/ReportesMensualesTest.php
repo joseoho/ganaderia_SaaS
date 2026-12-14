@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Animal;
 use App\Models\Compra;
+use App\Models\Gastos;
 use App\Models\Inquilino;
 use App\Models\ProduccionCarne;
 use App\Models\User;
@@ -50,6 +51,41 @@ class ReportesMensualesTest extends TestCase
         $this->assertStringContainsString('Reporte de leche del mes', $html);
         // El ranking que mezclaba kilos con litros ya no existe.
         $this->assertStringNotContainsString('Producción Total por Animal', $html);
+    }
+
+    public function test_el_reporte_de_gastos_tiene_ruta_y_respeta_el_permiso(): void
+    {
+        Gastos::factory()->create([
+            'inquilino_id' => $this->inquilino->id,
+            'fecha' => now()->toDateString(),
+            'categoria' => 'Combustible',
+            'descripcion' => 'Diésel del tractor',
+            'monto' => 80,
+            'monto_usd' => 80,
+            'moneda' => 'USD',
+            'tasa' => 1,
+        ]);
+
+        $this->actingAs($this->admin)->get('/reportes/gastos')->assertOk();
+
+        $html = $this->actingAs($this->admin)->get('/reportes/gastos/generar')->assertOk()->getContent();
+        $this->assertStringContainsString('Diésel del tractor', $html);
+        $this->assertStringContainsString('Combustible', $html);
+        $this->assertStringContainsString('monto-triple', $html);
+
+        // El tablero de reportes ya enlaza al reporte de gastos.
+        $this->assertStringContainsString(
+            route('reportes.gastos'),
+            $this->actingAs($this->admin)->get('/dashboard-reportes')->getContent()
+        );
+
+        // Un usuario sin permiso de dinero no entra.
+        $usuario = User::factory()->create([
+            'inquilino_id' => $this->inquilino->id,
+            'rol' => 'usuario',
+        ]);
+        $this->actingAs($usuario)->get('/reportes/gastos')->assertForbidden();
+        $this->actingAs($usuario)->get('/reportes/gastos/generar')->assertForbidden();
     }
 
     public function test_sin_fechas_el_reporte_usa_el_mes_en_curso(): void
