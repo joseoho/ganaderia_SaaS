@@ -3,15 +3,14 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Control del {{ \App\Support\Formato::fechaHumana($fecha) }}</h2>
-    <div class="d-flex gap-2">
-        <a href="{{ route('leche.control.crear', ['fecha' => $fecha->toDateString()]) }}" class="btn btn-outline-secondary btn-sm">
-            Corregir este control
-        </a>
-        <a href="{{ route('leche.control.index') }}" class="btn btn-outline-secondary btn-sm">Volver</a>
-    </div>
-</div>
+<x-page-header titulo="Control lechero" :subtitulo="'Del '.\App\Support\Formato::fechaHumana($fecha)">
+    <a href="{{ route('leche.control.crear', ['fecha' => $fecha->toDateString()]) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-pen me-1"></i> Corregir este control
+    </a>
+    <a href="{{ route('leche.control.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver
+    </a>
+</x-page-header>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>

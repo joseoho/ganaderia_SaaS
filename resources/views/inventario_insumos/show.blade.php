@@ -1,23 +1,43 @@
 @extends('layouts.layout')
-@section('title', 'Detalle del Insumo')
+@section('title', 'Insumo · '.$inventario->nombre)
 
 @section('content')
-<h1 class="mb-4">Detalle del Insumo</h1>
 
-<div class="card shadow-sm">
+<x-page-header titulo="Detalle del insumo" :subtitulo="$inventario->nombre">
+    <a href="{{ route('inventario.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver
+    </a>
+    <a href="{{ route('inventario.edit', $inventario) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-pen me-1"></i> Editar
+    </a>
+</x-page-header>
+
+<div class="card" style="max-width: 42rem">
     <div class="card-body">
+        @if($inventario->estaBajo())
+            <div class="alert alert-danger">Stock bajo: quedan {{ $inventario->cantidad }} {{ $inventario->unidad }} y el mínimo es {{ $inventario->minimo }}.</div>
+        @endif
 
-        <h4>{{ $inventario->nombre }}</h4>
-        <p class="text-muted">{{ $inventario->categoria ?? 'Sin categoría' }}</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Categoría</dt>
+            <dd class="col-sm-8">{{ ucfirst($inventario->categoria ?? '—') }}</dd>
 
-        <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item"><strong>Cantidad:</strong> {{ $inventario->cantidad }} {{ $inventario->unidad }}</li>
-            <li class="list-group-item"><strong>Fecha ingreso:</strong> {{ \App\Support\Formato::fecha($inventario->fecha_ingreso) ?: 'No registrada' }}</li>
-            <li class="list-group-item"><strong>Descripción:</strong> {{ $inventario->descripcion ?? 'Sin descripción' }}</li>
-        </ul>
+            <dt class="col-sm-4">Cantidad</dt>
+            <dd class="col-sm-8">{{ $inventario->cantidad }} {{ $inventario->unidad }}</dd>
 
-        <a href="{{ route('inventario.index') }}" class="btn btn-secondary">Volver</a>
+            <dt class="col-sm-4">Mínimo</dt>
+            <dd class="col-sm-8">{{ $inventario->minimo ?? '—' }}</dd>
 
+            <dt class="col-sm-4">Ubicación</dt>
+            <dd class="col-sm-8">{{ $inventario->ubicacion ?: '—' }}</dd>
+
+            <dt class="col-sm-4">Fecha de ingreso</dt>
+            <dd class="col-sm-8">{{ $inventario->fecha_ingreso ? \App\Support\Formato::fechaHumana($inventario->fecha_ingreso) : '—' }}</dd>
+
+            <dt class="col-sm-4">Descripción</dt>
+            <dd class="col-sm-8">{{ $inventario->descripcion ?: '—' }}</dd>
+        </dl>
     </div>
 </div>
+
 @endsection

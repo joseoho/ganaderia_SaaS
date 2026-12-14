@@ -3,10 +3,11 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-    <h2 class="mb-0">Pesaje de {{ $animal?->codigo_interno }}</h2>
-    <a href="{{ route('produccion.index') }}" class="btn btn-outline-secondary btn-sm">Volver</a>
-</div>
+<x-page-header titulo="Pesaje" :subtitulo="$animal?->codigo_interno">
+    <a href="{{ route('produccion.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver
+    </a>
+</x-page-header>
 
 @if($alerta_baja)
     <div class="alert alert-warning">{{ $alerta_baja }}</div>

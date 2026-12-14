@@ -1,12 +1,22 @@
 @extends('layouts.layout')
 
 @section('content')
+
+<x-page-header titulo="Ficha del animal" :subtitulo="$animal->codigo_interno">
+    <a href="{{ route('animales.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver
+    </a>
+    <a href="{{ route('animales.edit', $animal->id) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-pen me-1"></i> Editar
+    </a>
+</x-page-header>
+
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="mb-0">Ficha Técnica: {{ $animal->codigo_interno }}</h4>
+                    
                     <span class="badge {{ $animal->estado == 'activo' ? 'bg-success' : ($animal->estado == 'vendido' ? 'bg-primary' : 'bg-danger') }}">
                         {{ strtoupper($animal->estado) }}
                     </span>

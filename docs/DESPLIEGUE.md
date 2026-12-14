@@ -726,3 +726,14 @@ con galpones de postura o de engorde.
   moneda del registro; la categoria de gasto acepta valores viejos en minuscula o
   fuera de la lista sin perderlos al guardar.
 - Prueba FormulariosUnificadosTest fija el patron.
+
+### Fichas con encabezado comun (U4 del plan de UI/UX)
+
+- Todas las fichas de detalle (animal, potrero, pastoreo, aves, control
+  lechero, pesaje, compra, venta, gasto, tratamiento, inventario) arrancan con el
+  mismo **encabezado de pagina**: titulo, subtitulo y botones de volver y editar.
+- En las fichas de dinero (compra, venta, gasto) el monto se muestra con su
+  moneda, el equivalente en dolares, bolivares y pesos, y la **tasa usada**.
+- Las fichas de tratamiento muestran ahora sintomas, diagnostico y temperatura,
+  que ya estaban en la base pero no se veian.
+- FichasUnificadasTest fija el patron.

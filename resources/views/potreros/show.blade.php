@@ -3,10 +3,14 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Potrero: {{ $potrero->nombre }}</h2>
-    <a href="{{ route('potreros.index') }}" class="btn btn-outline-secondary btn-sm">Volver a potreros</a>
-</div>
+<x-page-header titulo="Potrero" :subtitulo="$potrero->nombre">
+    <a href="{{ route('potreros.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver a potreros
+    </a>
+    <a href="{{ route('potreros.edit', $potrero->id) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-pen me-1"></i> Editar potrero
+    </a>
+</x-page-header>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>

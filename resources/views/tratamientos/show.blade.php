@@ -1,35 +1,57 @@
 @extends('layouts.layout')
-@section('title', 'Detalle de Tratamiento')
+@section('title', 'Tratamiento · '.($tratamiento->animal?->codigo_interno ?? ''))
 
 @section('content')
-<h1 class="mb-4">Detalle de Tratamiento</h1>
 
-<div class="card shadow-sm">
+<x-page-header titulo="Detalle del tratamiento" :subtitulo="$tratamiento->animal?->codigo_interno">
+    <a href="{{ route('tratamientos.index') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Volver
+    </a>
+    <a href="{{ route('tratamientos.edit', $tratamiento) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-pen me-1"></i> Editar
+    </a>
+</x-page-header>
+
+<div class="card" style="max-width: 42rem">
     <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Animal</dt>
+            <dd class="col-sm-8">{{ $tratamiento->animal?->codigo_interno ?? '—' }}</dd>
 
-        <h5 class="card-title">
-            Animal: {{ $tratamiento->animal?->codigo_interno }}
-        </h5>
+            <dt class="col-sm-4">Motivo</dt>
+            <dd class="col-sm-8">{{ $tratamiento->motivo }}</dd>
 
-        <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item"><strong>Motivo:</strong> {{ $tratamiento->motivo }}</li>
-            <li class="list-group-item"><strong>Medicamento:</strong> {{ $tratamiento->medicamento }}</li>
-            <li class="list-group-item"><strong>Vía:</strong> {{ $tratamiento->via ?? 'N/A' }}</li>
-            <li class="list-group-item"><strong>Dosis:</strong> {{ $tratamiento->dosis ?? 'N/A' }} ml</li>
-            <li class="list-group-item"><strong>Inicio:</strong> {{ \App\Support\Formato::fecha($tratamiento->fecha) }}</li>
-            <li class="list-group-item"><strong>Fin:</strong> {{ \App\Support\Formato::fecha($tratamiento->fecha_fin) ?: 'En curso' }}</li>
+            <dt class="col-sm-4">Síntomas</dt>
+            <dd class="col-sm-8">{{ $tratamiento->sintomas ?: '—' }}</dd>
 
-            @if($alerta_activo)
-                <li class="list-group-item">
-                    <strong class="text-danger">{{ $alerta_activo }}</strong>
-                </li>
-            @endif
+            <dt class="col-sm-4">Diagnóstico</dt>
+            <dd class="col-sm-8">{{ $tratamiento->diagnostico ?: '—' }}</dd>
 
-            <li class="list-group-item"><strong>Observaciones:</strong> {{ $tratamiento->observaciones ?? 'Sin observaciones' }}</li>
-        </ul>
+            <dt class="col-sm-4">Medicamento</dt>
+            <dd class="col-sm-8">
+                {{ $tratamiento->medicamento }}
+                <div class="small text-muted">
+                    {{ $tratamiento->via }}{{ $tratamiento->dosis ? ' · '.$tratamiento->dosis.' ml' : '' }}
+                    @if($tratamiento->temperatura) · {{ $tratamiento->temperatura }} °C @endif
+                </div>
+            </dd>
 
-        <a href="{{ route('tratamientos.index') }}" class="btn btn-secondary">Volver</a>
+            <dt class="col-sm-4">Fecha</dt>
+            <dd class="col-sm-8">{{ \App\Support\Formato::fechaHumana($tratamiento->fecha) }}</dd>
 
+            <dt class="col-sm-4">Fin</dt>
+            <dd class="col-sm-8">
+                @if($tratamiento->fecha_fin)
+                    {{ \App\Support\Formato::fechaHumana($tratamiento->fecha_fin) }}
+                @else
+                    <span class="badge bg-warning text-dark">En curso</span>
+                @endif
+            </dd>
+
+            <dt class="col-sm-4">Observaciones</dt>
+            <dd class="col-sm-8">{{ $tratamiento->observaciones ?: '—' }}</dd>
+        </dl>
     </div>
 </div>
+
 @endsection

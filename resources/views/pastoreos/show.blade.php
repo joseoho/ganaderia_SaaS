@@ -5,7 +5,7 @@
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
     <div>
-        <h2 class="mb-0">Negocio con {{ $pastoreo->tercero }}</h2>
+        <h1 class="page-title h3 mb-0">Negocio con {{ $pastoreo->tercero }}</h1>
         <p class="text-muted mb-0">
             Entregado el {{ \App\Support\Formato::fechaHumana($pastoreo->fecha_inicio) }}
             · {{ \App\Models\Pastoreo::MODALIDADES[$pastoreo->modalidad] ?? $pastoreo->modalidad }}
