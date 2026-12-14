@@ -2,7 +2,7 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<h1 class="mb-4">Dashboard General</h1>
+<x-page-header titulo="Dashboard general" subtitulo="Lo importante de la finca de un vistazo." />
 
 <!-- Tarjetas de resumen -->
 <div class="row mb-4">
