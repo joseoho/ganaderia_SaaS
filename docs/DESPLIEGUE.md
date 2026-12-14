@@ -671,3 +671,23 @@ con galpones de postura o de engorde.
   normales de escribirla: `USD`, `US$`, `Bs`, `bolivares`, `VES`, `COP`, `pesos`.
 - `php artisan montos:recalcular` completa lo que se haya importado antes de esta
   correccion.
+
+### Interfaz base (U1 del plan de UI/UX)
+
+- **Una sola hoja de estilos** (`public/css/app.css`) con los colores de la marca,
+  el menú, el encabezado de página, las tablas y los ajustes de móvil e impresión.
+- **Se quitaron las librerías que no se usaban** (jQuery, jQuery UI y
+  SweetAlert2: ~300 KB y tres peticiones por pantalla). Solo queda Bootstrap 5 y
+  Font Awesome.
+- **Menú agrupado por lo que hace el usuario** (Animales, Producción,
+  Reproducción y sanidad, Dinero, Informes, Administración) y con **estado
+  activo** en la pantalla donde estés. El dinero solo aparece con `dinero.ver`.
+- **Barra superior única**: marca, finca, notificaciones con contador y menú de
+  usuario con la suscripción y cerrar sesión.
+- **Un solo partial de mensajes** (`parciales.mensajes`): errores, éxito, aviso e
+  información. Los avisos permanentes (datos de ejemplo, suscripción) no se
+  cierran solos.
+- **Componentes reutilizables**: `x-page-header`, `x-kpi`, `x-empty`,
+  `x-badge-estado`.
+- **Pantallas de acceso** (login, registro, contraseña) con la misma marca y el
+  mismo estilo que el panel; ya no se ve como otra aplicación.

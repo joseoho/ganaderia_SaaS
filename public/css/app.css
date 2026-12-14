@@ -1,0 +1,289 @@
+/* =========================================================================
+   Estilos base de la aplicación. Bootstrap 5 hace el trabajo; aquí solo van
+   los colores de la marca, el menú, el encabezado de página y los ajustes que
+   se repiten en todas las pantallas.
+   ========================================================================= */
+
+:root {
+    --app-primario: #198754;
+    --app-primario-oscuro: #146c43;
+    --app-tinta: #1f2937;
+    --app-gris: #6b7280;
+    --app-fondo: #f6f8f7;
+    --app-borde: #e5e7eb;
+    --app-radio: 12px;
+    --app-sombra: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .1);
+}
+
+body {
+    background: var(--app-fondo);
+    color: var(--app-tinta);
+}
+
+/* ---------- Barra superior ---------- */
+.app-topbar {
+    background: #111827;
+    color: #fff;
+    z-index: 1030;
+}
+
+.app-topbar .app-marca {
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.app-topbar .app-finca {
+    background: rgba(255, 255, 255, .08);
+    border: 0;
+    color: #d1d5db;
+    font-size: .875rem;
+    border-radius: 8px;
+    padding: .25rem .6rem;
+    max-width: 320px;
+}
+
+.app-topbar .btn-icono {
+    color: #d1d5db;
+    border: 0;
+    background: transparent;
+}
+
+.app-topbar .btn-icono:hover {
+    color: #fff;
+}
+
+/* ---------- Menú lateral ---------- */
+.app-sidebar {
+    background: #fff;
+    border-right: 1px solid var(--app-borde);
+    min-height: calc(100vh - 56px);
+}
+
+.app-sidebar .nav-link {
+    color: #374151;
+    border-radius: 8px;
+    padding: .45rem .75rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .925rem;
+    line-height: 1.2;
+}
+
+.app-sidebar .nav-link i {
+    width: 1.15rem;
+    text-align: center;
+    color: var(--app-gris);
+}
+
+.app-sidebar .nav-link:hover {
+    background: #f3f4f6;
+    color: var(--app-tinta);
+}
+
+.app-sidebar .nav-link.active {
+    background: #e8f5ee;
+    color: var(--app-primario-oscuro);
+    font-weight: 600;
+}
+
+.app-sidebar .nav-link.active i {
+    color: var(--app-primario);
+}
+
+.app-sidebar .nav-seccion {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #9ca3af;
+    margin: 1rem .75rem .35rem;
+    font-weight: 600;
+}
+
+/* ---------- Página ---------- */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: .9rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--app-borde);
+}
+
+.page-header h1,
+.page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--app-tinta);
+}
+
+.page-header .page-subtitulo {
+    color: var(--app-gris);
+    font-size: .9rem;
+    margin: .25rem 0 0;
+}
+
+.page-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+/* ---------- Tarjetas y tablas ---------- */
+.card {
+    border: 1px solid var(--app-borde);
+    border-radius: var(--app-radio);
+    box-shadow: var(--app-sombra);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--app-borde);
+    font-weight: 600;
+}
+
+.kpi-card {
+    border: 1px solid var(--app-borde);
+    border-radius: var(--app-radio);
+    background: #fff;
+    padding: 1rem;
+    height: 100%;
+    text-align: center;
+}
+
+.kpi-card .kpi-etiqueta {
+    color: var(--app-gris);
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.kpi-card .kpi-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: .25rem 0 0;
+}
+
+.table-app thead th {
+    background: #f9fafb;
+    color: #4b5563;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 600;
+    border-bottom: 1px solid var(--app-borde);
+    white-space: nowrap;
+}
+
+.table-app tbody td {
+    vertical-align: middle;
+}
+
+.table-app tbody tr:hover {
+    background: #f9fafb;
+}
+
+.table-app .numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--app-gris);
+}
+
+.empty-state i {
+    font-size: 1.75rem;
+    color: #d1d5db;
+    display: block;
+    margin-bottom: .5rem;
+}
+
+/* ---------- Formularios ---------- */
+.form-label {
+    font-weight: 600;
+    font-size: .875rem;
+    margin-bottom: .25rem;
+}
+
+.form-label .obligatorio {
+    color: #dc3545;
+}
+
+.form-text {
+    font-size: .8rem;
+}
+
+.filtros-barra {
+    background: #fff;
+    border: 1px solid var(--app-borde);
+    border-radius: var(--app-radio);
+    padding: .9rem;
+}
+
+/* ---------- Montos y moneda ---------- */
+.monto-triple strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible {
+    outline: 2px solid var(--app-primario);
+    outline-offset: 2px;
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+    .app-topbar,
+    .app-sidebar,
+    .no-print,
+    .page-acciones {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card {
+        border: 0;
+        box-shadow: none;
+    }
+
+    a[href]::after {
+        content: "";
+    }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 767.98px) {
+    .page-header {
+        padding-bottom: .5rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .kpi-card .kpi-valor {
+        font-size: 1.2rem;
+    }
+
+    .table-app thead th,
+    .table-app tbody td {
+        font-size: .85rem;
+    }
+}
