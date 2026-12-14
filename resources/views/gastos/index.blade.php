@@ -1,99 +1,96 @@
 @extends('layouts.layout')
-@section('title', 'Listado de Gastos')
+@section('title', 'Gastos')
 
 @section('content')
-<!-- 🔍 Barra de búsqueda y filtros -->
-<form method="GET" action="{{ route('gastos.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control" placeholder="Buscar por categoría o descripción..."
-               value="{{ request('search') }}">
-    </div>
 
-    <div class="col-md-3">
-        <input type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
-    </div>
-
-    <div class="col-md-3">
-        <input type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
-    </div>
-
-    <div class="col-md-2 d-grid">
-        <button type="submit" class="btn btn-primary">Filtrar</button>
-    </div>
-    <div class="col-md-2">
-        <a href="{{ route('gastos.index') }}" class="btn btn-secondary">
-        <i class="fas fa-broom"></i> Limpiar</a> 
-    </div> 
-</form>
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2><i class="fas fa-wallet text-primary"></i> Control de Gastos Operativos</h2>
-        <a href="{{ route('gastos.create') }}" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Registrar Gasto
-        </a>
-    </div>
-
-    <div class="card shadow-sm pt-3 px-3">
-        <div class="table-responsive">
-        
-<div class="d-flex justify-content-end mb-2">
-    <a href="{{ route('exportar', ['tipo' => 'gastos']) }}" class="btn btn-sm btn-outline-success">
-        <i class="fas fa-file-excel"></i> Descargar Excel
+<x-page-header titulo="Gastos operativos" subtitulo="El costo de operar la finca: nómina, servicios, mantenimiento.">
+    <a href="{{ route('exportar', ['tipo' => 'gastos']) }}" class="btn btn-outline-success">
+        <i class="fas fa-file-excel me-1"></i> Excel
     </a>
-</div>
+    <a href="{{ route('gastos.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar gasto
+    </a>
+</x-page-header>
 
-<table class="table table-hover align-middle">
-            <thead class="table-light">
+<form method="GET" action="{{ route('gastos.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Buscar</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Categoría o descripción" value="{{ request('search') }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-desde">Desde</label>
+            <input id="f-desde" type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-hasta">Hasta</label>
+            <input id="f-hasta" type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('gastos.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
+    </div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
                 <tr>
                     <th>Fecha</th>
                     <th>Categoría</th>
                     <th>Descripción</th>
-                    <th class="text-end">Monto</th>
-                    <th class="text-center">Acciones</th>
+                    <th class="numero">Monto</th>
+                    <th class="numero">En dólares</th>
+                    <th class="text-end">Acciones</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($gastos as $g)
+            @forelse($gastos as $gasto)
                 <tr>
-                    <td>{{ \Carbon\Carbon::parse($g->fecha)->format('d/m/Y') }}</td>
-                    <td><span class="badge bg-info text-dark">{{ $g->categoria }}</span></td>
-                    <td>{{ $g->descripcion ?? 'Sin descripción' }}</td>
-                    <td class="text-end fw-bold text-danger">@include('parciales.monto', ['usd' => (float) ($g->monto_usd ?? $g->monto), 'fecha' => $g->fecha])</td> 
-                    <td class="text-center">
-                        <a href="{{ route('gastos.show', $g->id) }}" class="btn btn-sm btn-info" title="Ver Detalle">
+                    <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($gasto->fecha) }}</td>
+                    <td><span class="badge bg-light text-dark">{{ $gasto->categoria }}</span></td>
+                    <td class="text-muted">{{ \Illuminate\Support\Str::limit($gasto->descripcion, 60) }}</td>
+                    <td class="numero text-nowrap">
+                        {{ \App\Support\Moneda::simbolo($gasto->moneda ?? 'USD') }}
+                        {{ number_format((float) $gasto->monto, 2, ',', '.') }}
+                        <div class="small text-muted">{{ $gasto->moneda }}</div>
+                    </td>
+                    <td class="numero text-nowrap">
+                        @include('parciales.monto', ['usd' => (float) ($gasto->monto_usd ?? $gasto->monto), 'fecha' => $gasto->fecha])
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('gastos.show', $gasto->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
                             <i class="fas fa-eye"></i>
                         </a>
-                        <a href="{{ route('gastos.edit', $g->id) }}" class="btn btn-sm btn-warning" title="Editar">
-                            <i class="fas fa-edit"></i>
+                        <a href="{{ route('gastos.edit', $gasto->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
                         </a>
-                        <form action="{{ route('gastos.destroy', $g->id) }}" method="POST" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger" title="Eliminar" onclick="return confirm('¿Estás seguro de que deseas eliminar este gasto?');">
+                        <form action="{{ route('gastos.destroy', $gasto->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este gasto?')">
+                            @csrf @method('DELETE')
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>
                     </td>
                 </tr>
-                @empty
+            @empty
                 <tr>
-                    <td colspan="4" class="text-center text-muted">No se han registrado gastos aún.</td>
+                    <td colspan="6">
+                        <x-empty mensaje="No hay gastos con esos filtros." icono="wallet" />
+                    </td>
                 </tr>
-                @endforelse
+            @endforelse
             </tbody>
-            @if($gastos->count() > 0)
-            <tfoot>
-                <tr class="table-dark">
-                    <td colspan="3" class="text-end text-uppercase">Total Gastos:</td>
-                    <td class="text-end">${{ number_format($gastos->sum('monto'), 2) }}</td>
-                </tr>
-            </tfoot>
-            @endif
         </table>
-        </div>
-        <div class="d-flex justify-content-center">
-            {{ $gastos->links() }}
-        </div>
     </div>
 </div>
+
+<div class="mt-3">{{ $gastos->links() }}</div>
+
 @endsection

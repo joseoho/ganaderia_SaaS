@@ -28,7 +28,7 @@ class VentaController extends Controller
             $query->whereDate('fecha', '<=', $request->fecha_hasta);
         }
 
-        $ventas = $query->orderBy('fecha', 'desc')->paginate(10);
+        $ventas = $query->orderBy('fecha', 'desc')->paginate(15)->withQueryString();
 
         return view('ventas.index', compact('ventas'));
     }

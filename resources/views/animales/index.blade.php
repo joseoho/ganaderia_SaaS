@@ -1,106 +1,142 @@
 @extends('layouts.layout')
+@section('title', 'Animales')
 
 @section('content')
-<h1>Animales</h1>
 
-<!-- 🔍 Barra de búsqueda y filtros -->
-<form method="GET" action="{{ route('animales.index') }}" class="row g-3 mb-4">
-    <div class="col-md-3">
-        <input type="text" name="search" class="form-control" placeholder="Buscar por código o raza..."
-               value="{{ request('search') }}">
+<x-page-header titulo="Animales" subtitulo="El hato de la finca, con su lote, categoría y peso actual.">
+    <a href="{{ route('exportar', ['tipo' => 'animales']) }}" class="btn btn-outline-success">
+        <i class="fas fa-file-excel me-1"></i> Excel
+    </a>
+    <a href="{{ route('animales.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar animal
+    </a>
+</x-page-header>
+
+<form method="GET" action="{{ route('animales.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-3">
+            <label class="form-label" for="f-search">Buscar</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Código o raza" value="{{ request('search') }}">
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="f-especie">Especie</label>
+            <select id="f-especie" name="especie" class="form-select">
+                <option value="">Todas</option>
+                @foreach($especies as $valor => $etiqueta)
+                    <option value="{{ $valor }}" @if(request('especie') === $valor) selected @endif>{{ $etiqueta }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="f-lote">Lote</label>
+            <select id="f-lote" name="lote" class="form-select">
+                <option value="">Todos</option>
+                @foreach($lotes as $lote)
+                    <option value="{{ $lote->id }}" @if((string) request('lote') === (string) $lote->id) selected @endif>{{ $lote->nombre }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="f-sexo">Sexo</label>
+            <select id="f-sexo" name="sexo" class="form-select">
+                <option value="">Ambos</option>
+                <option value="H" @if(request('sexo') === 'H') selected @endif>Hembra</option>
+                <option value="M" @if(request('sexo') === 'M') selected @endif>Macho</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="f-estado">Estado</label>
+            <select id="f-estado" name="estado" class="form-select">
+                <option value="">Todos</option>
+                @foreach($estados as $valor => $etiqueta)
+                    <option value="{{ $valor }}" @if(request('estado') === $valor) selected @endif>{{ $etiqueta }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-12 col-md-1 d-grid">
+            <button class="btn btn-primary">Filtrar</button>
+        </div>
     </div>
-    <div class="col-md-2">
-        <select name="especie" class="form-select">
-            <option value="">-- Especie --</option>
-            <option value="bovino" {{ request('categoria')=='bovino' ? 'selected' : '' }}>Bovino</option>
-            <option value="ovino" {{ request('categoria')=='ovino' ? 'selected' : '' }}>Ovino</option>
-            <option value="caprino" {{ request('categoria')=='caprino' ? 'selected' : '' }}>Caprino</option>
-            <option value="bufalino" {{ request('categoria')=='bufalino' ? 'selected' : '' }}>Bufalino</option>
-        </select>
+
+    <div class="row g-2 align-items-end mt-1">
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-desde">Nacidos desde</label>
+            <input id="f-desde" type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-hasta">Nacidos hasta</label>
+            <input id="f-hasta" type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
+        </div>
+        <div class="col-12 col-md-2">
+            <a href="{{ route('animales.index') }}" class="btn btn-outline-secondary w-100">
+                <i class="fas fa-eraser me-1"></i> Limpiar
+            </a>
+        </div>
     </div>
-    <div class="col-md-2">
-        <select name="sexo" class="form-select">
-            <option value="">-- Sexo --</option>
-            <option value="M" {{ request('sexo')=='M' ? 'selected' : '' }}>Macho</option>
-            <option value="H" {{ request('sexo')=='H' ? 'selected' : '' }}>Hembra</option>
-        </select>
-    </div>
-    <div class="col-md-2">
-        <input type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
-    </div>
-    <div class="col-md-2">
-        <input type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
-    </div>
-    <div class="col-md-2">
-        <select name="estado" class="form-select">
-            <option value="">-- Estado --</option>
-            <option value="activo" {{ request('estado')=='activo' ? 'selected' : '' }}>Activo</option>
-            <option value="vendido" {{ request('estado')=='vendido' ? 'selected' : '' }}>Vendido</option>
-            <option value="muerto" {{ request('estado')=='muerto' ? 'selected' : '' }}>Muerto</option>
-        </select>
-    </div>
-    <div class="col-md-2">
-        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
-        
-    </div>
-    <div class="col-md-2">
-        <a href="{{ route('animales.index') }}" class="btn btn-secondary">
-        <i class="fas fa-broom"></i> Limpiar</a> 
-    </div>    
 </form>
 
-<a href="{{ route('animales.create') }}" class="btn btn-success mb-3">Registrar Animal</a>
-
-<div class="table-responsive">
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Código</th>
-            <th>Especie</th>
-            <th>Raza</th>
-            <th>Tipo</th>
-            <th>Sexo</th>
-            <th>Fecha Nacimiento</th>
-            <th>Peso Entrada</th>
-            <th>Estado</th>
-            <th>QR</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse($animales as $animal)
-        <tr>
-            <td>{{ $animal->codigo_interno }}</td>
-            <td>{{ $animal->especie }}</td>
-            <td>{{ $animal->raza }}</td>
-            <td>{{ $animal->tipo }}</td>
-            <td>{{ $animal->sexo }}</td>
-            <td>{{ \App\Support\Formato::fecha($animal->fecha_nacimiento) }}</td>
-            <td>{{ $animal->peso_entrada }}</td>
-            <td>{{ $animal->estado }}</td>
-            <!-- QR DEL ANIMAL -->
-            <td class="text-center">
-                <a href="{{ route('animal.qr.show', $animal->id) }}" target="_blank">
-                    {!! QrCode::size(60)->generate(route('animal.qr.show', $animal->id)) !!}
-                </a>
-            </td>
-
-
-            <td>
-                <a href="{{ route('animales.show', $animal->id) }}" class="btn btn-info btn-sm">Ver</a>
-                <a href="{{ route('animales.edit', $animal->id) }}" class="btn btn-warning btn-sm">Editar</a>
-            </td>
-        </tr>
-        @empty
-        <tr>
-            <td colspan="8" class="text-center">No se encontraron animales</td>
-        </tr>
-        @endforelse
-    </tbody>
-</table>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Categoría</th>
+                    <th>Raza</th>
+                    <th>Sexo</th>
+                    <th>Nacimiento</th>
+                    <th>Lote</th>
+                    <th class="numero">Peso actual</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($animales as $animal)
+                <tr>
+                    <td class="fw-semibold">{{ $animal->codigo_interno }}</td>
+                    <td>
+                        {{ \App\Support\CatalogoAnimal::CATEGORIAS[$animal->categoria] ?? $animal->categoria }}
+                        <div class="small text-muted">{{ \App\Support\CatalogoAnimal::ESPECIES[$animal->especie] ?? $animal->especie }}</div>
+                    </td>
+                    <td>{{ $animal->raza }}</td>
+                    <td>{{ $animal->sexo === 'H' ? 'Hembra' : 'Macho' }}</td>
+                    <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($animal->fecha_nacimiento) }}</td>
+                    <td class="small">{{ $animal->lote?->nombre ?? '—' }}</td>
+                    <td class="numero text-nowrap">
+                        @php($peso = $animal->ultimoPeso())
+                        @if($peso !== null)
+                            {{ number_format($peso, 2, ',', '.') }} kg
+                        @else
+                            <span class="text-muted">—</span>
+                        @endif
+                    </td>
+                    <td><x-badge-estado :estado="$animal->estado" /></td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('animales.show', $animal->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver ficha">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('animales.edit', $animal->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="{{ route('animal.qr.show', $animal->id) }}" target="_blank" rel="noopener"
+                           class="btn btn-sm btn-outline-secondary" title="Ver QR">
+                            <i class="fas fa-qrcode"></i>
+                        </a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="9">
+                        <x-empty mensaje="No hay animales con esos filtros. Usa el boton Registrar animal para crear el primero." icono="cow" />
+                    </td>
+                </tr>
+            @endforelse
+        </table>
+    </div>
 </div>
 
-<!-- 📄 Paginación -->
-{{ $animales->links() }}
+<div class="mt-3">{{ $animales->links() }}</div>
 
 @endsection

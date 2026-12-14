@@ -47,9 +47,14 @@ class AnimalController extends Controller
         }
 
         // Resultados paginados
-        $animales = $query->orderBy('fecha_nacimiento', 'desc')->paginate(10);
+        $animales = $query->orderBy('fecha_nacimiento', 'desc')->paginate(15)->withQueryString();
 
-        return view('animales.index', compact('animales'));
+        return view('animales.index', [
+            'animales' => $animales,
+            'lotes' => \App\Models\Lote::query()->orderBy('nombre')->get(['id', 'nombre']),
+            'especies' => \App\Support\CatalogoAnimal::ESPECIES,
+            'estados' => \App\Support\CatalogoAnimal::ESTADOS,
+        ]);
     }
 
     public function create()

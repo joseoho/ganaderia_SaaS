@@ -1,80 +1,105 @@
 @extends('layouts.layout')
-@section('title', 'Mis Ventas')
+@section('title', 'Ventas')
 
 @section('content')
-<h1 class="mb-4">Mis Ventas</h1>
 
-<!-- 🔍 Barra de búsqueda y filtros -->
-
-<div class="d-flex justify-content-end mb-2">
-    <a href="{{ route('exportar', ['tipo' => 'ventas']) }}" class="btn btn-sm btn-outline-success">
-        <i class="fas fa-file-excel"></i> Descargar Excel
+<x-page-header titulo="Ventas" subtitulo="Lo que se vende: leche, carne, animales. Con cliente, no es un ingreso suelto.">
+    <a href="{{ route('exportar', ['tipo' => 'ventas']) }}" class="btn btn-outline-success">
+        <i class="fas fa-file-excel me-1"></i> Excel
     </a>
-</div>
+    <a href="{{ route('ventas.create') }}" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i> Registrar venta
+    </a>
+</x-page-header>
 
-<form method="GET" action="{{ route('ventas.index') }}" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <input type="text" name="search" class="form-control" placeholder="Buscar por cliente o descripción..."
-               value="{{ request('search') }}">
+<form method="GET" action="{{ route('ventas.index') }}" class="filtros-barra mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="f-search">Buscar</label>
+            <input id="f-search" type="text" name="search" class="form-control"
+                   placeholder="Cliente o descripción" value="{{ request('search') }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-desde">Desde</label>
+            <input id="f-desde" type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="f-hasta">Hasta</label>
+            <input id="f-hasta" type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filtrar</button>
+            <a href="{{ route('ventas.index') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                <i class="fas fa-eraser"></i>
+            </a>
+        </div>
     </div>
-
-    <div class="col-md-3">
-        <input type="date" name="fecha_desde" class="form-control" value="{{ request('fecha_desde') }}">
-    </div>
-
-    <div class="col-md-3">
-        <input type="date" name="fecha_hasta" class="form-control" value="{{ request('fecha_hasta') }}">
-    </div>
-
-    <div class="col-md-2 d-grid">
-        <button type="submit" class="btn btn-primary">Filtrar</button>
-    </div>
-     <div class="col-md-2">
-        <a href="{{ route('ventas.index') }}" class="btn btn-secondary">
-        <i class="fas fa-broom"></i> Limpiar</a> 
-    </div> 
 </form>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('ventas.create') }}" class="btn btn-success">Registrar Venta</a>
-</div>
-
-<!-- 🧾 Cards de ventas -->
-<div class="row">
-    @forelse($ventas as $venta)
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">{{ $venta->cliente }}</h5>
-                    <p class="card-text text-muted">{{ $venta->descripcion }}</p>
-
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item"><strong>Fecha:</strong> {{ \App\Support\Formato::fecha($venta->fecha) }}</li>
-                        <li class="list-group-item"><strong>Monto:</strong> {{ \App\Support\Moneda::simbolo($venta->moneda ?? 'USD') }} {{ number_format((float) $venta->monto_total, 2, ',', '.') }}`n                            <div>@include('parciales.monto', ['usd' => (float) ($venta->monto_usd ?? $venta->monto_total), 'fecha' => $venta->fecha])</div></li>
-                    </ul>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('ventas.show', $venta->id) }}" class="btn btn-info btn-sm">Ver</a>
-                        <a href="{{ route('ventas.edit', $venta->id) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                        <form action="{{ route('ventas.destroy', $venta->id) }}" method="POST">
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-app align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Descripción</th>
+                    <th class="numero">Cantidad</th>
+                    <th class="numero">Monto</th>
+                    <th class="numero">En dólares</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($ventas as $venta)
+                <tr>
+                    <td class="text-nowrap">{{ \App\Support\Formato::fechaHumana($venta->fecha) }}</td>
+                    <td>{{ $venta->cliente }}</td>
+                    <td class="text-muted">{{ \Illuminate\Support\Str::limit($venta->descripcion, 55) }}</td>
+                    <td class="numero text-nowrap">
+                        @if($venta->cantidad !== null)
+                            {{ number_format((float) $venta->cantidad, 2, ',', '.') }}
+                            <span class="small text-muted">{{ $venta->unidad }}</span>
+                        @else
+                            <span class="text-muted">—</span>
+                        @endif
+                    </td>
+                    <td class="numero text-nowrap">
+                        {{ \App\Support\Moneda::simbolo($venta->moneda ?? 'USD') }}
+                        {{ number_format((float) $venta->monto_total, 2, ',', '.') }}
+                        <div class="small text-muted">{{ $venta->moneda }}</div>
+                    </td>
+                    <td class="numero text-nowrap">
+                        @include('parciales.monto', ['usd' => (float) ($venta->monto_usd ?? $venta->monto_total), 'fecha' => $venta->fecha])
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ route('ventas.show', $venta->id) }}" class="btn btn-sm btn-outline-secondary" title="Ver">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('ventas.edit', $venta->id) }}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <form action="{{ route('ventas.destroy', $venta->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar esta venta?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
                         </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @empty
-        <div class="col-12 text-center">
-            <div class="alert alert-secondary">No se encontraron ventas</div>
-        </div>
-    @endforelse
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">
+                        <x-empty mensaje="No hay ventas con esos filtros." icono="cash-register" />
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
-<!-- 📄 Paginación -->
-<div class="mt-4">
-    {{ $ventas->links() }}
-</div>
+<div class="mt-3">{{ $ventas->links() }}</div>
 
 @endsection

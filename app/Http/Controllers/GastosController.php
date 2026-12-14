@@ -26,7 +26,7 @@ class GastosController extends Controller
             $query->whereDate('fecha', '<=', $request->fecha_hasta);
         }
 
-        $gastos = $query->orderBy('fecha', 'desc')->paginate(10);
+        $gastos = $query->orderBy('fecha', 'desc')->paginate(15)->withQueryString();
 
         return view('gastos.index', compact('gastos'));
 

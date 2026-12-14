@@ -24,7 +24,7 @@ class CompraController extends Controller
             $query->whereDate('fecha', '<=', $request->fecha_hasta);
         }
 
-        $compras = $query->orderBy('fecha', 'desc')->paginate(10);
+        $compras = $query->orderBy('fecha', 'desc')->paginate(15)->withQueryString();
 
         return view('compras.index', compact('compras'));
     }

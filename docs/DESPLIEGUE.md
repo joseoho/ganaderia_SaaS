@@ -691,3 +691,15 @@ con galpones de postura o de engorde.
   `x-badge-estado`.
 - **Pantallas de acceso** (login, registro, contraseña) con la misma marca y el
   mismo estilo que el panel; ya no se ve como otra aplicación.
+
+### Listados unificados (U2 del plan de UI/UX)
+
+- **Animales, compras, ventas y gastos** usan el mismo patrón: encabezado de
+  página con acciones (Excel y registrar), **barra de filtros** en tarjeta,
+  **tabla responsive** con estilo comun, **estado vacio** con mensaje y
+  paginacion que conserva los filtros.
+- Fechas legibles en todas las listas (`05/12/2026`) y montos con su moneda,
+  ademas del equivalente en dolares.
+- La lista de animales muestra **categoria, lote y peso del ultimo pesaje**
+  (antes mostraba una columna «Tipo» que ya no existe y el peso de entrada).
+- Filtro por **lote** agregado a animales.
