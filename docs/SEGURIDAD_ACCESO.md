@@ -159,7 +159,7 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
 
 ## Decisiones abiertas (revisar antes de comercializar)
 
-1. **El QR público de edición** (`animal/qr/{id}/editar-todo`) permite editar los
+1. **QR de edicion** (`animal/qr/{id}/editar-todo`): revisado en codigo, las rutas de QR estan dentro del grupo con sesion, tenant y suscripcion (no son publicas); el animal se busca con el filtro de ganaderia. Queda solo decidir si conviene firmar el enlace para abrirlo desde el potrero sin sesion.
    datos de un animal desde un enlace sin sesión. Hoy queda fuera de esta matriz
    por ser una ruta pública; hay que decidir si se firma el enlace, se limita en
    el tiempo o se exige sesión.
@@ -169,3 +169,12 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
 3. **Contraseñas y sesiones:** falta decidir si se exige una contraseña mínima
    más fuerte (hoy 8 caracteres) y si se cierran las sesiones al cambiar la
    contraseña.
+
+## Limite de intentos de inicio de sesion (verificado)
+
+- El login usa el trait `AuthenticatesUsers` de Laravel UI, que incluye
+  `ThrottlesLogins`: **5 intentos fallidos por minuto por correo + IP** y
+  bloqueo temporal; un ingreso correcto limpia el contador.
+- Ahora el limite esta declarado en `LoginController` (`$maxAttempts = 5`,
+  `$decayMinutes = 1`) y el bloqueo responde en espanol; la prueba
+  `LoginThrottleTest` fija el comportamiento.

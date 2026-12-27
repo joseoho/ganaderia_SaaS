@@ -829,3 +829,16 @@ con galpones de postura o de engorde.
 El encabezado del informe llevaba una etiqueta `<i>` dentro del prop `titulo`, que
 Blade escapa: se veia el texto `<i class="fas fa-chart-pie text-warning"></i>` en
 la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
+
+### Limite de intentos en el inicio de sesion
+
+- El login ya usaba el trait `AuthenticatesUsers` de Laravel UI, que trae
+  `ThrottlesLogins`: **5 intentos fallidos por minuto por correo + IP**, con
+  bloqueo temporal y reinicio al entrar bien. Se verifico con pruebas y en vivo.
+- Ahora los valores estan declarados en `LoginController` (`$maxAttempts = 5`,
+  `$decayMinutes = 1`) para que la politica sea visible, y el bloqueo responde
+  en espanol (antes salia el mensaje en ingles de Laravel).
+- `LoginThrottleTest` fija el comportamiento: bloqueo al sexto intento, liberacion
+  al pasar el minuto, reinicio tras un ingreso correcto y aislamiento por correo.
+- Se corrigio la nota de `SEGURIDAD_ACCESO.md`: el QR de edicion no es publico,
+  las rutas estan dentro del grupo con sesion, tenant y suscripcion.
