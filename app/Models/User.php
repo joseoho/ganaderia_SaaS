@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Permiso;
 use App\Enums\Rol;
+use App\Models\Concerns\Auditable;
 use App\Support\MatrizDePermisos;
 use Illuminate\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail as ContratoDeCorreoVerificado;
@@ -37,6 +38,7 @@ use Illuminate\Notifications\Notifiable;
  */
 class User extends Authenticatable implements ContratoDeCorreoVerificado
 {
+    use Auditable;
     use HasFactory, MustVerifyEmail, Notifiable;
 
     /** Rol del dueño de la ganaderia: puede con todo dentro de su ganaderia. */

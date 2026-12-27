@@ -27,6 +27,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'modulo' => \App\Http\Middleware\ModuloActivo::class,
             // Cuenta desactivada: se cierra la sesion que tuviera abierta.
             'usuario-activo' => \App\Http\Middleware\AsegurarUsuarioActivo::class,
+            // Cambio de contrasena: una sesion con el hash viejo se cierra en
+            // la siguiente peticion (AuthenticateSession de Laravel).
+            'auth.session' => \Illuminate\Session\Middleware\AuthenticateSession::class,
         ]);
 
         // Detras de un proxy inverso (balanceador, Cloudflare, nginx delante)

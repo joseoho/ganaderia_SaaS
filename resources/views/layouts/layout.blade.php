@@ -265,6 +265,13 @@
                             </a>
                         </li>
                     @endcan
+                    @can('auditoria.ver')
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('auditoria.*') ? 'active' : '' }}" href="{{ route('auditoria.index') }}">
+                                <i class="fas fa-clock-rotate-left"></i> Auditoría
+                            </a>
+                        </li>
+                    @endcan
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('suscripcion.*') ? 'active' : '' }}" href="{{ route('suscripcion.index') }}">
                             <i class="fas fa-credit-card"></i> Suscripción

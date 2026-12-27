@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Auditoria;
 use App\Models\Compra;
 use App\Models\EntregaLeche;
 use App\Models\Gastos;
@@ -112,11 +113,12 @@ class RecalcularMontos
             return false;
         }
 
-        $registro->update([
+        // Recalculo automatico: no se registra en la bitacora.
+        Auditoria::sinRegistrar(fn () => $registro->update([
             'moneda' => $campos['moneda'],
             'tasa' => $campos['tasa'],
             'monto_usd' => $campos['monto_usd'],
-        ]);
+        ]));
 
         return true;
     }

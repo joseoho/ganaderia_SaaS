@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Enums\Permiso;
+use App\Listeners\CerrarSesionesAlCambiarContrasena;
 use App\Models\User;
 use App\Support\TenantContext;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\Compra::observe(\App\Observers\CompraObserver::class);
         \App\Models\Venta::observe(\App\Observers\VentaObserver::class);
         \App\Models\Gastos::observe(\App\Observers\GastoObserver::class);
+
+        // Recuperar la contrasena por correo cierra las sesiones abiertas de esa persona.
+        Event::listen(PasswordReset::class, CerrarSesionesAlCambiarContrasena::class);
         // Cada permiso de la matriz es una puerta de Laravel, para poder
         // escribir `can:dinero.ver` en las rutas y `@can('dinero.ver')` en las
         // vistas sin repetir condiciones por toda la aplicacion.

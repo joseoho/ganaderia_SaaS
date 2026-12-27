@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TasaCambio extends Model
 {
+    use Auditable;
+
     /** @var array<string, string> */
     public const FUENTES = [
         'bcv' => 'BCV',

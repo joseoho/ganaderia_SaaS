@@ -119,6 +119,10 @@ class UsuariosTest extends TestCase
         $creado = User::query()->where('email', 'peon.pendiente@ganaderia.test')->firstOrFail();
 
         $this->assertFalse($creado->hasVerifiedEmail());
+        // Cambio de usuario dentro de la misma sesion de prueba: se limpia la
+        // huella de contrasena del administrador para que auth.session no
+        // confunda al usuario nuevo.
+        $this->flushSession();
         $this->actingAs($creado)->get('/dashboard')->assertRedirect(route('verification.notice'));
     }
 

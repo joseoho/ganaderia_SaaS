@@ -851,3 +851,22 @@ la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
 - Al desactivar desde el panel de usuarios se rota el token de "recordarme" y se
   borran las sesiones de esa persona en la base (cuando `SESSION_DRIVER=database`).
 - Prueba `SesionesAlDesactivarTest` (5 casos).
+
+### Cambio de contrasena cierra las sesiones
+
+- `SesionesDeUsuario::cerrar()` (borra filas de `sessions` con driver database,
+  rota el token de recordarme) se llama al cambiar la contrasena desde Usuarios y
+  al recuperarla por correo (evento `PasswordReset`).
+- Middleware `auth.session` (AuthenticateSession) en las rutas protegidas: una
+  sesion con el hash viejo se cierra en la siguiente peticion.
+- Prueba `SesionesAlCambiarContrasenaTest`.
+
+### Auditoria de cambios
+
+- Tabla `auditorias` (migracion `2026_12_27_100000_create_auditorias_table`),
+  modelo `Auditoria`, trait `Auditable` aplicado a 33 modelos de negocio
+  (crear, actualizar y eliminar con antes/despues).
+- Permiso `auditoria.ver` y pantalla `/auditoria` con filtros; cada finca ve
+  solo su historial. Los recalculados automaticos se silencian con
+  `Auditoria::sinRegistrar()`.
+- Prueba `AuditoriaTest`.

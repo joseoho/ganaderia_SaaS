@@ -31,6 +31,9 @@ enum Permiso: string
     /** Ver los informes de produccion, potreros y animales. */
     case ReportesVer = 'reportes.ver';
 
+    /** Ver la bitacora de cambios: quien creo, cambio o borro cada registro. */
+    case AuditoriaVer = 'auditoria.ver';
+
     // --- Plataforma (el operador que cobra), fuera de las ganaderias ---
 
     /** Ver los comprobantes de pago de todas las fincas. */
@@ -62,6 +65,7 @@ enum Permiso: string
             self::DatosImportar => 'Importar archivos',
             self::UsuariosGestionar => 'Gestionar usuarios',
             self::ReportesVer => 'Ver reportes',
+            self::AuditoriaVer => 'Ver auditoría de cambios',
             self::PlataformaVerPagos => 'Ver pagos de las fincas',
             self::PlataformaGestionarPagos => 'Aprobar o rechazar pagos',
             self::PlataformaEditarPlanes => 'Editar planes y precios',

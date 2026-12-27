@@ -4,6 +4,7 @@ use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
 use App\Http\Controllers\ArrimeLecheController;
+use App\Http\Controllers\AuditoriaController;
 use App\Http\Controllers\AvesController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ConfiguracionController;
@@ -75,7 +76,7 @@ Route::post('register', [App\Http\Controllers\Auth\RegisterController::class, 'r
 // `verified` en /home es lo que cierra el circulo: recien registrado, el usuario
 // cae en /home y desde ahi se le manda a verificar el correo.
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
-    ->middleware(['auth', 'usuario-activo', 'verified', 'tenant'])
+    ->middleware(['auth', 'usuario-activo', 'auth.session', 'verified', 'tenant'])
     ->name('home');
 
 // =============================
@@ -83,7 +84,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 // =============================
 // `solo-admin` limita los borrados (verbo DELETE) al administrador de la
 // ganaderia; el resto del panel queda abierto al operario.
-Route::middleware(['auth', 'usuario-activo', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->group(function () {
+Route::middleware(['auth', 'usuario-activo', 'auth.session', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->group(function () {
 
     Route::resource('notificaciones', NotificacionController::class)
         ->parameters(['notificaciones' => 'notificacion']);
@@ -142,6 +143,11 @@ Route::middleware(['auth', 'usuario-activo', 'verified', 'tenant', 'suscripcion'
         Route::resource('usuarios', UsuarioController::class)->except(['show', 'destroy']);
         Route::patch('usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado'])
             ->name('usuarios.estado');
+    });
+
+    // Bitacora de cambios: solo el administrador de la finca.
+    Route::middleware('can:auditoria.ver')->group(function () {
+        Route::get('auditoria', [AuditoriaController::class, 'index'])->name('auditoria.index');
     });
 
     // Genealogia: modulo opcional. Si la finca lo apaga, responde 404.
@@ -386,7 +392,7 @@ Route::middleware(['auth', 'usuario-activo', 'verified', 'tenant', 'suscripcion'
 // =============================
 // Fuera del grupo de la finca a proposito: el operador no tiene ganaderia, asi
 // que no pasa por `tenant` ni por la comprobacion de suscripcion.
-Route::middleware(['auth', 'usuario-activo', 'verified', 'can:plataforma.ver_pagos'])
+Route::middleware(['auth', 'usuario-activo', 'auth.session', 'verified', 'can:plataforma.ver_pagos'])
     ->prefix('plataforma')
     ->name('plataforma.')
     ->group(function () {

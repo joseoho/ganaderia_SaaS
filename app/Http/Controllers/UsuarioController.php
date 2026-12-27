@@ -7,12 +7,11 @@ use App\Http\Requests\StoreUsuarioRequest;
 use App\Http\Requests\UpdateUsuarioRequest;
 use App\Models\User;
 use App\Support\LimitesDePlan;
+use App\Support\SesionesDeUsuario;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -154,11 +153,20 @@ class UsuarioController extends Controller
             $usuario->email_verified_at = null;
         }
 
-        if (! empty($datos['password'])) {
+        $cambioContrasena = ! empty($datos['password']);
+
+        if ($cambioContrasena) {
             $usuario->password = $datos['password'];
         }
 
         $usuario->save();
+
+        if ($cambioContrasena) {
+            // Cambiar la contrasena cierra lo que tuviera abierto (en cualquier
+            // dispositivo), igual que al desactivar: debe volver a entrar con
+            // la nueva.
+            SesionesDeUsuario::cerrar($usuario);
+        }
 
         return redirect()
             ->route('usuarios.index')
@@ -186,17 +194,15 @@ class UsuarioController extends Controller
         }
 
         $usuario->activo = ! $usuario->estaActivo();
+        $usuario->save();
 
         if (! $usuario->activo) {
             // Cortar lo que tenga abierto: se rota el token de "recordarme" y
             // se borran las sesiones guardadas en la base (si es el driver).
             // Si usa otro driver, el middleware usuario-activo cierra su
             // sesion en la siguiente peticion.
-            $usuario->setRememberToken(Str::random(60));
-            $this->cerrarSesionesDe($usuario);
+            SesionesDeUsuario::cerrar($usuario);
         }
-
-        $usuario->save();
 
         return back()->with(
             'success',
@@ -204,19 +210,5 @@ class UsuarioController extends Controller
                 ? 'Cuenta activada: '.$usuario->email.'.'
                 : 'Cuenta desactivada: '.$usuario->email.'. Ya no puede entrar.'
         );
-    }
-
-    /**
-     * Borra las sesiones guardadas en la base de datos de una persona.
-     */
-    private function cerrarSesionesDe(User $usuario): void
-    {
-        if (config('session.driver') !== 'database') {
-            return;
-        }
-
-        DB::table((string) config('session.table', 'sessions'))
-            ->where('user_id', $usuario->getKey())
-            ->delete();
     }
 }

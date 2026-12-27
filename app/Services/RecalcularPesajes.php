@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Animal;
+use App\Models\Auditoria;
 use App\Models\ProduccionCarne;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -28,39 +29,43 @@ class RecalcularPesajes
      */
     public function delAnimal(Animal $animal): int
     {
-        /** @var Collection<int, ProduccionCarne> $pesajes */
-        $pesajes = ProduccionCarne::query()
-            ->where('animal_id', $animal->id)
-            ->orderBy('fecha')
-            ->orderBy('id')
-            ->get();
+        // Los campos derivados (peso anterior y ganancia) no son decisiones de
+        // nadie: no se registran en la bitacora.
+        return Auditoria::sinRegistrar(function () use ($animal): int {
+            /** @var Collection<int, ProduccionCarne> $pesajes */
+            $pesajes = ProduccionCarne::query()
+                ->where('animal_id', $animal->id)
+                ->orderBy('fecha')
+                ->orderBy('id')
+                ->get();
 
-        $actualizados = 0;
-        $anterior = null;
+            $actualizados = 0;
+            $anterior = null;
 
-        foreach ($pesajes as $pesaje) {
-            $pesoAnterior = $anterior?->peso !== null ? (float) $anterior->peso : null;
-            $ganancia = null;
+            foreach ($pesajes as $pesaje) {
+                $pesoAnterior = $anterior?->peso !== null ? (float) $anterior->peso : null;
+                $ganancia = null;
 
-            if ($anterior !== null && $pesoAnterior !== null) {
-                $dias = max(1, Carbon::parse($anterior->fecha)->diffInDays(Carbon::parse($pesaje->fecha)));
-                $ganancia = round(((float) $pesaje->peso - $pesoAnterior) / $dias, 3);
+                if ($anterior !== null && $pesoAnterior !== null) {
+                    $dias = max(1, Carbon::parse($anterior->fecha)->diffInDays(Carbon::parse($pesaje->fecha)));
+                    $ganancia = round(((float) $pesaje->peso - $pesoAnterior) / $dias, 3);
+                }
+
+                $cambia = (float) $pesaje->peso_anterior !== (float) $pesoAnterior
+                    || (float) $pesaje->ganancia_diaria !== (float) $ganancia;
+
+                if ($cambia) {
+                    $pesaje->peso_anterior = $pesoAnterior;
+                    $pesaje->ganancia_diaria = $ganancia;
+                    $pesaje->save();
+                    $actualizados++;
+                }
+
+                $anterior = $pesaje;
             }
 
-            $cambia = (float) $pesaje->peso_anterior !== (float) $pesoAnterior
-                || (float) $pesaje->ganancia_diaria !== (float) $ganancia;
-
-            if ($cambia) {
-                $pesaje->peso_anterior = $pesoAnterior;
-                $pesaje->ganancia_diaria = $ganancia;
-                $pesaje->save();
-                $actualizados++;
-            }
-
-            $anterior = $pesaje;
-        }
-
-        return $actualizados;
+            return $actualizados;
+        });
     }
 
     /**

@@ -84,6 +84,9 @@ class DatosDeEjemploTest extends TestCase
         $this->seed();
         $normal = User::query()->where('email', 'admin@ganaderia.test')->firstOrFail();
 
+        // Se vacia la sesion antes de cambiar de usuario: la huella de contrasena
+        // guardada por el middleware auth.session es de la persona anterior.
+        $this->flushSession();
         $this->actingAs($normal)
             ->get('/dashboard')
             ->assertOk()

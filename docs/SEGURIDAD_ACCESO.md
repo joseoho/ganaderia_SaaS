@@ -44,7 +44,6 @@ verdad; un permiso que nadie comprueba da falsa sensación de control):
 |---|:---:|:---:|---|
 | `animales.editar_historico` | ✅ | ❌ | Corregir datos de un animal ya cerrado |
 | `inventario.ajustar` | ✅ | ❌ | Ajustes de inventario (no el consumo del día) |
-| `auditoria.ver` | ✅ | ❌ | Bitácora de acciones críticas |
 
 ## Las cuatro capas
 
@@ -168,7 +167,7 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
    `dinero.registrar` (la matriz ya está preparada para eso).
 3. **Contraseñas y sesiones:** falta decidir si se exige una contraseña mínima
    más fuerte (hoy 8 caracteres) y si se cierran las sesiones al cambiar la
-   contraseña. (Al **desactivar** una cuenta ya se cierran sus sesiones; ver el
+   contraseña. (Al **desactivar** una cuenta y al **cambiar la contrasena** ya se cierran sus sesiones; ver el
    final de este documento.)
 
 ## Limite de intentos de inicio de sesion (verificado)
@@ -191,3 +190,26 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
 - Prueba `SesionesAlDesactivarTest`.
 - Sigue abierto: cerrar las sesiones al **cambiar la contraseña** (no al
   desactivar).
+
+## Cambio de contraseña cierra las sesiones (hecho)
+
+- Cambiar la contrasena desde Usuarios o recuperarla por correo cierra las
+  sesiones abiertas de esa persona: se borran sus filas de `sessions` (si el
+  driver es la base) y se rota el token de "recordarme".
+- El middleware `auth.session` (AuthenticateSession de Laravel) cierra en la
+  siguiente peticion cualquier sesion con el hash viejo, sirva el driver que
+  sirva.
+- Prueba `SesionesAlCambiarContrasenaTest`.
+
+## Auditoría de cambios (hecho)
+
+- Tabla `auditorias`: quien (usuario e IP), cuando, que registro (modelo + id),
+  descripcion y cambios antes/despues. La llena el trait `Auditable`, que llevan
+  33 modelos de negocio.
+- La contrasena y el token de "recordarme" nunca se guardan: se anota
+  `[oculta]` / `[cambiada]`.
+- Los recalculos automaticos (pesajes y montos) no generan filas.
+- Pantalla `Auditoría` (`/auditoria`) solo para el administrador (permiso
+  `auditoria.ver`), con filtros por accion, modulo, usuario y fechas. Cada finca
+  ve unicamente su propio historial.
+- Prueba `AuditoriaTest`.
