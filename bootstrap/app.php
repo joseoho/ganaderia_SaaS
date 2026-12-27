@@ -25,6 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'suscripcion' => \App\Http\Middleware\SuscripcionActiva::class,
             // Modulos opcionales apagados por la finca (genealogia, aves...).
             'modulo' => \App\Http\Middleware\ModuloActivo::class,
+            // Cuenta desactivada: se cierra la sesion que tuviera abierta.
+            'usuario-activo' => \App\Http\Middleware\AsegurarUsuarioActivo::class,
         ]);
 
         // Detras de un proxy inverso (balanceador, Cloudflare, nginx delante)

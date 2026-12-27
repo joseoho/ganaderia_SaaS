@@ -35,6 +35,10 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            // La base lo deja en 1 por defecto; se declara aqui para que el
+            // modelo en memoria tambien lo sepa (el middleware usuario-activo
+            // lee esta bandera en cada peticion).
+            'activo' => true,
         ];
     }
 

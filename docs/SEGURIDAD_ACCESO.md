@@ -168,7 +168,8 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
    `dinero.registrar` (la matriz ya está preparada para eso).
 3. **Contraseñas y sesiones:** falta decidir si se exige una contraseña mínima
    más fuerte (hoy 8 caracteres) y si se cierran las sesiones al cambiar la
-   contraseña.
+   contraseña. (Al **desactivar** una cuenta ya se cierran sus sesiones; ver el
+   final de este documento.)
 
 ## Limite de intentos de inicio de sesion (verificado)
 
@@ -178,3 +179,15 @@ Pendiente de infraestructura, no de código: en producción hay que configurar
 - Ahora el limite esta declarado en `LoginController` (`$maxAttempts = 5`,
   `$decayMinutes = 1`) y el bloqueo responde en espanol; la prueba
   `LoginThrottleTest` fija el comportamiento.
+
+## Sesiones al desactivar una cuenta (hecho)
+
+- Middleware `usuario-activo` (`AsegurarUsuarioActivo`) en las rutas protegidas,
+  justo despues de `auth`: si la cuenta quedo inactiva, la siguiente peticion
+  hace logout, invalida la sesion y manda al login con el aviso
+  «Esta cuenta fue desactivada».
+- Al desactivar desde Usuarios tambien se rota el token de "recordarme" y, si
+  `SESSION_DRIVER=database`, se borran sus filas de `sessions`.
+- Prueba `SesionesAlDesactivarTest`.
+- Sigue abierto: cerrar las sesiones al **cambiar la contraseña** (no al
+  desactivar).

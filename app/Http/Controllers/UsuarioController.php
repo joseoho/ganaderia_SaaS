@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -184,6 +186,16 @@ class UsuarioController extends Controller
         }
 
         $usuario->activo = ! $usuario->estaActivo();
+
+        if (! $usuario->activo) {
+            // Cortar lo que tenga abierto: se rota el token de "recordarme" y
+            // se borran las sesiones guardadas en la base (si es el driver).
+            // Si usa otro driver, el middleware usuario-activo cierra su
+            // sesion en la siguiente peticion.
+            $usuario->setRememberToken(Str::random(60));
+            $this->cerrarSesionesDe($usuario);
+        }
+
         $usuario->save();
 
         return back()->with(
@@ -192,5 +204,19 @@ class UsuarioController extends Controller
                 ? 'Cuenta activada: '.$usuario->email.'.'
                 : 'Cuenta desactivada: '.$usuario->email.'. Ya no puede entrar.'
         );
+    }
+
+    /**
+     * Borra las sesiones guardadas en la base de datos de una persona.
+     */
+    private function cerrarSesionesDe(User $usuario): void
+    {
+        if (config('session.driver') !== 'database') {
+            return;
+        }
+
+        DB::table((string) config('session.table', 'sessions'))
+            ->where('user_id', $usuario->getKey())
+            ->delete();
     }
 }

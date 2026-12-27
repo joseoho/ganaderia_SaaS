@@ -75,7 +75,7 @@ Route::post('register', [App\Http\Controllers\Auth\RegisterController::class, 'r
 // `verified` en /home es lo que cierra el circulo: recien registrado, el usuario
 // cae en /home y desde ahi se le manda a verificar el correo.
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
-    ->middleware(['auth', 'verified', 'tenant'])
+    ->middleware(['auth', 'usuario-activo', 'verified', 'tenant'])
     ->name('home');
 
 // =============================
@@ -83,7 +83,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 // =============================
 // `solo-admin` limita los borrados (verbo DELETE) al administrador de la
 // ganaderia; el resto del panel queda abierto al operario.
-Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->group(function () {
+Route::middleware(['auth', 'usuario-activo', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->group(function () {
 
     Route::resource('notificaciones', NotificacionController::class)
         ->parameters(['notificaciones' => 'notificacion']);
@@ -386,7 +386,7 @@ Route::middleware(['auth', 'verified', 'tenant', 'suscripcion', 'solo-admin'])->
 // =============================
 // Fuera del grupo de la finca a proposito: el operador no tiene ganaderia, asi
 // que no pasa por `tenant` ni por la comprobacion de suscripcion.
-Route::middleware(['auth', 'verified', 'can:plataforma.ver_pagos'])
+Route::middleware(['auth', 'usuario-activo', 'verified', 'can:plataforma.ver_pagos'])
     ->prefix('plataforma')
     ->name('plataforma.')
     ->group(function () {

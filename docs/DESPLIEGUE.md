@@ -842,3 +842,12 @@ la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
   al pasar el minuto, reinicio tras un ingreso correcto y aislamiento por correo.
 - Se corrigio la nota de `SEGURIDAD_ACCESO.md`: el QR de edicion no es publico,
   las rutas estan dentro del grupo con sesion, tenant y suscripcion.
+
+### Sesiones cerradas al desactivar un usuario
+
+- Nuevo middleware `AsegurarUsuarioActivo` (alias `usuario-activo`), aplicado en
+  las rutas protegidas justo despues de `auth`: si la cuenta esta inactiva, se
+  hace logout, se invalida la sesion y se redirige al login con un aviso.
+- Al desactivar desde el panel de usuarios se rota el token de "recordarme" y se
+  borran las sesiones de esa persona en la base (cuando `SESSION_DRIVER=database`).
+- Prueba `SesionesAlDesactivarTest` (5 casos).
