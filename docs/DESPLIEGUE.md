@@ -912,3 +912,24 @@ la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
   (`eeset Password` -> `Reset Password` y su enlace).
 - Verificado en vivo: login vacio muestra «El campo correo electronico es
   obligatorio.».
+
+### Copias de seguridad (pasos 1 a 4)
+
+- Nuevo `php artisan respaldo:crear`: volcado con `mysqldump --single-transaction`
+  (sin contraseña en la linea de comandos, via archivo temporal de credenciales),
+  excluye tablas efimeras (`sessions`, `cache`, `jobs`...), comprime en gzip y
+  empaqueta un .zip con `db.sql.gz`, `env.txt`, `storage/app` y `manifiesto.json`
+  (fecha, commit, tablas, filas clave y SHA-256). Verifica el volcado y el zip
+  antes de darlo por bueno.
+- Guarda en `storage/app/respaldos/` (fuera de public y en .gitignore), con
+  retencion automatica 7 diarias / 4 semanales / 6 mensuales.
+- `php artisan respaldo:estado`: falla si no hay respaldo o si el ultimo tiene
+  mas de 26 horas (configurable).
+- `php artisan respaldo:probar`: ensaya la restauracion en una base temporal
+  `_restauracion`, verifica tablas y filas clave, y la borra al terminar.
+- Horario: `respaldo:crear` 02:00 y `respaldo:estado` 02:30 en `routes/console.php`.
+- Documentado en `docs/COPIA_DE_SEGURIDAD.md` (que se respalda, configuracion,
+  restauracion total, seguridad, problemas comunes y pruebas).
+- Pruebas: `RespaldoTest` (6 casos). Probado en desarrollo: respaldo de 1,14 MB
+  con 38 tablas; restauracion verificada (users 6, animales 17, migrations 39) y
+  base temporal borrada.

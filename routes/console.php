@@ -16,3 +16,7 @@ Schedule::command('avisos:reproduccion')->dailyAt('07:30');
 
 // Resumen del dia por correo a los administradores (19:00).
 Schedule::command('resumen:diario')->dailyAt('19:00');
+
+// Respaldo diario de la base de datos (02:00) y control de que exista (02:30).
+Schedule::command('respaldo:crear')->dailyAt('02:00');
+Schedule::command('respaldo:estado')->dailyAt('02:30');

@@ -24,3 +24,6 @@ Homestead.yaml
 Thumbs.db
 
 .env.testing
+
+# Respaldos (tambien cubiertos por storage/app/.gitignore; se deja explicito)
+/storage/app/respaldos
