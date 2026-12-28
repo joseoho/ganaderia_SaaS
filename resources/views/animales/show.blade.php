@@ -68,7 +68,7 @@
                                 <th>QR:</th>
                                 <td>
                                     <a href="{{ route('animal.qr.show', $animal->id) }}" target="_blank">
-                                        {!! QrCode::size(100)->generate(route('animal.qr.show', $animal->id)) !!}
+                                        {!! \App\Support\Qr::svg(route('animal.qr.show', $animal->id), 100) !!}
                                     </a>
                                 </td>
                             </tr>

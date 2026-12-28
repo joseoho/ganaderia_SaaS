@@ -35,7 +35,7 @@
             <p class="small">{{ $animal->raza }} — {{ $animal->sexo }}</p>
 
             <div>
-                {!! QrCode::size(150)->generate(route('animal.qr.show', $animal->id)) !!}
+                {!! \App\Support\Qr::svg(route('animal.qr.show', $animal->id), 150) !!}
             </div>
 
             <p class="small mt-2">ID: {{ $animal->id }}</p>

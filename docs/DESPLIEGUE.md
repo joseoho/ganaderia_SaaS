@@ -890,3 +890,25 @@ la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
   como abandonado por su autor; sigue funcionando. Si se quiere reemplazar, el
   sustituto natural es `bacon/bacon-qr-code` (ya instalado como su dependencia)
   o `defectivecode/qrcode`.
+
+### Paquete de QR reemplazado (antes de produccion)
+
+- Se retiro `simplesoftwareio/simple-qrcode` (abandonado por su autor) y se
+  declara `bacon/bacon-qr-code` ^2.0 (2.0.8) como dependencia directa.
+- Nuevo `App\Support\Qr::svg($contenido, $tamano)`: envuelve directo a
+  bacon/bacon-qr-code y genera el SVG del codigo. Se usa en `animales/qr`,
+  `animales/show` y `etiquetas/generar`.
+- `composer audit`: sin avisos. 604 pruebas verdes; `/animales/1/qr` responde
+  200 con SVG de 250x250.
+
+### Validaciones en espanol
+
+- Carpeta `lang/es`: `validation.php` (todas las reglas, con nombres legibles
+  de los campos), `auth.php`, `passwords.php`, `pagination.php`; `lang/es.json`
+  para los textos de las vistas de acceso.
+- `APP_LOCALE=es` en `.env` y `.env.example`; `config/app.php` usa `es` por
+  defecto (el respaldo sigue en `en`).
+- Se corrigieron dos claves corruptas en `auth/passwords/email.blade.php`
+  (`eeset Password` -> `Reset Password` y su enlace).
+- Verificado en vivo: login vacio muestra «El campo correo electronico es
+  obligatorio.».

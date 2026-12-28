@@ -9,7 +9,7 @@
     <h4>Escanea para ver la ficha completa</h4>
 
     <div class="my-4">
-        {!! QrCode::size(250)->generate($url) !!}
+        {!! \App\Support\Qr::svg($url, 250) !!}
     </div>
 
     <p class="text-muted">{{ $url }}</p>
