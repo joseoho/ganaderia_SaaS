@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Animal;
+use App\Models\Compra;
 use App\Models\Inquilino;
 use App\Models\Potrero;
+use App\Models\ProduccionLeche;
 use App\Models\User;
 use App\Support\DatosDeEjemplo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -107,8 +109,8 @@ class DatosDeEjemploTest extends TestCase
 
         $this->assertSame(0, Animal::where('inquilino_id', $inquilino->id)->count(), 'Quedaron animales.');
         $this->assertSame(0, Potrero::where('inquilino_id', $inquilino->id)->count(), 'Quedaron potreros.');
-        $this->assertSame(0, \App\Models\ProduccionLeche::where('inquilino_id', $inquilino->id)->count());
-        $this->assertSame(0, \App\Models\Compra::where('inquilino_id', $inquilino->id)->count());
+        $this->assertSame(0, ProduccionLeche::where('inquilino_id', $inquilino->id)->count());
+        $this->assertSame(0, Compra::where('inquilino_id', $inquilino->id)->count());
 
         $this->assertFalse($inquilino->fresh()->esDemo(), 'Tras vaciar deja de ser demo.');
 

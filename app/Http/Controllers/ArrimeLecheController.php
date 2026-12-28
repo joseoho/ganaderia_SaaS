@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\EntregaLeche;
 use App\Models\ProduccionTanque;
 use App\Models\Venta;
+use App\Services\ResumenMonetario;
+use App\Support\Moneda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,7 +43,7 @@ class ArrimeLecheController extends Controller
             ->selectRaw('COALESCE(SUM(litros - litros_autoconsumo), 0) as total')
             ->value('total');
 
-        $resumen = app(\App\Services\ResumenMonetario::class);
+        $resumen = app(ResumenMonetario::class);
 
         return view('leche.arrime', [
             'totalesPendiente' => $resumen->de($pendientes),
@@ -90,7 +92,7 @@ class ArrimeLecheController extends Controller
                 'litros' => $datos['litros'],
                 'precio_litro' => $datos['precio_litro'],
                 'monto_total' => $monto,
-                ...\App\Support\Moneda::campos($monto, $datos['moneda'], $datos['fecha']),
+                ...Moneda::campos($monto, $datos['moneda'], $datos['fecha']),
                 'estado' => $datos['estado'],
                 'fecha_pago' => $datos['estado'] === EntregaLeche::PAGADO ? $datos['fecha_pago'] : null,
                 'referencia' => $datos['referencia'] ?? null,

@@ -11,6 +11,7 @@ use App\Models\Tratamiento;
 use App\Models\User;
 use App\Models\Venta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -49,7 +50,7 @@ class FichasUnificadasTest extends TestCase
     }
 
     /** @param class-string $modelo */
-    #[\PHPUnit\Framework\Attributes\DataProvider('fichas')]
+    #[DataProvider('fichas')]
     public function test_la_ficha_usa_el_encabezado_comun(string $modelo, string $ruta): void
     {
         $registro = $modelo::withoutTenantScope()

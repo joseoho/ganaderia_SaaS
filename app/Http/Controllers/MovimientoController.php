@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Movimiento;
+use App\Services\ResumenMonetario;
 use App\Support\Moneda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -46,7 +47,7 @@ class MovimientoController extends Controller
             ->when($request->filled('desde'), fn ($q) => $q->whereDate('fecha', '>=', $request->input('desde')))
             ->when($request->filled('hasta'), fn ($q) => $q->whereDate('fecha', '<=', $request->input('hasta')));
 
-        $resumen = app(\App\Services\ResumenMonetario::class);
+        $resumen = app(ResumenMonetario::class);
 
         $totalesIngresos = $resumen->de((clone $base)->where('tipo', Movimiento::INGRESO)->get(['monto_usd', 'fecha']));
         $totalesEgresos = $resumen->de((clone $base)->where('tipo', Movimiento::EGRESO)->get(['monto_usd', 'fecha']));

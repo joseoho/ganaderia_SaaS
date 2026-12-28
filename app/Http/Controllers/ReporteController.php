@@ -15,6 +15,8 @@ use App\Models\RegistroVacuna;
 use App\Models\Reproduccion;
 use App\Models\Tratamiento;
 use App\Models\Venta;
+use App\Services\RecalcularPesajes;
+use App\Services\ResumenMonetario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -47,7 +49,7 @@ class ReporteController extends Controller
             ->get();
 
         $produccion_carne_total = 0.0;
-        $recalcularPesajes = app(\App\Services\RecalcularPesajes::class);
+        $recalcularPesajes = app(RecalcularPesajes::class);
         foreach ($pesajesCarne->groupBy('animal_id') as $delAnimal) {
             $produccion_carne_total += $recalcularPesajes->resumen($delAnimal)['kg_ganados'];
         }
@@ -182,7 +184,7 @@ class ReporteController extends Controller
 
         $totalCompras = $compras->count();
         $montoTotal = $compras->sum('monto_usd');
-        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($compras);
+        $totalesMonto = app(ResumenMonetario::class)->de($compras);
 
         return view('reportes.compras.reporte', compact('compras', 'totalCompras', 'montoTotal', 'totalesMonto'));
     }
@@ -197,7 +199,7 @@ class ReporteController extends Controller
 
         $totalVentas = $ventas->count();
         $montoTotal = $ventas->sum('monto_usd');
-        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($ventas);
+        $totalesMonto = app(ResumenMonetario::class)->de($ventas);
 
         return view('reportes.ventas.reporte', compact('ventas', 'totalVentas', 'montoTotal', 'totalesMonto'));
     }
@@ -218,7 +220,7 @@ class ReporteController extends Controller
 
         $totalGastos = $gastos->count();
         $montoTotal = (float) $gastos->sum(fn ($g) => (float) $g->monto_usd);
-        $totalesMonto = app(\App\Services\ResumenMonetario::class)->de($gastos);
+        $totalesMonto = app(ResumenMonetario::class)->de($gastos);
 
         return view('reportes.gastos.reporte', compact(
             'gastos', 'totalGastos', 'montoTotal', 'totalesMonto', 'desde', 'hasta'
@@ -237,7 +239,7 @@ class ReporteController extends Controller
         $totalRegistros = $carne->count();
 
         // Kilos ganados y GDP real por animal (no la suma de las GDP).
-        $recalcular = app(\App\Services\RecalcularPesajes::class);
+        $recalcular = app(RecalcularPesajes::class);
         $totalGanado = 0.0;
         $diasTotales = 0;
 
@@ -274,7 +276,7 @@ class ReporteController extends Controller
         $inquilino = Auth::user()->inquilino_id;
         $anioActual = now()->year;
 
-        $resumen = app(\App\Services\ResumenMonetario::class);
+        $resumen = app(ResumenMonetario::class);
 
         $totalesCompras = $resumen->de(Compra::where('inquilino_id', $inquilino)->get(['monto_usd', 'fecha']));
         $totalesVentas = $resumen->de(Venta::where('inquilino_id', $inquilino)->get(['monto_usd', 'fecha']));

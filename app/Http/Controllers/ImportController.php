@@ -9,6 +9,7 @@ use App\Models\ProduccionLeche;
 use App\Models\Venta;
 use App\Services\ImportService;
 use App\Support\CatalogoAnimal;
+use App\Support\Moneda;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -818,7 +819,7 @@ class ImportController extends Controller
                 // sin esto la compra no suma en el dashboard ni en los informes.
                 $moneda = (string) ($data['moneda'] ?? 'USD');
 
-                Compra::create(array_merge($data, ['inquilino_id' => $inquilino], \App\Support\Moneda::campos(
+                Compra::create(array_merge($data, ['inquilino_id' => $inquilino], Moneda::campos(
                     (float) $data['monto_total'],
                     $moneda,
                     $data['fecha'] ?? null,
@@ -942,7 +943,7 @@ class ImportController extends Controller
             function (array $data) use ($inquilino): ?string {
                 $moneda = (string) ($data['moneda'] ?? 'USD');
 
-                Venta::create(array_merge($data, ['inquilino_id' => $inquilino], \App\Support\Moneda::campos(
+                Venta::create(array_merge($data, ['inquilino_id' => $inquilino], Moneda::campos(
                     (float) $data['monto_total'],
                     $moneda,
                     $data['fecha'] ?? null,

@@ -5,9 +5,13 @@ namespace Tests\Feature;
 use App\Models\Compra;
 use App\Models\User;
 use App\Models\Venta;
+use App\Support\Formato;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Testing\TestResponse;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Tests\TestCase;
 
 /**
@@ -85,7 +89,7 @@ class FormatosRealesDeArchivoTest extends TestCase
             $this->assertNotNull($venta, 'No entro la venta "'.$descripcion.'".');
             $this->assertSame(
                 '2026-02-01',
-                \App\Support\Formato::fecha($venta->fecha),
+                Formato::fecha($venta->fecha),
                 'La fecha de "'.$descripcion.'" no se guardo como el 1 de febrero.'
             );
         }
@@ -112,8 +116,8 @@ class FormatosRealesDeArchivoTest extends TestCase
         $this->assertNotNull($reciente);
         $this->assertNotNull($antigua);
 
-        $this->assertSame('2026-02-01', \App\Support\Formato::fecha($reciente->fecha), '01/02/26 no es el 1 de febrero de 2026.');
-        $this->assertSame('1999-02-01', \App\Support\Formato::fecha($antigua->fecha), '1/2/99 no es el 1 de febrero de 1999.');
+        $this->assertSame('2026-02-01', Formato::fecha($reciente->fecha), '01/02/26 no es el 1 de febrero de 2026.');
+        $this->assertSame('1999-02-01', Formato::fecha($antigua->fecha), '1/2/99 no es el 1 de febrero de 1999.');
     }
 
     public function test_los_importes_en_formato_espanol_entran_con_su_valor_exacto(): void
@@ -182,17 +186,17 @@ class FormatosRealesDeArchivoTest extends TestCase
      */
     public function test_un_excel_real_con_fecha_y_monto_entra(): void
     {
-        $hoja = (new \PhpOffice\PhpSpreadsheet\Spreadsheet)->getActiveSheet();
+        $hoja = (new Spreadsheet)->getActiveSheet();
         $hoja->fromArray([
             ['fecha', 'proveedor', 'descripcion', 'monto_total'],
             [null, 'AgroSur', 'Compra desde Excel', null],
         ]);
-        $hoja->setCellValue('A2', \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(new \DateTime('2026-02-01')));
+        $hoja->setCellValue('A2', Date::PHPToExcel(new \DateTime('2026-02-01')));
         $hoja->getStyle('A2')->getNumberFormat()->setFormatCode('dd/mm/yyyy');
         $hoja->setCellValue('D2', 1500.5);
 
         $ruta = tempnam(sys_get_temp_dir(), 'imp').'.xlsx';
-        (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($hoja->getParent()))->save($ruta);
+        (new Xlsx($hoja->getParent()))->save($ruta);
 
         try {
             $this->actingAs($this->usuario)
@@ -221,7 +225,7 @@ class FormatosRealesDeArchivoTest extends TestCase
                 ->first();
 
             $this->assertNotNull($compra, 'No entro la compra del Excel.');
-            $this->assertSame('2026-02-01', \App\Support\Formato::fecha($compra->fecha));
+            $this->assertSame('2026-02-01', Formato::fecha($compra->fecha));
             $this->assertSame('1500.50', number_format((float) $compra->monto_total, 2, '.', ''));
         } finally {
             @unlink($ruta);

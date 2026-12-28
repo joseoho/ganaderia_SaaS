@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAnimalRequest;
 use App\Http\Requests\UpdateAnimalRequest;
 use App\Models\Animal;
+use App\Models\Lote;
+use App\Support\CatalogoAnimal;
 use App\Support\LimitesDePlan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,15 +53,15 @@ class AnimalController extends Controller
 
         return view('animales.index', [
             'animales' => $animales,
-            'lotes' => \App\Models\Lote::query()->orderBy('nombre')->get(['id', 'nombre']),
-            'especies' => \App\Support\CatalogoAnimal::ESPECIES,
-            'estados' => \App\Support\CatalogoAnimal::ESTADOS,
+            'lotes' => Lote::query()->orderBy('nombre')->get(['id', 'nombre']),
+            'especies' => CatalogoAnimal::ESPECIES,
+            'estados' => CatalogoAnimal::ESTADOS,
         ]);
     }
 
     public function create()
     {
-        return view('animales.create', ['lotes' => \App\Models\Lote::query()->orderBy('nombre')->get()]);
+        return view('animales.create', ['lotes' => Lote::query()->orderBy('nombre')->get()]);
     }
 
     public function store(StoreAnimalRequest $request)
@@ -122,7 +124,7 @@ class AnimalController extends Controller
     {
         return view('animales.edit', [
             'animal' => $animal,
-            'lotes' => \App\Models\Lote::query()->orderBy('nombre')->get(),
+            'lotes' => Lote::query()->orderBy('nombre')->get(),
         ]);
     }
 

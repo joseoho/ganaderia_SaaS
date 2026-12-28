@@ -5,6 +5,7 @@ use App\Http\Controllers\AnimalEtiquetaController;
 use App\Http\Controllers\AnimalQrController;
 use App\Http\Controllers\ArrimeLecheController;
 use App\Http\Controllers\AuditoriaController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AvesController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ConfiguracionController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\DemoController;
 use App\Http\Controllers\ExportacionController;
 use App\Http\Controllers\GastosController;
 use App\Http\Controllers\GenealogiController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InventarioInsumoController;
 use App\Http\Controllers\LaborPotreroController;
@@ -63,11 +65,11 @@ Route::get('/', function () {
 // arrancar la aplicacion. El limite de intentos frena las altas automatizadas.
 Auth::routes(['register' => false, 'verify' => true]);
 
-Route::get('register', [App\Http\Controllers\Auth\RegisterController::class, 'showRegistrationForm'])
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])
     ->middleware(['guest', 'registro-abierto'])
     ->name('register');
 
-Route::post('register', [App\Http\Controllers\Auth\RegisterController::class, 'register'])
+Route::post('register', [RegisterController::class, 'register'])
     ->middleware(['guest', 'registro-abierto', 'throttle:10,1']);
 
 // El middleware se declara en la ruta (estilo Laravel 11+) en lugar del
@@ -75,7 +77,7 @@ Route::post('register', [App\Http\Controllers\Auth\RegisterController::class, 'r
 //
 // `verified` en /home es lo que cierra el circulo: recien registrado, el usuario
 // cae en /home y desde ahi se le manda a verificar el correo.
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
+Route::get('/home', [HomeController::class, 'index'])
     ->middleware(['auth', 'usuario-activo', 'auth.session', 'verified', 'tenant'])
     ->name('home');
 

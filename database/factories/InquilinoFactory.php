@@ -8,7 +8,7 @@ use App\Models\Suscripcion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Inquilino>
+ * @extends Factory<Inquilino>
  */
 class InquilinoFactory extends Factory
 {

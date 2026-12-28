@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToTenant;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * muchas veces y hay que saber cuándo y con qué.
  */
 /**
- * @property \Carbon\Carbon $fecha
+ * @property Carbon $fecha
  */
 class LaborPotrero extends Model
 {

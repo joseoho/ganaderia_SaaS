@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToTenant;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * control lechero, que va aparte.
  */
 /**
- * @property \Carbon\Carbon $fecha
+ * @property Carbon $fecha
  * @property string $litros
  * @property string $litros_autoconsumo
  * @property int|null $vacas_ordenadas

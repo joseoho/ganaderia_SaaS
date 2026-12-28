@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\CatalogoAnimal;
 use App\Traits\TieneValidacionesInquilino;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -26,9 +27,9 @@ class StoreAnimalRequest extends FormRequest
                 $this->uniqueInquilino('animales', 'codigo_interno'),
             ],
             // 'inquilino_id'   => 'required|exists:inquilinos,id',
-            'especie' => ['required', Rule::in(array_keys(\App\Support\CatalogoAnimal::ESPECIES))],
-            'categoria' => ['required', Rule::in(array_keys(\App\Support\CatalogoAnimal::CATEGORIAS))],
-            'proposito' => ['nullable', Rule::in(array_keys(\App\Support\CatalogoAnimal::PROPOSITOS))],
+            'especie' => ['required', Rule::in(array_keys(CatalogoAnimal::ESPECIES))],
+            'categoria' => ['required', Rule::in(array_keys(CatalogoAnimal::CATEGORIAS))],
+            'proposito' => ['nullable', Rule::in(array_keys(CatalogoAnimal::PROPOSITOS))],
             'lote_id' => ['nullable', Rule::exists('lotes', 'id')->where('inquilino_id', (int) Auth::user()?->inquilino_id)],
             'hierro' => ['nullable', 'string', 'max:60'],
             'numero_arete' => ['nullable', 'string', 'max:60'],

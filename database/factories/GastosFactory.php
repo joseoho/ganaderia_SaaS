@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Gastos;
 use App\Models\Inquilino;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Gastos>
+ * @extends Factory<Gastos>
  */
 class GastosFactory extends Factory
 {

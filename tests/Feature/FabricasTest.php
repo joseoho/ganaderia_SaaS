@@ -22,6 +22,7 @@ use App\Models\Tratamiento;
 use App\Models\User;
 use App\Models\Vacuna;
 use App\Models\Venta;
+use App\Support\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -122,7 +123,7 @@ class FabricasTest extends TestCase
         // que crear una: es el caso de un comando de consola o de una prueba
         // que prepare datos por su cuenta.
         auth()->logout();
-        $this->app->forgetInstance(\App\Support\TenantContext::class);
+        $this->app->forgetInstance(TenantContext::class);
 
         $animal = Animal::factory()->create();
 

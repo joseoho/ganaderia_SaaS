@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToTenant;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -15,8 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * animal del hato con su ficha.
  */
 /**
- * @property \Carbon\Carbon $fecha
- * @property \Carbon\Carbon|null $fecha_destete
+ * @property Carbon $fecha
+ * @property Carbon|null $fecha_destete
  * @property string|null $peso_nacimiento
  * @property string|null $peso_destete
  * @property Animal|null $animal
@@ -58,7 +59,7 @@ class Parto extends Model
     }
 
     /** Fecha en que toca destetar, si aún no se ha hecho. */
-    public function fechaDeDestete(): ?\Carbon\Carbon
+    public function fechaDeDestete(): ?Carbon
     {
         return $this->fecha->copy()->addDays(self::DIAS_PARA_DESTETE);
     }

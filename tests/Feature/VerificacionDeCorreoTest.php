@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -155,14 +156,14 @@ class VerificacionDeCorreoTest extends TestCase
 
         $administrador = User::query()->where('email', 'admin@ganaderia.test')->firstOrFail();
 
-        $codigo = \Illuminate\Support\Facades\Artisan::call('ganaderia:usuario', [
+        $codigo = Artisan::call('ganaderia:usuario', [
             'email' => 'trabajador@ganaderia.test',
             'nombre' => 'Trabajador de Prueba',
             '--inquilino' => (string) $administrador->inquilino_id,
             '--password' => 'secreto-2026',
         ]);
 
-        $this->assertSame(0, $codigo, 'El alta por consola fallo: '.trim(\Illuminate\Support\Facades\Artisan::output()));
+        $this->assertSame(0, $codigo, 'El alta por consola fallo: '.trim(Artisan::output()));
 
         $creado = User::query()->where('email', 'trabajador@ganaderia.test')->firstOrFail();
 

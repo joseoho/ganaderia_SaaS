@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * El periodo pagado de una ganaderia.
@@ -15,8 +16,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * solo lectura hasta que se apruebe un pago: los datos NO se borran ni se
  * ocultan, para que el cliente pueda sacarlos.
  *
- * @property \Illuminate\Support\Carbon $inicio
- * @property \Illuminate\Support\Carbon $fin
+ * @property Carbon $inicio
+ * @property Carbon $fin
  * @property bool $es_prueba
  */
 class Suscripcion extends Model

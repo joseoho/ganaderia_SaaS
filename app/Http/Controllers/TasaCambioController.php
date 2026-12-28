@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\TasaCambio;
+use App\Services\RecalcularMontos;
 use App\Support\Moneda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ class TasaCambioController extends Controller
 
         // Si habia registros de esa moneda sin monto en USD (tasa cargada tarde),
         // se completan ahora con esta tasa.
-        $completados = app(\App\Services\RecalcularMontos::class)->completarSinTasa($datos['moneda']);
+        $completados = app(RecalcularMontos::class)->completarSinTasa($datos['moneda']);
 
         $mensaje = 'Tasa guardada: 1 USD = '.number_format((float) $datos['valor'], 2, ',', '.').' '.$datos['moneda'].'.';
 

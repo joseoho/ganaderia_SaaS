@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Permiso;
 use App\Models\EntregaLeche;
 use App\Models\ProduccionLeche;
 use App\Models\ProduccionTanque;
+use App\Services\ResumenMonetario;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -117,14 +119,14 @@ class ReporteLecheTanqueController extends Controller
             'promedioControl' => $controles->count() > 0 ? (float) $controles->sum('litros') / $controles->count() : null,
             'entregados' => $entregados,
             'montoEntregado' => $montoEntregado,
-            'totalesCobrado' => app(\App\Services\ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PAGADO)->values()),
-            'totalesPendiente' => app(\App\Services\ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PENDIENTE)->values()),
+            'totalesCobrado' => app(ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PAGADO)->values()),
+            'totalesPendiente' => app(ResumenMonetario::class)->de($arrimeDelPeriodo->where('estado', EntregaLeche::PENDIENTE)->values()),
             'cobrado' => $cobrado,
             'pendienteCobro' => $pendienteCobro,
             'precioPromedio' => $entregados > 0 ? $montoEntregado / $entregados : null,
             'entregas' => $entregas,
             'serie' => $serie,
-            'puedeVerDinero' => (bool) Auth::user()?->puede(\App\Enums\Permiso::DineroVer),
+            'puedeVerDinero' => (bool) Auth::user()?->puede(Permiso::DineroVer),
         ]);
     }
 

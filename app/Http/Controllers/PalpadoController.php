@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\Palpado;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -48,7 +50,7 @@ class PalpadoController extends Controller
             'animal_id.exists' => 'Ese animal no pertenece a tu ganadería.',
         ]);
 
-        $fecha = \Carbon\Carbon::parse($datos['fecha']);
+        $fecha = Carbon::parse($datos['fecha']);
 
         Palpado::create([
             'inquilino_id' => Auth::user()->inquilino_id,
@@ -76,7 +78,7 @@ class PalpadoController extends Controller
         return back()->with('success', 'Palpado eliminado.');
     }
 
-    /** @return \Illuminate\Support\Collection<int, Animal> */
+    /** @return Collection<int, Animal> */
     private function animalesHembras()
     {
         return Animal::query()

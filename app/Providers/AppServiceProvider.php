@@ -4,7 +4,13 @@ namespace App\Providers;
 
 use App\Enums\Permiso;
 use App\Listeners\CerrarSesionesAlCambiarContrasena;
+use App\Models\Compra;
+use App\Models\Gastos;
 use App\Models\User;
+use App\Models\Venta;
+use App\Observers\CompraObserver;
+use App\Observers\GastoObserver;
+use App\Observers\VentaObserver;
 use App\Support\TenantContext;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
@@ -29,9 +35,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Libro unico: compras, ventas y gastos se reflejan solos en movimientos.
-        \App\Models\Compra::observe(\App\Observers\CompraObserver::class);
-        \App\Models\Venta::observe(\App\Observers\VentaObserver::class);
-        \App\Models\Gastos::observe(\App\Observers\GastoObserver::class);
+        Compra::observe(CompraObserver::class);
+        Venta::observe(VentaObserver::class);
+        Gastos::observe(GastoObserver::class);
 
         // Recuperar la contrasena por correo cierra las sesiones abiertas de esa persona.
         Event::listen(PasswordReset::class, CerrarSesionesAlCambiarContrasena::class);

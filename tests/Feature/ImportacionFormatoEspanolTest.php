@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Animal;
 use App\Models\Compra;
 use App\Models\ProduccionLeche;
 use App\Models\User;
 use App\Models\Venta;
+use App\Support\Formato;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Testing\TestResponse;
@@ -83,7 +85,7 @@ class ImportacionFormatoEspanolTest extends TestCase
 
         $this->assertNotNull($venta);
         $this->assertSame('1500.50', number_format((float) $venta->monto_total, 2, '.', ''));
-        $this->assertSame('2026-02-01', \App\Support\Formato::fecha($venta->fecha));
+        $this->assertSame('2026-02-01', Formato::fecha($venta->fecha));
     }
 
     public function test_los_importes_con_punto_de_miles_y_coma_decimal_entran(): void
@@ -162,14 +164,14 @@ class ImportacionFormatoEspanolTest extends TestCase
         $this->assertNotNull($venta, 'No entro la venta.');
         $this->assertSame(
             '2026-02-01',
-            \App\Support\Formato::fecha($venta->fecha),
+            Formato::fecha($venta->fecha),
             'La fecha se guardo como 2 de enero: no se esta interpretando dia/mes/año.'
         );
     }
 
     public function test_la_produccion_con_punto_y_coma_y_coma_decimal_entra(): void
     {
-        $animal = \App\Models\Animal::where('inquilino_id', $this->usuario->inquilino_id)->firstOrFail();
+        $animal = Animal::where('inquilino_id', $this->usuario->inquilino_id)->firstOrFail();
 
         $csv = "animal_id;fecha;litros\n"
             ."{$animal->id};01/02/2026;12,5\n";

@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Inquilino;
+use App\Models\Vacuna;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Vacuna>
+ * @extends Factory<Vacuna>
  */
 class VacunaFactory extends Factory
 {

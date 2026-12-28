@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Inquilino;
+use App\Models\Potrero;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Potrero>
+ * @extends Factory<Potrero>
  */
 class PotreroFactory extends Factory
 {

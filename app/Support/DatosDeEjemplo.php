@@ -20,6 +20,7 @@ use App\Models\Tratamiento;
 use App\Models\User;
 use App\Models\Vacuna;
 use App\Models\Venta;
+use App\Services\RecalcularPesajes;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -188,7 +189,7 @@ final class DatosDeEjemplo
 
         // La ganancia la calcula el sistema, no el seeder: si no, el ejemplo
         // mostraba animales que «no ganan» con una GDP de 0,75.
-        app(\App\Services\RecalcularPesajes::class)->delAnimal($carne);
+        app(RecalcularPesajes::class)->delAnimal($carne);
 
         // --- Genealogia ---
         Genealogia::create([

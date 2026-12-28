@@ -91,7 +91,7 @@ class ImportService
 
         $primeraFila = $rows->first();
 
-        if ($primeraFila instanceof \Illuminate\Support\Collection) {
+        if ($primeraFila instanceof Collection) {
             $claves = $primeraFila->keys();
 
             // Laravel Excel devuelve las filas con claves NUMERICAS cuando el

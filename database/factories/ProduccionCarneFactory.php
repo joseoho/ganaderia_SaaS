@@ -2,12 +2,14 @@
 
 namespace Database\Factories;
 
+use App\Models\Animal;
 use App\Models\Inquilino;
+use App\Models\ProduccionCarne;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\ProduccionCarne>
+ * @extends Factory<ProduccionCarne>
  */
 class ProduccionCarneFactory extends Factory
 {
@@ -25,7 +27,7 @@ class ProduccionCarneFactory extends Factory
             // una, porque la columna es NOT NULL. El trait solo rellena
             // inquilino_id si viene vacio, asi que fijarlo aqui manda.
             'inquilino_id' => $contexto->has() ? $contexto->id() : Inquilino::factory(),
-            'animal_id' => \App\Models\Animal::factory(),
+            'animal_id' => Animal::factory(),
             'fecha' => fake()->dateTimeBetween('-6 months', 'now')->format('Y-m-d'),
             'peso' => fake()->randomFloat(2, 150, 650),
             'peso_anterior' => fake()->randomFloat(2, 150, 650),

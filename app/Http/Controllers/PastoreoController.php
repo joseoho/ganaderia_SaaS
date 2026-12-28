@@ -6,6 +6,7 @@ use App\Models\Animal;
 use App\Models\Pastoreo;
 use App\Models\PastoreoAnimal;
 use App\Services\LiquidarPastoreo;
+use App\Support\Moneda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -114,8 +115,8 @@ class PastoreoController extends Controller
             'pastoreo' => $pastoreo,
             'animales' => $pastoreo->animales()->with('animal:id,codigo_interno')->get(),
             'liquidacion' => $liquidacion = $this->liquidar->calcular($pastoreo),
-            'totalesDueno' => \App\Support\Moneda::equivalentes((float) ($liquidacion['parte_dueno'] ?? 0), $pastoreo->fecha_cierre),
-            'totalesTercero' => \App\Support\Moneda::equivalentes((float) ($liquidacion['parte_tercero'] ?? 0), $pastoreo->fecha_cierre),
+            'totalesDueno' => Moneda::equivalentes((float) ($liquidacion['parte_dueno'] ?? 0), $pastoreo->fecha_cierre),
+            'totalesTercero' => Moneda::equivalentes((float) ($liquidacion['parte_tercero'] ?? 0), $pastoreo->fecha_cierre),
             'disponibles' => $this->animalesDisponibles(),
             'resultados' => PastoreoAnimal::RESULTADOS,
         ]);

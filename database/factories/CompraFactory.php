@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Compra;
 use App\Models\Inquilino;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Compra>
+ * @extends Factory<Compra>
  */
 class CompraFactory extends Factory
 {

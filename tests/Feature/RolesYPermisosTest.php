@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\Rol;
+use App\Models\Animal;
 use App\Models\Inquilino;
 use App\Models\Potrero;
 use App\Models\User;
@@ -45,9 +47,9 @@ class RolesYPermisosTest extends TestCase
         ]);
     }
 
-    private function animal(): \App\Models\Animal
+    private function animal(): Animal
     {
-        return \App\Models\Animal::factory()->create([
+        return Animal::factory()->create([
             'inquilino_id' => $this->administrador->inquilino_id,
         ]);
     }
@@ -62,14 +64,14 @@ class RolesYPermisosTest extends TestCase
     {
         $this->assertSame(
             ['administrador', 'usuario', 'operador'],
-            array_keys(\App\Enums\Rol::etiquetas())
+            array_keys(Rol::etiquetas())
         );
 
         // Dentro de una ganadería solo se reparten los dos de finca: el operador
         // es de la plataforma y no se asigna desde Usuarios.
         $this->assertSame(
             ['administrador', 'usuario'],
-            array_column(\App\Enums\Rol::deFinca(), 'value')
+            array_column(Rol::deFinca(), 'value')
         );
     }
 

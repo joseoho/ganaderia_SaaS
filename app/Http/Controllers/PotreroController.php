@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\AnimalPotrero;
+use App\Models\LaborPotrero;
 use App\Models\Potrero;
 use App\Models\Rotacion;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class PotreroController extends Controller
             ->get();
 
         // Labores (fumigacion, arreglo...) de cada potrero, las ultimas primero.
-        $labores = \App\Models\LaborPotrero::query()
+        $labores = LaborPotrero::query()
             ->whereIn('potrero_id', $potreros->pluck('id'))
             ->orderByDesc('fecha')
             ->get()
@@ -74,7 +75,7 @@ class PotreroController extends Controller
             ->get();
 
         // Historial completo de labores (fumigacion, arreglo...) y carga animal.
-        $labores = \App\Models\LaborPotrero::query()
+        $labores = LaborPotrero::query()
             ->where('potrero_id', $potrero->id)
             ->orderByDesc('fecha')
             ->get();

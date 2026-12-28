@@ -3,11 +3,13 @@
 namespace Database\Factories;
 
 use App\Models\Inquilino;
+use App\Models\Potrero;
+use App\Models\Rotacion;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Rotacion>
+ * @extends Factory<Rotacion>
  */
 class RotacionFactory extends Factory
 {
@@ -25,7 +27,7 @@ class RotacionFactory extends Factory
             // una, porque la columna es NOT NULL. El trait solo rellena
             // inquilino_id si viene vacio, asi que fijarlo aqui manda.
             'inquilino_id' => $contexto->has() ? $contexto->id() : Inquilino::factory(),
-            'potrero_id' => \App\Models\Potrero::factory(),
+            'potrero_id' => Potrero::factory(),
             'fecha_entrada' => fake()->dateTimeBetween('-1 year', '-1 month')->format('Y-m-d'),
             'fecha_salida' => fake()->dateTimeBetween('-1 month', 'now')->format('Y-m-d'),
             'dias_ocupacion' => fake()->numberBetween(5, 60),

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToTenant;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -15,8 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * cuando se marca pagada, no cuando sale el camión.
  */
 /**
- * @property \Carbon\Carbon $fecha
- * @property \Carbon\Carbon|null $fecha_pago
+ * @property Carbon $fecha
+ * @property Carbon|null $fecha_pago
  * @property string $litros
  * @property string $precio_litro
  * @property string $monto_total

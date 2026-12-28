@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Animal;
 use App\Models\AnimalPotrero;
 use App\Models\Potrero;
+use App\Models\ProduccionLeche;
+use App\Models\Tratamiento;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -138,7 +140,7 @@ class FichaDeAnimalTest extends TestCase
         // pueden atribuir a nadie.
         $animal = $this->animalSinPotrero();
 
-        \App\Models\ProduccionLeche::factory()->create([
+        ProduccionLeche::factory()->create([
             'inquilino_id' => $this->usuario->inquilino_id,
             'animal_id' => $animal->id,
         ]);
@@ -158,7 +160,7 @@ class FichaDeAnimalTest extends TestCase
     {
         $animal = $this->animalSinPotrero();
 
-        \App\Models\Tratamiento::factory()->create([
+        Tratamiento::factory()->create([
             'inquilino_id' => $this->usuario->inquilino_id,
             'animal_id' => $animal->id,
         ]);

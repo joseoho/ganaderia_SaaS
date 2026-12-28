@@ -196,8 +196,9 @@ class AvesController extends Controller
                 $pesoPromedio = (float) $registros->last()?->peso_promedio;
 
                 if ($pesoPromedio > 0) {
+                    // $vivas y $pesoPromedio son positivos: los kilos vivos tambien.
                     $kilosVivos = $vivas * $pesoPromedio;
-                    $conversion = $kilosVivos > 0 ? round($alimento / $kilosVivos, 2) : null;
+                    $conversion = round($alimento / $kilosVivos, 2);
                 }
             }
         }

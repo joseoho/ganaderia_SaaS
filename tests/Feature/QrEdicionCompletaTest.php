@@ -9,6 +9,7 @@ use App\Models\ProduccionLeche;
 use App\Models\RegistroVacuna;
 use App\Models\Tratamiento;
 use App\Models\User;
+use App\Support\Formato;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -80,7 +81,7 @@ class QrEdicionCompletaTest extends TestCase
 
         $this->assertSame('Raza actualizada', $fresco->raza);
         $this->assertSame('M', $fresco->sexo);
-        $this->assertSame('2024-03-01', \App\Support\Formato::fecha($fresco->fecha_nacimiento));
+        $this->assertSame('2024-03-01', Formato::fecha($fresco->fecha_nacimiento));
     }
 
     public function test_crea_los_registros_de_produccion_tratamiento_y_vacuna(): void

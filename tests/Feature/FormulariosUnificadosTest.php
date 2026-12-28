@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Inquilino;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -34,7 +35,7 @@ class FormulariosUnificadosTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('formularios')]
+    #[DataProvider('formularios')]
     public function test_el_formulario_usa_el_patron_comun(string $ruta): void
     {
         $html = $this->actingAs($this->admin())->get($ruta)->getContent();

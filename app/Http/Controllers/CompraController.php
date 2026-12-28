@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Compra;
+use App\Support\Moneda;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -51,7 +52,7 @@ class CompraController extends Controller
             'proveedor' => $request->proveedor,
             'descripcion' => $request->descripcion,
             'monto_total' => $request->input('monto_total', $request->monto),
-            ...\App\Support\Moneda::campos((float) $request->input('monto_total', $request->monto), $request->moneda, $request->fecha),
+            ...Moneda::campos((float) $request->input('monto_total', $request->monto), $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('compras.index')->with('success', 'Compra registrada correctamente');
@@ -91,7 +92,7 @@ class CompraController extends Controller
 
         // Si cambia la fecha o el monto, el monto en USD se recalcula con la
         // tasa de la nueva fecha: no puede quedar el de antes.
-        $compra->update(array_merge($datos, \App\Support\Moneda::campos(
+        $compra->update(array_merge($datos, Moneda::campos(
             (float) $datos['monto_total'],
             $datos['moneda'] ?? $compra->moneda,
             $datos['fecha'],

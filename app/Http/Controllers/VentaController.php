@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreVentaRequest;
 use App\Http\Requests\UpdateVentaRequest;
 use App\Models\Venta;
+use App\Support\Moneda;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -49,7 +50,7 @@ class VentaController extends Controller
             'unidad' => $request->unidad,
             'precio_unitario' => $request->precio_unitario,
             'monto_total' => $request->monto_total,
-            ...\App\Support\Moneda::campos((float) $request->monto_total, $request->moneda, $request->fecha),
+            ...Moneda::campos((float) $request->monto_total, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('ventas.index')->with('success', 'Venta registrada correctamente');
@@ -78,7 +79,7 @@ class VentaController extends Controller
         $datos = $request->validated();
 
         // El monto en USD se recalcula con la fecha y la moneda nuevas.
-        $venta->update(array_merge($datos, \App\Support\Moneda::campos(
+        $venta->update(array_merge($datos, Moneda::campos(
             (float) $datos['monto_total'],
             $datos['moneda'] ?? $venta->moneda,
             $datos['fecha'],

@@ -9,6 +9,7 @@ use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -252,7 +253,7 @@ class SuscripcionTest extends TestCase
 
     public function test_el_alta_por_consola_da_catorce_dias_de_prueba(): void
     {
-        \Illuminate\Support\Facades\Artisan::call('ganaderia:ganaderia', [
+        Artisan::call('ganaderia:ganaderia', [
             'nombre' => 'Finca Nueva',
             'email' => 'nueva@finca.test',
             '--password' => 'secreto-2026',

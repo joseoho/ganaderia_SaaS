@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreGastosRequest;
 use App\Http\Requests\UpdateGastosRequest;
 use App\Models\Gastos;
+use App\Support\Moneda;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -51,7 +52,7 @@ class GastosController extends Controller
             'monto' => $request->monto,
             'fecha' => $request->fecha,
             'descripcion' => $request->descripcion,
-            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
+            ...Moneda::campos((float) $request->monto, $request->moneda, $request->fecha),
         ]);
 
         return redirect()->route('gastos.index')->with('success', 'Gasto registrado correctamente.');
@@ -95,7 +96,7 @@ class GastosController extends Controller
             'monto' => $request->monto,
             'fecha' => $request->fecha,
             'descripcion' => $request->descripcion,
-            ...\App\Support\Moneda::campos((float) $request->monto, $request->moneda ?? $gasto->moneda, $request->fecha),
+            ...Moneda::campos((float) $request->monto, $request->moneda ?? $gasto->moneda, $request->fecha),
         ]);
 
         return redirect()->route('gastos.index')->with('success', 'Gasto actualizado correctamente.');

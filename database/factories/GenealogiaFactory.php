@@ -2,12 +2,14 @@
 
 namespace Database\Factories;
 
+use App\Models\Animal;
+use App\Models\Genealogia;
 use App\Models\Inquilino;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Genealogia>
+ * @extends Factory<Genealogia>
  */
 class GenealogiaFactory extends Factory
 {
@@ -25,8 +27,8 @@ class GenealogiaFactory extends Factory
             // una, porque la columna es NOT NULL. El trait solo rellena
             // inquilino_id si viene vacio, asi que fijarlo aqui manda.
             'inquilino_id' => $contexto->has() ? $contexto->id() : Inquilino::factory(),
-            'animal_id' => \App\Models\Animal::factory(),
-            'padre_id' => \App\Models\Animal::factory(),
+            'animal_id' => Animal::factory(),
+            'padre_id' => Animal::factory(),
             'observaciones' => fake()->sentence(6),
         ];
     }

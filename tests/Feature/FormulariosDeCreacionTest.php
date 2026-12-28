@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\Venta;
 use App\Support\Formato;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -199,7 +200,7 @@ class FormulariosDeCreacionTest extends TestCase
 
         try {
             $respuesta->assertSessionHasNoErrors();
-        } catch (\PHPUnit\Framework\AssertionFailedError $e) {
+        } catch (AssertionFailedError $e) {
             $this->fail(
                 $e->getMessage()."\n".
                 'El formulario de '.$rutaForm.' envia estos campos: '.implode(', ', array_keys($enviados))

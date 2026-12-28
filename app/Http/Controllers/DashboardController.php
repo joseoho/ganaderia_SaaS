@@ -12,11 +12,16 @@ use App\Models\Palpado;
 use App\Models\Parto;
 use App\Models\Pastoreo;
 use App\Models\Potrero;
+use App\Models\ProduccionCarne;
+use App\Models\ProduccionLeche;
 use App\Models\ProduccionTanque;
 use App\Models\RegistroVacuna;
 use App\Models\Reproduccion;
 use App\Models\Venta;
+use App\Services\RecalcularPesajes;
+use App\Services\ResumenMonetario;
 use App\Support\Formato;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -34,7 +39,7 @@ class DashboardController extends Controller
         // Totales
         $totalAnimales = Animal::where('inquilino_id', $inquilinoId)->count();
         // En las tres monedas: cada registro con la tasa de su propio dia.
-        $resumen = app(\App\Services\ResumenMonetario::class);
+        $resumen = app(ResumenMonetario::class);
 
         $totalesCompras = $resumen->de(Compra::where('inquilino_id', $inquilinoId)->get(['monto_usd', 'fecha']));
         $totalesVentas = $resumen->de(Venta::where('inquilino_id', $inquilinoId)->get(['monto_usd', 'fecha']));
@@ -68,21 +73,21 @@ class DashboardController extends Controller
         $mesActual = now()->month;
         $anioActual = now()->year;
 
-        $totalLecheMes = \App\Models\ProduccionLeche::where('inquilino_id', $inquilinoId)
+        $totalLecheMes = ProduccionLeche::where('inquilino_id', $inquilinoId)
             ->whereMonth('fecha', $mesActual)
             ->whereYear('fecha', $anioActual)
             ->sum('litros');
 
         // Ganancia de carne del mes = kilos ganados (ultimo peso menos primero),
         // no la suma de las ganancias diarias, que son velocidades.
-        $pesajesMes = \App\Models\ProduccionCarne::where('inquilino_id', $inquilinoId)
+        $pesajesMes = ProduccionCarne::where('inquilino_id', $inquilinoId)
             ->whereMonth('fecha', $mesActual)
             ->whereYear('fecha', $anioActual)
             ->get();
 
         $kgGanadosMes = 0.0;
         foreach ($pesajesMes->groupBy('animal_id') as $delAnimal) {
-            $resumen = app(\App\Services\RecalcularPesajes::class)->resumen($delAnimal);
+            $resumen = app(RecalcularPesajes::class)->resumen($delAnimal);
             $kgGanadosMes += $resumen['kg_ganados'];
         }
 
@@ -109,7 +114,7 @@ class DashboardController extends Controller
             ? round($litrosHoy / $vacasOrdenadasHoy, 2)
             : null;
 
-        $pendienteCobro = app(\App\Services\ResumenMonetario::class)->de(
+        $pendienteCobro = app(ResumenMonetario::class)->de(
             EntregaLeche::where('estado', EntregaLeche::PENDIENTE)->get(['monto_usd', 'fecha'])
         );
         $pendienteUsd = $pendienteCobro['usd'];
@@ -227,7 +232,7 @@ class DashboardController extends Controller
         // Bloque 4: DINERO DEL MES, con comparacion contra el mes anterior.
         // Cada registro sigue usando la tasa de su propia fecha.
         // ---------------------------------------------------------------
-        $monetario = app(\App\Services\ResumenMonetario::class);
+        $monetario = app(ResumenMonetario::class);
 
         $inicioMes = now()->startOfMonth()->toDateString();
         $finMes = now()->endOfMonth()->toDateString();
@@ -297,7 +302,7 @@ class DashboardController extends Controller
                 'usd' => (float) ($g->monto_usd ?? $g->monto),
                 'url' => route('gastos.show', $g->id),
             ]))
-            ->sortByDesc(fn ($m) => \Illuminate\Support\Carbon::parse($m['fecha'])->toDateString())
+            ->sortByDesc(fn ($m) => Carbon::parse($m['fecha'])->toDateString())
             ->take(8)
             ->values();
 

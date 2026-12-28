@@ -6,6 +6,7 @@ use App\Models\Animal;
 use App\Models\Compra;
 use App\Models\User;
 use App\Models\Venta;
+use App\Support\Formato;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
@@ -89,7 +90,7 @@ class PlantillasDeImportacionTest extends TestCase
 
         $this->assertNotNull($vaca, 'No se importo el primer animal de la plantilla.');
         $this->assertSame('Holstein', $vaca->raza);
-        $this->assertSame('2023-04-15', \App\Support\Formato::fecha($vaca->fecha_nacimiento));
+        $this->assertSame('2023-04-15', Formato::fecha($vaca->fecha_nacimiento));
 
         $this->assertDatabaseHas('animales', [
             'inquilino_id' => $this->usuario->inquilino_id,

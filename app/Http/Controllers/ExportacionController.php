@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Permiso;
 use App\Exports\TablaExport;
 use App\Models\Animal;
 use App\Models\Compra;
@@ -10,6 +11,7 @@ use App\Models\Movimiento;
 use App\Models\ProduccionCarne;
 use App\Models\ProduccionTanque;
 use App\Models\Venta;
+use App\Support\CatalogoAnimal;
 use App\Support\Formato;
 use App\Support\Moneda;
 use Illuminate\Http\Request;
@@ -47,7 +49,7 @@ class ExportacionController extends Controller
         abort_unless(array_key_exists($tipo, self::NOMBRES), 404);
 
         if (in_array($tipo, self::CON_DINERO, true)) {
-            abort_unless(Auth::user()?->puede(\App\Enums\Permiso::DineroVer), 403);
+            abort_unless(Auth::user()?->puede(Permiso::DineroVer), 403);
         }
 
         [$encabezados, $filas] = match ($tipo) {
@@ -175,7 +177,7 @@ class ExportacionController extends Controller
             $animales->map(fn (Animal $a): array => [
                 $a->codigo_interno,
                 $a->especie,
-                \App\Support\CatalogoAnimal::CATEGORIAS[$a->categoria] ?? $a->categoria,
+                CatalogoAnimal::CATEGORIAS[$a->categoria] ?? $a->categoria,
                 $a->proposito,
                 $a->raza,
                 $a->sexo,
@@ -227,7 +229,7 @@ class ExportacionController extends Controller
             $pesajes->map(fn (ProduccionCarne $p): array => [
                 Formato::fechaHumana($p->fecha),
                 $p->animal?->codigo_interno,
-                \App\Support\CatalogoAnimal::TIPOS_PESAJE[$p->tipo_pesaje] ?? $p->tipo_pesaje,
+                CatalogoAnimal::TIPOS_PESAJE[$p->tipo_pesaje] ?? $p->tipo_pesaje,
                 (float) $p->peso,
                 $p->peso_anterior !== null ? (float) $p->peso_anterior : null,
                 $p->ganancia_diaria !== null ? (float) $p->ganancia_diaria : null,

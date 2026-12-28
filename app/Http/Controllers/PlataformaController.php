@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Permiso;
+use App\Models\Inquilino;
 use App\Models\Pago;
 use App\Models\Plan;
 use App\Models\Suscripcion;
@@ -39,7 +40,7 @@ class PlataformaController extends Controller
                 ->latest('revisado_en')
                 ->take(15)
                 ->get(),
-            'fincasSinVigencia' => \App\Models\Inquilino::query()
+            'fincasSinVigencia' => Inquilino::query()
                 ->whereDoesntHave('suscripciones', fn ($q) => $q->whereDate('fin', '>=', now()->toDateString()))
                 ->orderBy('nombre')
                 ->get(),

@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Inquilino;
+use App\Models\Reporte;
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Reporte>
+ * @extends Factory<Reporte>
  */
 class ReporteFactory extends Factory
 {

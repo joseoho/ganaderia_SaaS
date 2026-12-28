@@ -870,3 +870,23 @@ la pagina. Ahora el titulo es texto limpio y el subtitulo explica el alcance.
   solo su historial. Los recalculados automaticos se silencian con
   `Auditoria::sinRegistrar()`.
 - Prueba `AuditoriaTest`.
+
+### Actualizacion de dependencias (composer update, 27/12/2026)
+
+- Ejecutado con PHP 8.4: **65 paquetes actualizados**, entre ellos
+  Laravel 12.70.0 -> **12.78.0**, Laravel UI 4.6.4, Larastan 3.16.0,
+  PHPUnit 11.5.58, Pint 1.33.0, Carbon 3.17.0, Symfony 7.4.27 y
+  maatwebsite/excel 3.1.70.
+- `composer audit`: **sin avisos de seguridad** (antes habia 84 en 12 paquetes
+  de produccion).
+- Ajustes de codigo que pidio la version nueva de las herramientas:
+  Pint reformateo 68 detalles de estilo y en `AvesController` se quito una
+  comparacion redundante (`kilosVivos > 0`) que Larastan marcaba como siempre
+  verdadera. `composer validate` OK.
+- 604 pruebas y 2178 aserciones en verde; Pint PASS; PHPStan 0 errores;
+  vistas compilan. Prueba en vivo: panel, auditoria, compras, reporte de leche,
+  tablero de reportes y usuarios responden 200.
+- Aviso no bloqueante: `simplesoftwareio/simple-qrcode` (4.2.0) esta marcado
+  como abandonado por su autor; sigue funcionando. Si se quiere reemplazar, el
+  sustituto natural es `bacon/bacon-qr-code` (ya instalado como su dependencia)
+  o `defectivecode/qrcode`.
